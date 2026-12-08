@@ -968,9 +968,9 @@ class OpticalDepth:
 
         # zl dependent velocity dispersion distribution
         zl_scaled = []
-        zl_min = 0.0001
-        for i, zs_ in enumerate(zs_array):
-            zl_resolution = identifier_dict["zl_resolution"]
+        zl_resolution = identifier_dict["zl_resolution"]
+        zl_min = min(0.0001, np.min(zs_array) / (zl_resolution + 1))
+        for zs_ in zs_array:
             buffer_ = np.linspace(zl_min, zs_ - zl_min, zl_resolution)
             zl_scaled.append(buffer_ / zs_)
         zl_scaled = np.array(zl_scaled)
@@ -1396,8 +1396,8 @@ class OpticalDepth:
             # zl dependent velocity dispersion distribution
             zl_scaled = []
             number_density = []
-            zl_min = 0.0001
             zl_size = identifier_dict["resolution"] = self.create_new_interpolator[identifier_dict["param_name"]]["zl_resolution"]
+            zl_min = min(0.0001, np.min(zl_array) / (zl_size + 1))
 
             for i, zl_ in enumerate(zl_array):
                 buffer_ = np.linspace(zl_min, zl_ - zl_min, zl_size)
