@@ -873,6 +873,7 @@ class ImageProperties:
                 # Returns a dictionary
                 pdet = pdet_finder(
                     gw_param_dict=dict(
+                        zs=lensed_param["zs"][idx], # grb related pdet needs redshift
                         mass_1=mass_1[idx],
                         mass_2=mass_2[idx],
                         luminosity_distance=effective_luminosity_distance[idx],
@@ -1035,6 +1036,7 @@ class ImageProperties:
             # setting up pdet dictionary
             # get the keys of the output dictionary of pdet_finder
             gw_param_dict = dict(
+                zs=lensed_param["zs"][:1],
                 mass_1=lensed_param["mass_1"][:1],
                 mass_2=lensed_param["mass_2"][:1],
                 luminosity_distance=lensed_param["luminosity_distance"][:1],
