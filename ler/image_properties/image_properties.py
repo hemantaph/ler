@@ -751,152 +751,232 @@ class ImageProperties:
                 lensed_param["mass_2_source"],
             )
 
-        # needed to calculate effective luminosity distance and effective time delay
-        magnifications = lensed_param["magnifications"]
-        time_delays = lensed_param["time_delays"]
-        image_type = lensed_param[
-            "image_type"
-        ].copy()  # copy to avoid modifying original
-        x_source = lensed_param["x_source"]
-        y_source = lensed_param["y_source"]
-        x0_image_positions = lensed_param["x0_image_positions"]
-        x1_image_positions = lensed_param["x1_image_positions"]
+        # Previous per-image implementation
+        # # needed to calculate effective luminosity distance and effective time delay
+        # magnifications = lensed_param["magnifications"]
+        # time_delays = lensed_param["time_delays"]
+        # image_type = lensed_param[
+        #     "image_type"
+        # ].copy()  # copy to avoid modifying original
+        # x_source = lensed_param["x_source"]
+        # y_source = lensed_param["y_source"]
+        # x0_image_positions = lensed_param["x0_image_positions"]
+        # x1_image_positions = lensed_param["x1_image_positions"]
 
-        size = len(magnifications)
+        # size = len(magnifications)
 
-        # image type to morse phase
-        image_type[image_type == 1.0] = 0.0
-        image_type[image_type == 2.0] = np.pi / 2
-        image_type[image_type == 3.0] = np.pi
-        # Get the binary parameters
-        (
-            mass_1,
-            mass_2,
-            luminosity_distance,
-            theta_jn,
-            psi,
-            ra,
-            dec,
-            phase,
-            geocent_time,
-            a_1,
-            a_2,
-            tilt_1,
-            tilt_2,
-            phi_12,
-            phi_jl,
-        ) = (
-            lensed_param["mass_1"],
-            lensed_param["mass_2"],
-            lensed_param["luminosity_distance"],
-            lensed_param["theta_jn"],
-            lensed_param["psi"],
-            lensed_param["ra"],
-            lensed_param["dec"],
-            lensed_param["phase"],
-            lensed_param["geocent_time"],
-            np.zeros(size),
-            np.zeros(size),
-            np.zeros(size),
-            np.zeros(size),
-            np.zeros(size),
-            np.zeros(size),
-        )
-        if not self.spin_zero:
-            a_1, a_2 = (lensed_param["a_1"], lensed_param["a_2"])
-            if self.spin_precession:
-                tilt_1, tilt_2, phi_12, phi_jl = (
-                    lensed_param["tilt_1"],
-                    lensed_param["tilt_2"],
-                    lensed_param["phi_12"],
-                    lensed_param["phi_jl"],
-                )
+        # # image type to morse phase
+        # image_type[image_type == 1.0] = 0.0
+        # image_type[image_type == 2.0] = np.pi / 2
+        # image_type[image_type == 3.0] = np.pi
+        # # Get the binary parameters
+        # (
+        #     mass_1,
+        #     mass_2,
+        #     luminosity_distance,
+        #     theta_jn,
+        #     psi,
+        #     ra,
+        #     dec,
+        #     phase,
+        #     geocent_time,
+        #     a_1,
+        #     a_2,
+        #     tilt_1,
+        #     tilt_2,
+        #     phi_12,
+        #     phi_jl,
+        # ) = (
+        #     lensed_param["mass_1"],
+        #     lensed_param["mass_2"],
+        #     lensed_param["luminosity_distance"],
+        #     lensed_param["theta_jn"],
+        #     lensed_param["psi"],
+        #     lensed_param["ra"],
+        #     lensed_param["dec"],
+        #     lensed_param["phase"],
+        #     lensed_param["geocent_time"],
+        #     np.zeros(size),
+        #     np.zeros(size),
+        #     np.zeros(size),
+        #     np.zeros(size),
+        #     np.zeros(size),
+        #     np.zeros(size),
+        # )
+        # if not self.spin_zero:
+        #     a_1, a_2 = (lensed_param["a_1"], lensed_param["a_2"])
+        #     if self.spin_precession:
+        #         tilt_1, tilt_2, phi_12, phi_jl = (
+        #             lensed_param["tilt_1"],
+        #             lensed_param["tilt_2"],
+        #             lensed_param["phi_12"],
+        #             lensed_param["phi_jl"],
+        #         )
 
-        # checking pdet_finder output keys
-        result_dict = self._check_pdet_finder_output_keys(
-            size, lensed_param, pdet_finder
-        )
+        # # checking pdet_finder output keys
+        # result_dict = self._check_pdet_finder_output_keys(
+        #     size, lensed_param, pdet_finder
+        # )
 
-        # # Get the optimal signal to noise ratios for each image
-        # # iterate over the image type (column)
-        # geocent_time_min = np.min(geocent_time)
-        # geocent_time_max = geocent_time_min + self.time_window
+        # # # Get the optimal signal to noise ratios for each image
+        # # # iterate over the image type (column)
+        # # geocent_time_min = np.min(geocent_time)
+        # # geocent_time_max = geocent_time_min + self.time_window
 
-        time_window = self.time_window  # in seconds
+        # time_window = self.time_window  # in seconds
 
-        pdet_finder_output_keys = (
-            self.pdet_finder_output_keys.copy()
-        )  # copy to avoid modifying original
+        # pdet_finder_output_keys = (
+        #     self.pdet_finder_output_keys.copy()
+        # )  # copy to avoid modifying original
 
-        # for loop on 1st, 2nd, 3rd images, etc. 
-        for i in range(self.n_max_images):
+        # # for loop on 1st, 2nd, 3rd images, etc.
+        # for i in range(self.n_max_images):
 
-            # get the effective time for each image type
-            effective_geocent_time = geocent_time + time_delays[:, i]
+        #     # get the effective time for each image type
+        #     effective_geocent_time = geocent_time + time_delays[:, i]
 
-            if i == 0:
-                last_effective_geocent_time = effective_geocent_time
-                idx = np.ones(size, dtype=bool)  # all events are valid for the first image
-            else: 
-                # choose only the events that are within the time range and also not nan
-                idx = (effective_geocent_time - last_effective_geocent_time) < time_window
-                last_effective_geocent_time = effective_geocent_time
+        #     if i == 0:
+        #         last_effective_geocent_time = effective_geocent_time
+        #         idx = np.ones(size, dtype=bool)  # all events are valid for the first image
+        #     else:
+        #         # choose only the events that are within the time range and also not nan
+        #         idx = (effective_geocent_time - last_effective_geocent_time) < time_window
+        #         last_effective_geocent_time = effective_geocent_time
 
-            # get the effective luminosity distance for each image type
-            effective_luminosity_distance = luminosity_distance / np.sqrt(
-                np.abs(magnifications[:, i])
-            )
+        #     # get the effective luminosity distance for each image type
+        #     effective_luminosity_distance = luminosity_distance / np.sqrt(
+        #         np.abs(magnifications[:, i])
+        #     )
 
-            # get the effective phase for each image type
-            # morse phase correction
-            # decrepited: effective_phase = phase - image_type[:, i]
-            effective_phase = np.mod(phase - image_type[:, i], 2.0 * np.pi)
+        #     # get the effective phase for each image type
+        #     # morse phase correction
+        #     # decrepited: effective_phase = phase - image_type[:, i]
+        #     effective_phase = np.mod(phase - image_type[:, i], 2.0 * np.pi)
 
-            # get the effective sky location for each image type
-            # flat sky location assumption
-            effective_dec = dec + (x1_image_positions[:, i] - y_source)
-            effective_ra = ra + (x0_image_positions[:, i] - x_source) / np.cos(dec)
+        #     # get the effective sky location for each image type
+        #     # flat sky location assumption
+        #     effective_dec = dec + (x1_image_positions[:, i] - y_source)
+        #     effective_ra = ra + (x0_image_positions[:, i] - x_source) / np.cos(dec)
 
-            # check for nan/inf values in effective parameters
-            idx = idx & (
-                ~np.isnan(effective_luminosity_distance)
-                & np.isfinite(effective_luminosity_distance)
-                & ~np.isnan(effective_geocent_time)
-                & ~np.isnan(effective_phase)
-                & ~np.isnan(effective_ra)
-                & ~np.isnan(effective_dec)
-            )
-            
+        #     # check for nan/inf values in effective parameters
+        #     idx = idx & (
+        #         ~np.isnan(effective_luminosity_distance)
+        #         & np.isfinite(effective_luminosity_distance)
+        #         & ~np.isnan(effective_geocent_time)
+        #         & ~np.isnan(effective_phase)
+        #         & ~np.isnan(effective_ra)
+        #         & ~np.isnan(effective_dec)
+        #     )
 
-            # Each image has their own effective luminosity distance and effective geocent time
-            if sum(idx) != 0:
-                # Returns a dictionary
-                pdet = pdet_finder(
-                    gw_param_dict=dict(
-                        zs=lensed_param["zs"][idx], # grb related pdet needs redshift
-                        mass_1=mass_1[idx],
-                        mass_2=mass_2[idx],
-                        luminosity_distance=effective_luminosity_distance[idx],
-                        theta_jn=theta_jn[idx],
-                        psi=psi[idx],
-                        phase=effective_phase[idx],
-                        geocent_time=effective_geocent_time[idx],
-                        ra=effective_ra[idx],
-                        dec=effective_dec[idx],
-                        a_1=a_1[idx],
-                        a_2=a_2[idx],
-                        tilt_1=tilt_1[idx],
-                        tilt_2=tilt_2[idx],
-                        phi_12=phi_12[idx],
-                        phi_jl=phi_jl[idx],
-                    ),
-                )
 
-                for keys in pdet_finder_output_keys:
-                    result_dict[keys][idx, i] = pdet[keys]
+        #     # Each image has their own effective luminosity distance and effective geocent time
+        #     if sum(idx) != 0:
+        #         # Returns a dictionary
+        #         pdet = pdet_finder(
+        #             gw_param_dict=dict(
+        #                 zs=lensed_param["zs"][idx], # grb related pdet needs redshift
+        #                 mass_1=mass_1[idx],
+        #                 mass_2=mass_2[idx],
+        #                 luminosity_distance=effective_luminosity_distance[idx],
+        #                 theta_jn=theta_jn[idx],
+        #                 psi=psi[idx],
+        #                 phase=effective_phase[idx],
+        #                 geocent_time=effective_geocent_time[idx],
+        #                 ra=effective_ra[idx],
+        #                 dec=effective_dec[idx],
+        #                 a_1=a_1[idx],
+        #                 a_2=a_2[idx],
+        #                 tilt_1=tilt_1[idx],
+        #                 tilt_2=tilt_2[idx],
+        #                 phi_12=phi_12[idx],
+        #                 phi_jl=phi_jl[idx],
+        #             ),
+        #         )
 
+        #         for keys in pdet_finder_output_keys:
+        #             result_dict[keys][idx, i] = pdet[keys]
+
+        # if include_effective_parameters:
+        #     lensed_param = self.produce_effective_params(lensed_param)
+
+        if pdet_finder is not None:
+            self.pdet_finder = pdet_finder
+        if self.pdet_finder is None:
+            raise ValueError("pdet_finder function must be provided")
+
+        # Calculate the effective parameters for all images.
         if include_effective_parameters:
-            lensed_param = self.produce_effective_params(lensed_param)
+            effective_param = self.produce_effective_params(lensed_param)
+        else:
+            effective_param = self.produce_effective_params(lensed_param.copy())
+
+        effective_luminosity_distance = effective_param["effective_luminosity_distance"]
+        effective_geocent_time = effective_param["effective_geocent_time"]
+        effective_phase = np.mod(effective_param["effective_phase"], 2.0 * np.pi)
+        effective_ra = effective_param["effective_ra"]
+        effective_dec = effective_param["effective_dec"]
+
+        valid_image = (
+            np.isfinite(effective_luminosity_distance)
+            & ~np.isnan(effective_geocent_time)
+            & ~np.isnan(effective_phase)
+            & ~np.isnan(effective_ra)
+            & ~np.isnan(effective_dec)
+        )
+        # Compare each arrival time with the preceding image of the same source.
+        time_between_images = np.diff(effective_geocent_time, axis=1)
+        valid_image[:, 1:] &= time_between_images < self.time_window
+
+        source_idx, image_idx = np.nonzero(valid_image)
+        n_valid_images = len(source_idx)
+        if n_valid_images > 0:
+            # Source parameters repeat for each valid image of that source.
+            gw_param_dict = dict(
+                zs=lensed_param["zs"][source_idx],
+                mass_1=lensed_param["mass_1"][source_idx],
+                mass_2=lensed_param["mass_2"][source_idx],
+                theta_jn=lensed_param["theta_jn"][source_idx],
+                psi=lensed_param["psi"][source_idx],
+                luminosity_distance=effective_luminosity_distance[source_idx, image_idx],
+                geocent_time=effective_geocent_time[source_idx, image_idx],
+                phase=effective_phase[source_idx, image_idx],
+                ra=effective_ra[source_idx, image_idx],
+                dec=effective_dec[source_idx, image_idx],
+            )
+
+            if self.spin_zero:
+                gw_param_dict["a_1"] = np.zeros(n_valid_images)
+                gw_param_dict["a_2"] = np.zeros(n_valid_images)
+            else:
+                gw_param_dict["a_1"] = lensed_param["a_1"][source_idx]
+                gw_param_dict["a_2"] = lensed_param["a_2"][source_idx]
+
+            if not self.spin_zero and self.spin_precession:
+                gw_param_dict["tilt_1"] = lensed_param["tilt_1"][source_idx]
+                gw_param_dict["tilt_2"] = lensed_param["tilt_2"][source_idx]
+                gw_param_dict["phi_12"] = lensed_param["phi_12"][source_idx]
+                gw_param_dict["phi_jl"] = lensed_param["phi_jl"][source_idx]
+            else:
+                gw_param_dict["tilt_1"] = np.zeros(n_valid_images)
+                gw_param_dict["tilt_2"] = np.zeros(n_valid_images)
+                gw_param_dict["phi_12"] = np.zeros(n_valid_images)
+                gw_param_dict["phi_jl"] = np.zeros(n_valid_images)
+
+            pdet = self.pdet_finder(gw_param_dict=gw_param_dict)
+            if self.pdet_finder_output_keys is None:
+                if not isinstance(pdet, dict) or "pdet_net" not in pdet:
+                    raise ValueError("pdet_finder must return a dictionary with key 'pdet_net'")
+                self.pdet_finder_output_keys = list(pdet)
+
+            result_dict = {}
+            for key in self.pdet_finder_output_keys:
+                result_dict[key] = np.full(valid_image.shape, np.nan)
+                result_dict[key][source_idx, image_idx] = pdet[key]
+        else:
+            # An all-invalid batch can still require output-key discovery.
+            result_dict = self._check_pdet_finder_output_keys(
+                len(valid_image), lensed_param, self.pdet_finder
+            )
 
         if not self.include_redundant_parameters:
             del lensed_param["luminosity_distance"]
