@@ -1,293 +1,158 @@
-/* LeR: Astropy + restrained Liquid Glass refinements.
-   Loaded after custom.css and the dark-mode extension by layout.html.
-   Keep the original theme, content, images and navigation structure. */
+/* LeR: requested Liquid Glass refinements only.
+   The original custom.css supplies typography, colours, corner radii,
+   shadows, page background and the scientific figure styling. */
 :root {
-  /* Preserve the orange identity; use darker orange for small text. */
-  --ler-link: #a83a08;
-  --ler-link-hover: #843006;
-  --ler-nav-solid: #222938;
-  --ler-menu-solid: #f8fafc;
-  --ler-surface: #f8fafc;
-  --ler-focus: #a83a08;
+  --ler-nav-height: 46px;
+  --ler-glass-blur: 3px;
 }
-html[data-theme="dark"] {
-  --ler-link: #ff9d75;
-  --ler-link-hover: #ffbb9e;
-  --ler-nav-solid: #151a24;
-  --ler-menu-solid: #222938;
-  --ler-surface: #222938;
-  --ler-focus: #ffb18c;
+html { scroll-padding-top: 62px; }
+
+/* Compact navigation. */
+.ler-topnav-inner { height: var(--ler-nav-height); }
+.ler-brand-logo { height: 26px; }
+.ler-brand-name { color: inherit !important; text-decoration: none !important; }
+.ler-nav-link { padding-block: .3rem; white-space: nowrap; }
+.ler-nav-search input[type="text"],
+.ler-nav-search input[type="text"]:focus { width: 190px; height: 30px; }
+.ler-nav-search input[type="text"] { background-color: rgba(255,255,255,.07); }
+.ler-nav-search input[type="text"]:focus { background-color: rgba(255,255,255,.12); }
+.wy-nav-content-wrap { padding-top: calc(var(--ler-nav-height) + 1.5rem); }
+
+/* Enlarge only the initial 'ler' in the full package-name rubric. */
+.ler-homepage .ler-name > .red:first-child { font-size: 1.0em; }
+/* Sphinx may wrap a scaled image in a link; the template unwraps the logo.
+   This also prevents pointer activation before the script runs. */
+.ler-homepage a.image-reference:has(> img[alt="ler logo"]) { pointer-events: none; cursor: default; }
+
+/* Keep the same gradient hues, but use lighter glass tints and less blur. */
+.ler-topnav {
+  background: linear-gradient(115deg, rgba(28,36,52,.63), rgba(20,26,40,.53) 65%, rgba(43,32,35,.55));
 }
-html { scroll-padding-top: 84px; }
-/* Preserve the astronomical backdrop without sacrificing reading contrast. */
-.wy-nav-content-wrap { --ler-page-overlay: rgb(255 255 255 / 90%); }
-html[data-theme="dark"] { --ler-jwst-opacity: 12%; }
-.rst-content a, .rst-content a:visited,
-html[data-theme="dark"] .rst-content a,
-html[data-theme="dark"] .rst-content a:visited { color: var(--ler-link); }
-.rst-content a:hover, .rst-content a:focus,
-html[data-theme="dark"] .rst-content a:hover,
-html[data-theme="dark"] .rst-content a:focus { color: var(--ler-link-hover); }
-.rst-content .red, .rst-content .ler-tutorial-tag,
-.rst-content .sd-tab-set > input:checked + label,
-.rst-content .sd-tab-set > label:hover,
-html[data-theme="dark"] .rst-content .sd-tab-set > input:checked + label {
-  color: var(--ler-link) !important;
+html[data-theme="dark"] .ler-topnav {
+  background: linear-gradient(115deg, rgba(18,24,36,.63), rgba(12,16,26,.53) 65%, rgba(37,26,30,.55));
 }
-/* Glass belongs primarily to controls and navigation. Provide solid fallbacks. */
-.ler-topnav, html[data-theme="dark"] .ler-topnav {
-  background: var(--ler-nav-solid);
-  border-bottom: 1px solid rgba(232, 89, 12, .65);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 4px 16px rgba(0,0,0,.14);
+.ler-dropdown {
+  background: linear-gradient(135deg, rgba(255,255,255,.70), rgba(255,255,255,.55));
+  top: 100%;
+  max-height: calc(100dvh - 60px);
+  overflow-y: auto;
 }
-.ler-dropdown, html[data-theme="dark"] .ler-dropdown {
-  background: var(--ler-menu-solid);
-  max-width: min(350px, 90vw);
-  border-radius: 14px;
+html[data-theme="dark"] .ler-dropdown {
+  background: linear-gradient(135deg, rgba(30,38,52,.70), rgba(20,26,38,.60));
 }
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .ler-topnav {
-    background: linear-gradient(115deg, rgba(46,57,77,.94), rgba(24,31,46,.92) 55%, rgba(55,42,43,.93));
-    -webkit-backdrop-filter: blur(14px) saturate(150%);
-    backdrop-filter: blur(14px) saturate(150%);
-  }
-  html[data-theme="dark"] .ler-topnav {
-    background: linear-gradient(115deg, rgba(30,40,59,.95), rgba(16,22,34,.94) 56%, rgba(43,30,32,.94));
-  }
-  .ler-dropdown { background: linear-gradient(145deg, rgba(255,255,255,.97), rgba(237,242,249,.96)); }
-  html[data-theme="dark"] .ler-dropdown { background: linear-gradient(145deg, rgba(43,54,73,.97), rgba(24,32,46,.96)); }
-}
-.ler-nav-link, .ler-github-link, .ler-nav-toggle { min-height: 40px; }
-.ler-nav-link { white-space: nowrap; }
+/* Retain the existing keyboard/click disclosure behaviour. */
+.ler-has-dropdown:hover > .ler-dropdown { display: none; }
+.ler-has-dropdown.is-open > .ler-dropdown,
+.ler-has-dropdown.is-open:hover > .ler-dropdown { display: block; }
 .ler-dropdown a { white-space: normal; overflow-wrap: anywhere; }
-.ler-dropdown a:hover, .ler-dropdown a:focus-visible { color: #a83a08 !important; }
-html[data-theme="dark"] .ler-dropdown a:hover,
-html[data-theme="dark"] .ler-dropdown a:focus-visible { color: #ffb18c !important; }
-.ler-nav-search input[type="text"], .ler-nav-search input[type="text"]:focus {
-  width: 175px;
-  height: 36px;
-  transition: background-color .15s ease, border-color .15s ease;
+.ler-topnav :focus-visible { outline: 2px solid var(--astropy-orange-light); outline-offset: 2px; }
+
+.ler-homepage {
+  --ler-surface-gradient: linear-gradient(115deg,
+    color-mix(in srgb, var(--ler-cyan) 20%, white),
+    rgb(255 255 255 / 66%) 52%,
+    color-mix(in srgb, var(--astropy-orange-light) 10%, white));
 }
-.ler-topnav :focus-visible { outline: 2px solid #ffb18c; outline-offset: 2px; }
-.rst-content :focus-visible, #themeSwitcher:focus-visible {
-  outline: 2px solid var(--ler-focus); outline-offset: 3px;
+html[data-theme="dark"] .ler-homepage {
+  --ler-surface-gradient: linear-gradient(115deg,
+    color-mix(in srgb, var(--ler-cyan) 10%, var(--astropy-navy-dark)),
+    var(--astropy-navy-dark) 52%,
+    color-mix(in srgb, var(--astropy-orange) 9%, var(--astropy-navy-dark)));
 }
-.ler-dropdown a[aria-current="page"] { font-weight: 700; text-decoration: underline !important; }
-/* Use a darker, mostly opaque accent behind white CTA text. */
+.ler-homepage .ler-explore-card,
+.ler-homepage .ler-badge,
+.ler-homepage .sd-btn-outline-secondary,
+html[data-theme="dark"] .ler-homepage :is(.ler-explore-card, .sd-btn-outline-secondary) {
+  background: var(--ler-surface-gradient) !important;
+}
+.rst-content .rst-footer-buttons .btn {
+  background: linear-gradient(135deg, rgba(255,255,255,.26), rgba(233,239,248,.09)) !important;
+}
+html[data-theme="dark"] .rst-content .rst-footer-buttons .btn {
+  background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.035)) !important;
+}
 .ler-homepage .sd-btn-primary {
-  background: linear-gradient(135deg, #b64b18 0%, #a33d10 56%, #8d300b 100%) !important;
-  color: #fff !important;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  background: linear-gradient(115deg, var(--astropy-orange), var(--astropy-orange-hover)) !important;
 }
-.ler-homepage .sd-btn-primary:hover, .ler-homepage .sd-btn-primary:focus-visible {
-  background: #8f3008 !important;
+.ler-homepage .sd-btn-primary:hover {
+  background: linear-gradient(115deg, var(--astropy-orange-hover), color-mix(in srgb, var(--astropy-orange-hover) 87%, var(--astropy-navy))) !important;
+}
+.ler-homepage .sd-btn-outline-secondary:hover {
+  background: linear-gradient(135deg, rgba(34,41,56,.70), rgba(21,26,36,.60)) !important;
 }
 html[data-theme="dark"] .ler-homepage .sd-btn-outline-secondary:hover,
 .rst-content .rst-footer-buttons .btn:hover,
 html[data-theme="dark"] .rst-content .rst-footer-buttons .btn:hover {
-  background: #a83a08 !important;
-  color: #fff !important;
-}
-/* Opaque static surfaces: preserve syntax and semantic admonition colours. */
-.rst-content div[class^="highlight"] {
-  border-radius: 10px !important;
-  box-shadow: 0 2px 8px rgba(15,23,42,.10);
-}
-.rst-content div[class^="highlight"] pre,
-html[data-theme="dark"] .rst-content div[class^="highlight"] pre {
-  background: #1b2330 !important;
-  color: #f1f5f9 !important;
-  border-radius: 10px !important;
-  overflow-x: auto;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-/* The Pygments light stylesheet also supplies colours in unclassified blocks.
-   Define a readable dark base, including comments and names. */
-.rst-content div[class^="highlight"] pre span { color: inherit; }
-.rst-content div[class^="highlight"] pre :is(.c,.ch,.cm,.cp,.cpf,.c1,.cs) { color: #a9b7c9; }
-.rst-content div[class^="highlight"] pre :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.o,.ow) { color: #ff9d75; }
-.rst-content div[class^="highlight"] pre :is(.nb,.bp,.nc,.nn,.ne,.nv,.vc,.vg,.vi,.vm) { color: #8ed6ff; }
-.rst-content div[class^="highlight"] pre :is(.nf,.fm) { color: #fde68a; }
-.rst-content div[class^="highlight"] pre :is(.s,.sa,.sb,.sc,.dl,.sd,.s1,.s2,.se,.sh,.si,.sr,.ss,.sx) { color: #a7f3d0; }
-.rst-content div[class^="highlight"] pre :is(.m,.mb,.mf,.mh,.mi,.mo,.il) { color: #fca5a5; }
-.rst-content div[class^="highlight"] pre :is(.err,.gr,.gt,.gd) { color: #ffb4b4; }
-.rst-content div[class^="highlight"] pre :is(.gi) { color: #a7f3d0; }
-.rst-content div[class^="highlight"] pre :is(.go,.gp) { color: #cbd5e1; }
-.rst-content .admonition, html[data-theme="dark"] .rst-content .admonition {
-  background: var(--ler-surface) !important;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  border-radius: 10px !important;
-  box-shadow: none;
-}
-.rst-content .admonition:is(.warning,.caution,.attention),
-html[data-theme="dark"] .rst-content .admonition:is(.warning,.caution,.attention) {
-  border-left-color: #d97706 !important;
-}
-.rst-content .admonition:is(.danger,.error),
-html[data-theme="dark"] .rst-content .admonition:is(.danger,.error) {
-  border-left-color: #dc3545 !important;
-}
-.rst-content .admonition:is(.note,.seealso),
-html[data-theme="dark"] .rst-content .admonition:is(.note,.seealso) {
-  border-left-color: #3683bd !important;
-}
-/* Plot colours encode scientific information: do not filter the artwork. */
-.ler-homepage img.ler-results-figure,
-html[data-theme="dark"] .ler-homepage img.ler-results-figure {
-  filter: none;
-  background: #fff;
-  height: auto;
-  max-width: min(760px, 100%);
-  border-radius: 8px;
-}
-/* Mobile: all dropdowns share the dark navigation surface and can scroll. */
-@media (max-width: 1050px) {
-  .ler-topnav.is-open { max-height: 100vh; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
-  .ler-dropdown, html[data-theme="dark"] .ler-dropdown {
-    background: #2c3648;
-    border: 1px solid rgba(255,255,255,.15);
-    max-width: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  .ler-dropdown a:hover, .ler-dropdown a:focus-visible,
-  html[data-theme="dark"] .ler-dropdown a:hover, html[data-theme="dark"] .ler-dropdown a:focus-visible {
-    background: #39465c; color: #ffb18c !important;
-  }
-  .ler-nav-search input[type="text"], .ler-nav-search input[type="text"]:focus { width: 100%; }
-  .ler-nav-toggle { min-width: 44px; min-height: 44px; }
-  .wy-nav-content-wrap { background-attachment: scroll; }
-  .ler-homepage img.ler-results-figure { width: 100% !important; }
+  background: linear-gradient(135deg, rgba(249,108,42,.70), rgba(232,89,12,.60)) !important;
 }
 
-/* Keep the original orange accent and add a subtle, warm-to-cool glass tint.
-   No gradients on equations, scientific graphics, or ordinary text. */
-.ler-topnav { border-bottom: 1px solid rgba(232,89,12,.70); }
-.ler-has-dropdown:hover > .ler-dropdown { display: none; }
-.ler-has-dropdown.is-open > .ler-dropdown,
-.ler-has-dropdown.is-open:hover > .ler-dropdown { display: block; }
-.ler-dropdown {
-  top: 100%;
-  max-height: calc(100vh - 80px);
-  max-height: calc(100dvh - 80px);
-  overflow-y: auto;
+/* Code blocks remain Liquid Glass, with the original syntax colours and
+   16px radius inherited from custom.css. */
+.rst-content div[class^="highlight"] pre {
+  background: linear-gradient(135deg, rgba(30,38,54,.72), rgba(20,26,38,.62)) !important;
 }
-.ler-nav-search { margin: 0; min-width: 0; }
-.ler-homepage .ler-badge,
-.ler-homepage .sd-btn-outline-secondary,
-.rst-content .rst-footer-buttons .btn {
-  background: linear-gradient(135deg, rgba(255,255,255,.94), rgba(233,239,248,.85)) !important;
-  border-color: rgba(100,116,139,.27) !important;
+html[data-theme="dark"] .rst-content div[class^="highlight"] pre {
+  background: linear-gradient(135deg, rgba(22,28,40,.72), rgba(14,18,28,.62)) !important;
 }
-html[data-theme="dark"] .ler-homepage .ler-badge,
-html[data-theme="dark"] .ler-homepage .sd-btn-outline-secondary,
-html[data-theme="dark"] .rst-content .rst-footer-buttons .btn {
-  background: linear-gradient(135deg, rgba(49,61,80,.94), rgba(29,37,51,.91)) !important;
-  border-color: rgba(174,190,213,.23) !important;
+.rst-content .admonition,
+.rst-content details.sd-dropdown {
+  background: linear-gradient(135deg, rgba(255,255,255,.24), rgba(255,255,255,.09)) !important;
 }
-.ler-explore-card {
-  background: linear-gradient(145deg, rgba(255,255,255,.91) 0%, rgba(242,246,251,.83) 65%, rgba(254,239,229,.72) 100%) !important;
-  border-color: rgba(100,116,139,.24) !important;
-  -webkit-backdrop-filter: blur(6px) saturate(115%);
-  backdrop-filter: blur(6px) saturate(115%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 5px 18px rgba(15,23,42,.07) !important;
-}
-html[data-theme="dark"] .ler-explore-card {
-  background: linear-gradient(145deg, rgba(47,58,77,.90) 0%, rgba(28,36,50,.88) 70%, rgba(53,37,37,.84) 100%) !important;
-  border-color: rgba(174,190,213,.23) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 5px 18px rgba(0,0,0,.24) !important;
-}
-.ler-explore-card:hover, .ler-explore-card:focus-within {
-  border-color: var(--ler-link) !important;
-}
-html[data-theme="dark"] .ler-explore-card:hover,
-html[data-theme="dark"] .ler-explore-card:focus-within { border-color: var(--ler-link) !important; }
-/* Clear, contrast-safe hover states for tinted controls. */
-.ler-homepage .sd-btn-outline-secondary:hover,
-.ler-homepage .sd-btn-outline-secondary:focus-visible { background: #293448 !important; color: #fff !important; }
-html[data-theme="dark"] .ler-homepage .sd-btn-outline-secondary:hover,
-html[data-theme="dark"] .ler-homepage .sd-btn-outline-secondary:focus-visible,
-.rst-content .rst-footer-buttons .btn:hover,
-html[data-theme="dark"] .rst-content .rst-footer-buttons .btn:hover { background: #a83a08 !important; color: #fff !important; }
-.ler-homepage .ler-badge-link:hover,
-html[data-theme="dark"] .ler-homepage .ler-badge-link:hover { color: var(--ler-link) !important; border-color: var(--ler-link) !important; }
-/* Subtle tinted disclosure header; expanded content stays readable. */
-.rst-content details.sd-dropdown,
+html[data-theme="dark"] .rst-content .admonition,
 html[data-theme="dark"] .rst-content details.sd-dropdown {
-  background: var(--ler-surface) !important;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  box-shadow: 0 2px 8px rgba(15,23,42,.06);
+  background: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.03)) !important;
 }
-.rst-content details.sd-dropdown summary.sd-card-header {
-  color: var(--astropy-heading) !important;
-  background: linear-gradient(110deg, rgba(232,89,12,.055), rgba(100,116,139,.035)) !important;
-  border-radius: 15px 15px 0 0;
+
+/* All existing glass surfaces use the same reduced blur. No element-level
+   opacity (which would also fade the text). */
+.ler-topnav, html[data-theme="dark"] .ler-topnav,
+.ler-dropdown, html[data-theme="dark"] .ler-dropdown,
+.ler-homepage .ler-badge, .ler-homepage .sd-btn-primary,
+.ler-homepage .sd-btn-outline-secondary,
+.ler-explore-card, .rst-content div[class^="highlight"] pre,
+.rst-content .admonition, .rst-content details.sd-dropdown,
+.rst-content .rst-footer-buttons .btn {
+  -webkit-backdrop-filter: blur(var(--ler-glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--ler-glass-blur)) saturate(150%);
 }
-/* Override OS-dependent tab code colouring from the original stylesheet.
-   Match the explicitly selected site theme. */
-.rst-content .sd-tab-content pre { background: #1b2330 !important; color: #f1f5f9 !important; }
-.rst-content .sd-tab-content :not(pre) > code { color: var(--astropy-text) !important; }
-.rst-content .sd-tab-content pre code { background: transparent !important; color: inherit !important; }
-.rst-content .highlight pre code { background: transparent !important; border: 0 !important; }
-/* A single consistent mobile breakpoint; the original CSS still uses 900px. */
+
+/* No additional background or rounding for the results figure. The SVG's
+   original colours and existing dark-mode treatment come from custom.css. */
+.ler-homepage img.ler-results-figure,
+html[data-theme="dark"] .ler-homepage img.ler-results-figure,
+.ler-homepage .image-reference:has(> img.ler-results-figure) {
+  background: transparent !important;
+}
+
+/* Keep the existing responsive menu, with a shorter closed header. */
 @media (max-width: 1050px) {
-  .ler-topnav-inner { flex-wrap: wrap; height: auto; min-height: 60px; padding: .45rem 1rem; gap: .5rem; }
+  .ler-topnav-inner { flex-wrap: wrap; height: auto; min-height: 48px; padding: 6px 1rem; gap: .5rem; }
   .ler-nav-toggle { display: inline-flex; margin-left: auto; }
   .ler-nav, .ler-topnav-right { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: .35rem; }
   .ler-topnav.is-open .ler-nav, .ler-topnav.is-open .ler-topnav-right { display: flex; }
+  .ler-topnav.is-open { max-height: 100vh; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
   .ler-nav-link { width: 100%; justify-content: space-between; }
-  .ler-dropdown { position: static; max-height: none; overflow: visible; margin: .25rem 0 .5rem; box-shadow: none; }
+  .ler-dropdown, html[data-theme="dark"] .ler-dropdown {
+    position: static; max-height: none; overflow: visible;
+    margin: .25rem 0 .5rem; box-shadow: none;
+    background: linear-gradient(135deg, rgba(34,41,56,.40), rgba(21,26,36,.27));
+  }
   .ler-dropdown a, html[data-theme="dark"] .ler-dropdown a { color: #e2e8f0 !important; padding-left: 1.5rem; }
-  .ler-dropdown a:hover, .ler-dropdown a:focus-visible,
-  html[data-theme="dark"] .ler-dropdown a:hover, html[data-theme="dark"] .ler-dropdown a:focus-visible { color: #ffb18c !important; }
-  .wy-nav-content-wrap { padding: calc(60px + .75rem) .5rem 2rem; }
+  .ler-dropdown a:hover, html[data-theme="dark"] .ler-dropdown a:hover { background: rgba(255,255,255,.08); color: var(--astropy-orange-light) !important; }
+  .ler-nav-search input[type="text"], .ler-nav-search input[type="text"]:focus { width: 100%; }
+  .wy-nav-content-wrap { padding: calc(48px + .75rem) .5rem 2rem; }
   .wy-nav-content-wrap .wy-nav-content { padding: 1rem .75rem !important; }
-  .ler-homepage img.ler-results-figure { width: 100% !important; }
-}
-/* The original theme places the dark-mode switcher at the lower right. */
-#themeSwitcher { z-index: 1001; }
-@media (max-width: 1050px) {
-  .ler-topnav.is-open ~ #themeSwitcher { z-index: 3; }
 }
 
-@media (prefers-reduced-transparency: reduce) {
-  .ler-topnav, html[data-theme="dark"] .ler-topnav { background: var(--ler-nav-solid); }
-  .ler-dropdown, html[data-theme="dark"] .ler-dropdown { background: var(--ler-menu-solid); }
-  .wy-nav-content-wrap { background-image: none; background-color: #fff; }
-  html[data-theme="dark"] .wy-nav-content-wrap { background-color: #151a24; }
-  .ler-homepage .ler-badge, .ler-homepage .sd-btn-outline-secondary,
-  .ler-explore-card, .rst-content details.sd-dropdown,
-  .rst-content .rst-footer-buttons .btn,
-  html[data-theme="dark"] .ler-homepage .ler-badge,
-  html[data-theme="dark"] .ler-homepage .sd-btn-outline-secondary,
-  html[data-theme="dark"] .ler-explore-card,
-  html[data-theme="dark"] .rst-content details.sd-dropdown,
-  html[data-theme="dark"] .rst-content .rst-footer-buttons .btn {
-    background: var(--ler-surface) !important;
-    color: var(--astropy-text) !important;
-    -webkit-backdrop-filter: none; backdrop-filter: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ler-topnav *, .rst-content *, #themeSwitcher {
-    transition: none !important;
-    animation: none !important;
-  }
-  .ler-homepage .sd-btn:hover, .ler-homepage .ler-badge-link:hover, .ler-explore-card:hover { transform: none; }
-  html { scroll-behavior: auto !important; }
+/* Reduce spacing below the navigation bar on all pages */
+.wy-nav-content-wrap {
+    padding-top: calc(var(--ler-nav-height) + 0.5rem) !important;
 }
 
-@media (max-width: 1050px) and (prefers-reduced-transparency: reduce) {
-  .ler-dropdown, html[data-theme="dark"] .ler-dropdown { background: #2c3648; }
+.wy-nav-content {
+    padding-top: 0.5rem !important;
 }
-@media (prefers-reduced-transparency: reduce) {
-  .ler-topnav, .ler-dropdown, .ler-dropdown *,
-  html[data-theme="dark"] .ler-topnav, html[data-theme="dark"] .ler-dropdown {
-    -webkit-backdrop-filter: none; backdrop-filter: none;
-  }
-  .rst-content details.sd-dropdown summary.sd-card-header { background: transparent !important; }
+
+.rst-content h1 {
+    margin-top: 0;
 }

@@ -17,10 +17,10 @@
 {% block extrabody %}
 <header class="ler-topnav" role="banner">
   <div class="ler-topnav-inner">
-    <a class="ler-brand" href="{{ pathto(master_doc) }}">
-      <img src="{{ pathto('_static/lerlogo.png', 1) }}" alt="" class="ler-brand-logo" />
-      <span class="ler-brand-name">ler</span>
-    </a>
+    <div class="ler-brand">
+      <img src="{{ pathto('_static/lerlogo.png', 1) }}" alt="ler logo" class="ler-brand-logo" />
+      <a class="ler-brand-name" href="{{ pathto(master_doc) }}">ler</a>
+    </div>
 
     <button class="ler-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="ler-main-nav ler-nav-tools">
       <span></span><span></span><span></span>
@@ -63,6 +63,11 @@
 </header>
 <script>
   document.addEventListener("DOMContentLoaded", function () {
+    // Remove the automatic Sphinx image link from the homepage logo only.
+    document.querySelectorAll('.ler-homepage a.image-reference > img[alt="ler logo"]').forEach(function (logo) {
+      var link = logo.parentElement;
+      link.replaceWith(logo);
+    });
     var header = document.querySelector(".ler-topnav");
     if (!header) return;
     var toggle = header.querySelector(".ler-nav-toggle");
@@ -134,7 +139,7 @@
       setMobile(false);
       if (wasInHeader && mobile.matches && !active.closest(".ler-brand")) toggle.focus();
       else if (wasInHeader && item) item.querySelector(".ler-nav-link").focus();
-      else if (wasInHeader && active === toggle) header.querySelector(".ler-brand").focus();
+      else if (wasInHeader && active === toggle) header.querySelector(".ler-brand-name").focus();
     }
     if (mobile.addEventListener) mobile.addEventListener("change", resetNav);
     else if (mobile.addListener) mobile.addListener(resetNav);

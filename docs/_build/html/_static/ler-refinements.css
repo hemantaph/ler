@@ -1,0 +1,158 @@
+/* LeR: requested Liquid Glass refinements only.
+   The original custom.css supplies typography, colours, corner radii,
+   shadows, page background and the scientific figure styling. */
+:root {
+  --ler-nav-height: 46px;
+  --ler-glass-blur: 3px;
+}
+html { scroll-padding-top: 62px; }
+
+/* Compact navigation. */
+.ler-topnav-inner { height: var(--ler-nav-height); }
+.ler-brand-logo { height: 26px; }
+.ler-brand-name { color: inherit !important; text-decoration: none !important; }
+.ler-nav-link { padding-block: .3rem; white-space: nowrap; }
+.ler-nav-search input[type="text"],
+.ler-nav-search input[type="text"]:focus { width: 190px; height: 30px; }
+.ler-nav-search input[type="text"] { background-color: rgba(255,255,255,.07); }
+.ler-nav-search input[type="text"]:focus { background-color: rgba(255,255,255,.12); }
+.wy-nav-content-wrap { padding-top: calc(var(--ler-nav-height) + 1.5rem); }
+
+/* Enlarge only the initial 'ler' in the full package-name rubric. */
+.ler-homepage .ler-name > .red:first-child { font-size: 1.0em; }
+/* Sphinx may wrap a scaled image in a link; the template unwraps the logo.
+   This also prevents pointer activation before the script runs. */
+.ler-homepage a.image-reference:has(> img[alt="ler logo"]) { pointer-events: none; cursor: default; }
+
+/* Keep the same gradient hues, but use lighter glass tints and less blur. */
+.ler-topnav {
+  background: linear-gradient(115deg, rgba(28,36,52,.63), rgba(20,26,40,.53) 65%, rgba(43,32,35,.55));
+}
+html[data-theme="dark"] .ler-topnav {
+  background: linear-gradient(115deg, rgba(18,24,36,.63), rgba(12,16,26,.53) 65%, rgba(37,26,30,.55));
+}
+.ler-dropdown {
+  background: linear-gradient(135deg, rgba(255,255,255,.70), rgba(255,255,255,.55));
+  top: 100%;
+  max-height: calc(100dvh - 60px);
+  overflow-y: auto;
+}
+html[data-theme="dark"] .ler-dropdown {
+  background: linear-gradient(135deg, rgba(30,38,52,.70), rgba(20,26,38,.60));
+}
+/* Retain the existing keyboard/click disclosure behaviour. */
+.ler-has-dropdown:hover > .ler-dropdown { display: none; }
+.ler-has-dropdown.is-open > .ler-dropdown,
+.ler-has-dropdown.is-open:hover > .ler-dropdown { display: block; }
+.ler-dropdown a { white-space: normal; overflow-wrap: anywhere; }
+.ler-topnav :focus-visible { outline: 2px solid var(--astropy-orange-light); outline-offset: 2px; }
+
+.ler-homepage {
+  --ler-surface-gradient: linear-gradient(115deg,
+    color-mix(in srgb, var(--ler-cyan) 20%, white),
+    rgb(255 255 255 / 66%) 52%,
+    color-mix(in srgb, var(--astropy-orange-light) 10%, white));
+}
+html[data-theme="dark"] .ler-homepage {
+  --ler-surface-gradient: linear-gradient(115deg,
+    color-mix(in srgb, var(--ler-cyan) 10%, var(--astropy-navy-dark)),
+    var(--astropy-navy-dark) 52%,
+    color-mix(in srgb, var(--astropy-orange) 9%, var(--astropy-navy-dark)));
+}
+.ler-homepage .ler-explore-card,
+.ler-homepage .ler-badge,
+.ler-homepage .sd-btn-outline-secondary,
+html[data-theme="dark"] .ler-homepage :is(.ler-explore-card, .sd-btn-outline-secondary) {
+  background: var(--ler-surface-gradient) !important;
+}
+.rst-content .rst-footer-buttons .btn {
+  background: linear-gradient(135deg, rgba(255,255,255,.26), rgba(233,239,248,.09)) !important;
+}
+html[data-theme="dark"] .rst-content .rst-footer-buttons .btn {
+  background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.035)) !important;
+}
+.ler-homepage .sd-btn-primary {
+  background: linear-gradient(115deg, var(--astropy-orange), var(--astropy-orange-hover)) !important;
+}
+.ler-homepage .sd-btn-primary:hover {
+  background: linear-gradient(115deg, var(--astropy-orange-hover), color-mix(in srgb, var(--astropy-orange-hover) 87%, var(--astropy-navy))) !important;
+}
+.ler-homepage .sd-btn-outline-secondary:hover {
+  background: linear-gradient(135deg, rgba(34,41,56,.70), rgba(21,26,36,.60)) !important;
+}
+html[data-theme="dark"] .ler-homepage .sd-btn-outline-secondary:hover,
+.rst-content .rst-footer-buttons .btn:hover,
+html[data-theme="dark"] .rst-content .rst-footer-buttons .btn:hover {
+  background: linear-gradient(135deg, rgba(249,108,42,.70), rgba(232,89,12,.60)) !important;
+}
+
+/* Code blocks remain Liquid Glass, with the original syntax colours and
+   16px radius inherited from custom.css. */
+.rst-content div[class^="highlight"] pre {
+  background: linear-gradient(135deg, rgba(30,38,54,.72), rgba(20,26,38,.62)) !important;
+}
+html[data-theme="dark"] .rst-content div[class^="highlight"] pre {
+  background: linear-gradient(135deg, rgba(22,28,40,.72), rgba(14,18,28,.62)) !important;
+}
+.rst-content .admonition,
+.rst-content details.sd-dropdown {
+  background: linear-gradient(135deg, rgba(255,255,255,.24), rgba(255,255,255,.09)) !important;
+}
+html[data-theme="dark"] .rst-content .admonition,
+html[data-theme="dark"] .rst-content details.sd-dropdown {
+  background: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.03)) !important;
+}
+
+/* All existing glass surfaces use the same reduced blur. No element-level
+   opacity (which would also fade the text). */
+.ler-topnav, html[data-theme="dark"] .ler-topnav,
+.ler-dropdown, html[data-theme="dark"] .ler-dropdown,
+.ler-homepage .ler-badge, .ler-homepage .sd-btn-primary,
+.ler-homepage .sd-btn-outline-secondary,
+.ler-explore-card, .rst-content div[class^="highlight"] pre,
+.rst-content .admonition, .rst-content details.sd-dropdown,
+.rst-content .rst-footer-buttons .btn {
+  -webkit-backdrop-filter: blur(var(--ler-glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--ler-glass-blur)) saturate(150%);
+}
+
+/* No additional background or rounding for the results figure. The SVG's
+   original colours and existing dark-mode treatment come from custom.css. */
+.ler-homepage img.ler-results-figure,
+html[data-theme="dark"] .ler-homepage img.ler-results-figure,
+.ler-homepage .image-reference:has(> img.ler-results-figure) {
+  background: transparent !important;
+}
+
+/* Keep the existing responsive menu, with a shorter closed header. */
+@media (max-width: 1050px) {
+  .ler-topnav-inner { flex-wrap: wrap; height: auto; min-height: 48px; padding: 6px 1rem; gap: .5rem; }
+  .ler-nav-toggle { display: inline-flex; margin-left: auto; }
+  .ler-nav, .ler-topnav-right { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: .35rem; }
+  .ler-topnav.is-open .ler-nav, .ler-topnav.is-open .ler-topnav-right { display: flex; }
+  .ler-topnav.is-open { max-height: 100vh; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
+  .ler-nav-link { width: 100%; justify-content: space-between; }
+  .ler-dropdown, html[data-theme="dark"] .ler-dropdown {
+    position: static; max-height: none; overflow: visible;
+    margin: .25rem 0 .5rem; box-shadow: none;
+    background: linear-gradient(135deg, rgba(34,41,56,.40), rgba(21,26,36,.27));
+  }
+  .ler-dropdown a, html[data-theme="dark"] .ler-dropdown a { color: #e2e8f0 !important; padding-left: 1.5rem; }
+  .ler-dropdown a:hover, html[data-theme="dark"] .ler-dropdown a:hover { background: rgba(255,255,255,.08); color: var(--astropy-orange-light) !important; }
+  .ler-nav-search input[type="text"], .ler-nav-search input[type="text"]:focus { width: 100%; }
+  .wy-nav-content-wrap { padding: calc(48px + .75rem) .5rem 2rem; }
+  .wy-nav-content-wrap .wy-nav-content { padding: 1rem .75rem !important; }
+}
+
+/* Reduce spacing below the navigation bar on all pages */
+.wy-nav-content-wrap {
+    padding-top: calc(var(--ler-nav-height) + 0.5rem) !important;
+}
+
+.wy-nav-content {
+    padding-top: 0.5rem !important;
+}
+
+.rst-content h1 {
+    margin-top: 0;
+}

@@ -45,6 +45,26 @@ detector selection to obtain detectable populations and rates.
      </a>
    </p>
 
+
+.. rubric:: Strong lensing of gravitational waves from a binary black hole merger by a foreground galaxy
+
+.. raw:: html
+
+   <div class="ler-lensing-banner">
+       <iframe
+           src="_static/gwlensing_banner.html"
+           title="Strong gravitational lensing"
+           style="width:100%; height:100%;
+                  border:0; display:block;
+                  pointer-events:none;">
+       </iframe>
+   </div>
+
+
+Animation credits: `Hemanta <https://ler.hemantaph.com/#term-Lensing-of-gravitational-waves>`__ and
+`Xavier Garcia Sàbat <https://github.com/XxavierGarcia/gw-lensing-animation>`__.
+See `Xavier’s project <https://github.com/XxavierGarcia/gw-lensing-animation>`__ for a more detailed animation.
+
 Explore the documentation
 -------------------------
 
@@ -162,7 +182,7 @@ Example simulation results
 
 .. figure:: _static/ler_results.svg
    :class: ler-results-figure
-   :width: 82%
+   :width: 95%
    :align: center
    :target: _static/ler_results.svg
    :alt: Source and lens redshifts, image configuration for an example lensed BBH, detectable populations, and predicted BBH and BNS rates for O4 and third-generation networks.

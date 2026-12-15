@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<!--
+Inspiral ripple visualisation inspired by https://github.com/XxavierGarcia/gw-lensing-animation
+MIT License
+
+Copyright (c) 2026 Xavier Garcia Sàbat
+Copyright (c) 2023 Phurailatpam Hemantakumar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gravitational-wave strong lensing</title>
+  <style>
+    :root {
+      --animation-opacity: 1.0;
+      --figure-height: 340px;  /* Fixed render height: controls figure scale. */
+      --figure-width: 900px;   /* Scale down only below this panel width. */
+      --panel-height: 340px;   /* Visible crop height, independent of scale. */
+      --figure-offset-y: -27px; /* Positive moves the figure down. */
+    }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+    body { display: block; }
+    #scene { position: relative; width: 100%; height: var(--panel-height); overflow: hidden; }
+    #scene canvas {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(calc(-50% + var(--figure-offset-y)));
+      width: 100%;
+      height: var(--figure-height);
+      opacity: var(--animation-opacity);
+      pointer-events: none;
+    }
+    /* The 3D scene has its original black starfield in both themes.
+       Canvas opacity allows the documentation background to show through. */
+    #fallback { color: #64748b; font: 14px system-ui, sans-serif; text-align: center; }
+    html[data-theme="dark"] #fallback { color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div id="scene" role="img" aria-label="Schematic animation of a binary black hole merger, two lensed wave paths around a galaxy, and their arrival at a gravitational-wave detector.">
+    <p id="fallback">Loading gravitational-wave lensing animation…</p>
+  </div>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module">
+    // Adapted from LeR docs/_static/gwlensing_non_rotating.html.
+    // Schematic visualisation: the paths, amplitudes and travel times are illustrative.
+    import * as THREE from 'three';
+    import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+    import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+
+    const stage = document.getElementById('scene');
+    const fallback = document.getElementById('fallback');
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const standalone = window.parent === window;
+    if (standalone) document.documentElement.setAttribute('data-standalone', '');
+
+    // Follow sphinx_rtd_dark_mode's data-theme attribute when embedded.
+    let parentRoot = null;
+    try { if (!standalone) parentRoot = window.parent.document.documentElement; } catch (_) { /* cross-origin preview */ }
+    function getTheme() {
+      const theme = parentRoot?.getAttribute('data-theme');
+      if (theme === 'dark' || theme === 'light') return theme;
+      const requested = new URLSearchParams(location.search).get('theme');
+      if (requested === 'dark' || requested === 'light') return requested;
+      return systemTheme.matches ? 'dark' : 'light';
+    }
+
+    const PALETTES = {
+      dark: { grid: 0x65788f, wave: 0xe89560, stars: 0xffffff,
+              core: 0xfff5b6, outer: 0x9bcdd2, label: 0xffffff,
+              path: 0xd9ae92, detector: 0xd8c39a, bhEmissive: 0x2a1a14,
+              starOpacity: 1, gridOpacity: 0.5, galaxyOpacity: 0.7 },
+      // Both themes retain the original black background and white stars.
+      // A subtle palette adjustment keeps objects legible on the dark canvas.
+      light: { grid: 0x65788f, wave: 0xe89560, stars: 0xffffff,
+               core: 0xfff5b6, outer: 0xafd9dd, label: 0xffffff,
+               path: 0xd9ae92, detector: 0xcccccc, bhEmissive: 0x2a1a14,
+               starOpacity: 1, gridOpacity: 0.5, galaxyOpacity: 0.7 }
+    };
+    let scene, camera, renderer, font;
+    let spacetimePlane, staticVertices, lensingGalaxy, bh1, bh2, mergedBH, detector;
+    let detectorArm1, detectorArm2, path1, path2;
+    let starMaterial, galaxyMaterial, galaxyGeometry, galaxyRadii, textMat, lineMat, bhMaterial, baseMat;
+    const clock = new THREE.Clock(false);
+    const textLabels = [];
+    const GRID_BASE_COLOR = new THREE.Color();
+    const WAVE_COLOR = new THREE.Color();
+    const currentColor = new THREE.Color();
+
+    let waveHeadDist1 = 0, waveHeadDist2 = 0, waveActive = false;
+    let maxSlowdownEffect1 = 0, maxSlowdownEffect2 = 0;
+    const X_DISTANCE = 220, GRID_SIZE = 450, GRID_SEGMENTS = 120;
+    const GALAXY_RADIUS = 35, GRAVITY_WELL_DEPTH = 60, GRAVITY_WELL_RADIUS = 120, GRID_ELEV = 5;
+    const WAVE_AMPLITUDE = 10, WAVE_FREQUENCY = 0.15, WAVE_BEAM_WIDTH = 100, WAVE_PROPAGATION_SPEED = 250;
+    // Schematic inspiral ripples: deliberately weaker than the merger packets.
+    const INSPIRAL_RIPPLE_AMPLITUDE = 1.8;
+    const INSPIRAL_RIPPLE_RADIUS = 85;
+    const INSPIRAL_RIPPLE_TINT = 0.28;
+    const INSPIRAL_DURATION = 4.0, WAVE_DURATION = 4.8, PAUSE_DURATION = 1.5;
+    const CYCLE_DURATION = INSPIRAL_DURATION + WAVE_DURATION + PAUSE_DURATION;
+    const SOURCE_POS = new THREE.Vector3(-X_DISTANCE + 30, GRID_ELEV, 0);
+    const OBSERVER_POS = new THREE.Vector3(X_DISTANCE - 20, GRID_ELEV, 0);
+
+    function applyTheme() {
+      const theme = getTheme();
+      const p = PALETTES[theme];
+      document.documentElement.setAttribute('data-theme', theme);
+      GRID_BASE_COLOR.setHex(p.grid);
+      WAVE_COLOR.setHex(p.wave);
+      if (starMaterial) { starMaterial.color.setHex(p.stars); starMaterial.opacity = p.starOpacity; }
+      if (spacetimePlane) spacetimePlane.material.opacity = p.gridOpacity;
+      if (textMat) textMat.color.setHex(p.label);
+      for (const label of textLabels) if (label.isSprite) label.material.color.setHex(p.label);
+      if (lineMat) lineMat.color.setHex(p.path);
+      if (bhMaterial) bhMaterial.emissive.setHex(p.bhEmissive);
+      if (baseMat) baseMat.color.setHex(p.detector);
+      if (galaxyMaterial) {
+        galaxyMaterial.opacity = p.galaxyOpacity;
+        // Preserve the original additive galaxy particles in both themes.
+        galaxyMaterial.blending = THREE.AdditiveBlending;
+        galaxyMaterial.needsUpdate = true;
+        const core = new THREE.Color(p.core), outer = new THREE.Color(p.outer);
+        const c = new THREE.Color(), colors = galaxyGeometry.attributes.color;
+        for (let i = 0; i < galaxyRadii.length; i++) {
+          c.copy(core).lerp(outer, galaxyRadii[i] * 1.2);
+          colors.setXYZ(i, c.r, c.g, c.b);
+        }
+        colors.needsUpdate = true;
+      }
+    }
+
+    function onWindowResize() {
+      const w = Math.max(1, stage.clientWidth);
+      // Measure the actual fixed-height canvas in CSS pixels, not the crop.
+      const h = Math.max(1, renderer.domElement.clientHeight);
+      camera.aspect = w / h;
+      camera.fov = 16;
+      // Keep the desktop scale, but zoom out on narrower panels.
+      const figureWidth = parseFloat(
+        getComputedStyle(stage).getPropertyValue('--figure-width')
+      ) || 900;
+      camera.zoom = Math.min(1, w / figureWidth);
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    }
+
+    async function init() {
+      applyTheme();
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x000000);
+      camera = new THREE.PerspectiveCamera(16, 3, 0.1, 2000);
+      // Fixed viewing angle: change CAMERA_AZIMUTH_DEG to rotate the viewpoint.
+      const CAMERA_AZIMUTH_DEG = 30;
+      const CAMERA_HEIGHT = 350;
+      const CAMERA_RADIUS = 680;
+      const angle = THREE.MathUtils.degToRad(CAMERA_AZIMUTH_DEG);
+      camera.position.set(
+        CAMERA_RADIUS * Math.sin(angle),
+        CAMERA_HEIGHT,
+        CAMERA_RADIUS * Math.cos(angle)
+      );
+      camera.lookAt(0, 0, 0);
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      stage.appendChild(renderer.domElement);
+      onWindowResize();
+      scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+      const directionalLight = new THREE.DirectionalLight(0xffffff, 1.0);
+      directionalLight.position.set(100, 200, 150);
+      scene.add(directionalLight);
+      createStarfield();
+      createSpacetimeGrid();
+      createLensingGalaxy();
+      createBBHSource();
+      createDetector();
+      createWavePaths();
+      // Keep the source's original 3D text geometry. If its CDN font fails,
+      // use canvas sprites rather than blocking the animation.
+      try {
+        font = await new FontLoader().loadAsync('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/fonts/helvetiker_regular.typeface.json');
+      } catch (_) { font = null; }
+      createLabels();
+      applyTheme();
+      if (parentRoot) new MutationObserver(applyTheme).observe(parentRoot, { attributes: true, attributeFilter: ['data-theme'] });
+      systemTheme.addEventListener('change', applyTheme);
+      new ResizeObserver(onWindowResize).observe(stage);
+      fallback.hidden = true;
+      clock.start();
+      animate();
+    }
+
+    function createStarfield() {
+      const starVertices = [];
+      for (let i = 0; i < 10000; i++) {
+        starVertices.push(THREE.MathUtils.randFloatSpread(2000), THREE.MathUtils.randFloatSpread(2000), THREE.MathUtils.randFloatSpread(2000));
+      }
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(starVertices, 3));
+      starMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.7 });
+      scene.add(new THREE.Points(geometry, starMaterial));
+    }
+
+    function createSpacetimeGrid() {
+      const geometry = new THREE.PlaneGeometry(GRID_SIZE, GRID_SIZE, GRID_SEGMENTS, GRID_SEGMENTS);
+      const material = new THREE.MeshBasicMaterial({ wireframe: true, vertexColors: true, transparent: true, opacity: 0.5 });
+      spacetimePlane = new THREE.Mesh(geometry, material);
+      spacetimePlane.rotation.x = -Math.PI / 2;
+      scene.add(spacetimePlane);
+      const vertices = geometry.attributes.position;
+      for (let i = 0; i < vertices.count; i++) {
+        const dist = Math.hypot(vertices.getX(i), vertices.getY(i));
+        if (dist < GRAVITY_WELL_RADIUS) {
+          const smoothFactor = 0.5 * (1 + Math.cos(Math.PI * dist / GRAVITY_WELL_RADIUS));
+          vertices.setZ(i, -GRAVITY_WELL_DEPTH * smoothFactor);
+        }
+      }
+      staticVertices = new Float32Array(vertices.array);
+      geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(staticVertices.length), 3));
+      vertices.needsUpdate = true;
+    }
+
+    function createLensingGalaxy() {
+      lensingGalaxy = new THREE.Group();
+      const particleCount = 30000;
+      const positions = new Float32Array(particleCount * 3);
+      galaxyRadii = new Float32Array(particleCount);
+      for (let i = 0; i < particleCount; i++) {
+        const r = GALAXY_RADIUS * Math.cbrt(Math.random());
+        const theta = Math.random() * 2 * Math.PI;
+        const phi = Math.acos(2 * Math.random() - 1);
+        positions.set([r * Math.sin(phi) * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta), r * Math.cos(phi)], i * 3);
+        galaxyRadii[i] = r / GALAXY_RADIUS;
+      }
+      galaxyGeometry = new THREE.BufferGeometry();
+      galaxyGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      galaxyGeometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(particleCount * 3), 3));
+      galaxyMaterial = new THREE.PointsMaterial({ size: 0.3, vertexColors: true, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.7 });
+      lensingGalaxy.add(new THREE.Points(galaxyGeometry, galaxyMaterial));
+      scene.add(lensingGalaxy);
+    }
+
+    function createBBHSource() {
+      bhMaterial = new THREE.MeshPhongMaterial({ color: 0x0b0b0d, shininess: 80, emissive: 0x2a1a14, specular: 0xc48a63 });
+      bh1 = new THREE.Mesh(new THREE.SphereGeometry(6, 32, 32), bhMaterial);
+      bh2 = new THREE.Mesh(new THREE.SphereGeometry(5, 32, 32), bhMaterial);
+      mergedBH = new THREE.Mesh(new THREE.SphereGeometry(7, 32, 32), bhMaterial);
+      const sourceGroup = new THREE.Group();
+      sourceGroup.add(bh1, bh2, mergedBH);
+      sourceGroup.position.copy(SOURCE_POS);
+      scene.add(sourceGroup);
+    }
+
+    function createDetector() {
+      detector = new THREE.Group();
+      baseMat = new THREE.MeshPhongMaterial({ color: 0xcccccc, shininess: 80 });
+      detector.add(new THREE.Mesh(new THREE.BoxGeometry(8, 4, 8), baseMat));
+      const armGeo = new THREE.CylinderGeometry(0.8, 0.8, 30, 8);
+      detectorArm1 = new THREE.Mesh(armGeo, baseMat);
+      detectorArm1.rotation.z = Math.PI / 2;
+      detectorArm1.position.x = 15;
+      detectorArm2 = new THREE.Mesh(armGeo, baseMat);
+      detectorArm2.rotation.x = Math.PI / 2;
+      detectorArm2.position.z = 15;
+      detector.add(detectorArm1, detectorArm2);
+      detector.position.copy(OBSERVER_POS);
+      detector.rotation.y = -Math.PI / 2;
+      scene.add(detector);
+    }
+
+    function createLabels() {
+      textMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      function createText(text, position, size = 8) {
+        let mesh;
+        if (font) {
+          const geo = new TextGeometry(text, { font, size, height: 0.5 });
+          geo.center();
+          mesh = new THREE.Mesh(geo, textMat);
+          mesh.quaternion.copy(camera.quaternion);
+        } else {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          ctx.font = '48px Arial, sans-serif';
+          canvas.width = Math.ceil(ctx.measureText(text).width) + 8;
+          canvas.height = 60;
+          ctx.font = '48px Arial, sans-serif';
+          ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle';
+          ctx.fillText(text, 4, 30);
+          const texture = new THREE.CanvasTexture(canvas);
+          mesh = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, color: PALETTES[getTheme()].label, transparent: true }));
+          mesh.scale.set(size * canvas.width / 48, size * canvas.height / 48, 1);
+        }
+        mesh.position.copy(position);
+        scene.add(mesh);
+        textLabels.push(mesh);
+      }
+      createText('Source (BBH Merger)', SOURCE_POS.clone().add(new THREE.Vector3(0, 20, 0)));
+      createText('Lensing Galaxy', new THREE.Vector3(0, GALAXY_RADIUS + 15, 0));
+      createText('Detector', OBSERVER_POS.clone().add(new THREE.Vector3(0, 20, 0)));
+    }
+
+    function createWavePaths() {
+      const pathSeparation = 65, pathDip = -GRAVITY_WELL_DEPTH * 0.8;
+      path1 = new THREE.CatmullRomCurve3([SOURCE_POS, new THREE.Vector3(0, pathDip, pathSeparation), OBSERVER_POS]);
+      path2 = new THREE.CatmullRomCurve3([SOURCE_POS, new THREE.Vector3(0, pathDip, -pathSeparation), OBSERVER_POS]);
+      lineMat = new THREE.LineDashedMaterial({ color: 0xd9ae92, dashSize: 5, gapSize: 5, transparent: true, opacity: 0.5 });
+      for (const path of [path1, path2]) {
+        const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(path.getPoints(100)), lineMat);
+        line.computeLineDistances();
+        scene.add(line);
+      }
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      // getDelta already updates elapsedTime; avoid a second clock tick.
+      const deltaTime = clock.getDelta();
+      const elapsedTime = clock.elapsedTime;
+      const cycleTime = elapsedTime % CYCLE_DURATION;
+      const isWavePhase = cycleTime > INSPIRAL_DURATION && cycleTime < INSPIRAL_DURATION + WAVE_DURATION;
+      if (isWavePhase && !waveActive) {
+        waveActive = true;
+        waveHeadDist1 = waveHeadDist2 = maxSlowdownEffect1 = maxSlowdownEffect2 = 0;
+      } else if (!isWavePhase) waveActive = false;
+      if (cycleTime < INSPIRAL_DURATION) {
+        bh1.visible = bh2.visible = true; mergedBH.visible = false;
+        const progress = cycleTime / INSPIRAL_DURATION;
+        const currentRadius = 22 * (1 - progress);
+        const angularSpeed = 1 + progress * 15;
+        bh1.position.x = currentRadius * Math.cos(cycleTime * angularSpeed);
+        bh1.position.z = currentRadius * Math.sin(cycleTime * angularSpeed);
+        bh2.position.x = -bh1.position.x;
+        bh2.position.z = -bh1.position.z;
+      } else {
+        bh1.visible = bh2.visible = false; mergedBH.visible = true;
+      }
+      const pathLength = path1.getLength();
+      const slowdownCenter = pathLength / 2, slowdownRadius = 100;
+      function slowdownEffect(distance) {
+        const dist = Math.abs(distance - slowdownCenter);
+        return dist < slowdownRadius ? (Math.cos(dist / slowdownRadius * Math.PI) + 1) / 2 : 0;
+      }
+      if (waveActive) {
+        waveHeadDist1 += WAVE_PROPAGATION_SPEED * (1 - (1 - 0.6) * slowdownEffect(waveHeadDist1)) * deltaTime;
+        waveHeadDist2 += WAVE_PROPAGATION_SPEED * (1 - (1 - 0.2) * slowdownEffect(waveHeadDist2)) * deltaTime;
+        maxSlowdownEffect1 = Math.max(maxSlowdownEffect1, slowdownEffect(waveHeadDist1));
+        maxSlowdownEffect2 = Math.max(maxSlowdownEffect2, slowdownEffect(waveHeadDist2));
+      }
+      const waveProgress1 = Math.min(1, waveHeadDist1 / pathLength);
+      const waveProgress2 = Math.min(1, waveHeadDist2 / pathLength);
+      const waveHeadPos1 = path1.getPointAt(waveProgress1), waveHeadPos2 = path2.getPointAt(waveProgress2);
+      const vertices = spacetimePlane.geometry.attributes.position, colors = spacetimePlane.geometry.attributes.color;
+      const currentAmplitude1 = WAVE_AMPLITUDE * (1 + (1.5 - 1) * maxSlowdownEffect1);
+      const currentAmplitude2 = WAVE_AMPLITUDE * (1 + (2.5 - 1) * maxSlowdownEffect2);
+      for (let i = 0; i < vertices.count; i++) {
+        const x = vertices.getX(i), z = vertices.getY(i);
+        const distFromSource = Math.hypot(x - SOURCE_POS.x, z - SOURCE_POS.z);
+        const distToHead1 = Math.hypot(x - waveHeadPos1.x, z - waveHeadPos1.z);
+        const distToHead2 = Math.hypot(x - waveHeadPos2.x, z - waveHeadPos2.z);
+        const falloff1 = waveActive && distToHead1 < WAVE_BEAM_WIDTH && waveProgress1 < 1 ? (1 - distToHead1 / WAVE_BEAM_WIDTH) ** 2 : 0;
+        const falloff2 = waveActive && distToHead2 < WAVE_BEAM_WIDTH && waveProgress2 < 1 ? (1 - distToHead2 / WAVE_BEAM_WIDTH) ** 2 : 0;
+        const ripple1 = currentAmplitude1 * Math.sin((distFromSource - waveHeadDist1) * WAVE_FREQUENCY);
+        const ripple2 = currentAmplitude2 * Math.sin((distFromSource - waveHeadDist2) * WAVE_FREQUENCY);
+        // Local, outgoing quadrupole-like ripples from the inspiralling BBH.
+        // The plane is rotated by -pi/2, so local y corresponds to world -z.
+        // Use the same orbital phase as the existing binary, at retarded time.
+        let inspiralDisplacement = 0, inspiralTint = 0;
+        if (distFromSource < INSPIRAL_RIPPLE_RADIUS) {
+          const tEmit = cycleTime - distFromSource / WAVE_PROPAGATION_SPEED;
+          if (tEmit > 0 && tEmit < INSPIRAL_DURATION) {
+            const p = tEmit / INSPIRAL_DURATION;
+            const phase = tEmit * (1 + 15 * p);
+            const azimuth = Math.atan2(-z - SOURCE_POS.z, x - SOURCE_POS.x);
+            const radial = THREE.MathUtils.smoothstep(distFromSource, 8, 20) *
+              (1 - THREE.MathUtils.smoothstep(distFromSource, 30, INSPIRAL_RIPPLE_RADIUS));
+            const taper = THREE.MathUtils.smoothstep(tEmit, 0, 0.25) *
+              (1 - THREE.MathUtils.smoothstep(tEmit, INSPIRAL_DURATION - 0.12, INSPIRAL_DURATION));
+            const envelope = radial * taper * (0.25 + 0.75 * p * p);
+            const pattern = Math.cos(2 * (azimuth - phase));
+            inspiralDisplacement = INSPIRAL_RIPPLE_AMPLITUDE * envelope * pattern;
+            inspiralTint = INSPIRAL_RIPPLE_TINT * envelope * Math.abs(pattern);
+          }
+        }
+        vertices.setZ(i, staticVertices[i * 3 + 2] + ripple1 * falloff1 + ripple2 * falloff2 + inspiralDisplacement);
+        currentColor.copy(GRID_BASE_COLOR).lerp(WAVE_COLOR, Math.max(falloff1, falloff2, inspiralTint));
+        colors.setXYZ(i, currentColor.r, currentColor.g, currentColor.b);
+      }
+      vertices.needsUpdate = colors.needsUpdate = true;
+      // MeshBasicMaterial is unlit, so normals need not be recomputed.
+      let detectorStrain = 0;
+      const detectorWidth = WAVE_BEAM_WIDTH * 1.5;
+      const d1 = OBSERVER_POS.distanceTo(waveHeadPos1), d2 = OBSERVER_POS.distanceTo(waveHeadPos2);
+      if (waveActive && d1 < detectorWidth && waveProgress1 < 1) detectorStrain = (1 - d1 / detectorWidth) ** 2 * Math.sin(elapsedTime * 6 * Math.PI);
+      if (waveActive && d2 < detectorWidth && waveProgress2 < 1) detectorStrain += (1 - d2 / detectorWidth) ** 2 * Math.sin(elapsedTime * 6 * Math.PI + Math.PI / 2);
+      detectorStrain = THREE.MathUtils.clamp(detectorStrain, -1, 1);
+      detectorArm1.scale.y = THREE.MathUtils.clamp(1 + 0.5 * detectorStrain, 0.7, 1.3);
+      detectorArm2.scale.y = THREE.MathUtils.clamp(1 - 0.5 * detectorStrain, 0.7, 1.3);
+      renderer.render(scene, camera);
+    }
+
+    init().catch(error => {
+      console.error(error);
+      fallback.hidden = false;
+      fallback.textContent = 'The animation requires WebGL and access to the Three.js CDN.';
+    });
+  </script>
+</body>
+</html>
