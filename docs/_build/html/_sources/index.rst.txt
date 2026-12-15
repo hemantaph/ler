@@ -1,156 +1,391 @@
+.. rst-class:: ler-homepage
+
 Welcome to :red:`ler`'s documentation!
 =============================================
 
+.. image:: _static/lerlogo.png
+   :width: 220px
+   :align: center
+   :alt: ler logo
+
+.. rubric:: :red:`ler` : :red_first:`LVK` (LIGO-Virgo-KAGRA) :red_first:`Event` (compact-binary mergers) :red_first:`Rate` calculator and simulator
+   :class: ler-name
+
+.. container:: ler-metadata
+
+   .. raw:: html
+
+      <div class="ler-badges">
+        <a class="ler-badge ler-badge-link" href="https://pypi.org/project/ler/" target="_blank" rel="noopener noreferrer">PyPI v<span class="ler-pypi-version"></span></a>
+        <a class="ler-badge ler-badge-link" href="https://doi.org/10.21105/joss.07420" target="_blank" rel="noopener noreferrer">JOSS 2026</a>
+        <a class="ler-badge ler-badge-link" href="https://arxiv.org/abs/2407.07526" target="_blank" rel="noopener noreferrer">arXiv:2407.07526</a>
+      </div>
+
+**ler** is a Python package that uses Monte Carlo simulations to generate unlensed
+and strongly lensed compact-binary gravitational-wave populations and estimate
+their detectable event rates. It samples compact-binary sources and lens
+galaxies, solves the lens equation for the individual images, and applies
+detector selection to obtain detectable populations and rates.
+
 .. raw:: html
 
-   <div style="text-align: center; margin-top: 0px; margin-bottom: 10px; padding-top: 0px; padding-bottom: 10px;">
-      <img src="_static/lerlogo.png" width="220" alt="ler logo">
-   </div>
+   <p class="ler-home-actions">
+     <a class="sd-btn sd-btn-primary" href="#quick-start">Quick start</a>
+     <a class="sd-btn sd-btn-outline-secondary" href="https://colab.research.google.com/drive/14OMlNVn-cbF6Cddu3NaKVPYNj96a13g6?usp=sharing" target="_blank" rel="noopener noreferrer">
+       <svg class="ler-icon" viewBox="0 0 24 24" stroke-width="1.8"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+       Try in Colab
+     </a>
+     <a class="sd-btn sd-btn-outline-secondary" href="https://github.com/hemantaph/ler" target="_blank" rel="noopener noreferrer">
+       <svg class="ler-icon ler-icon-fill" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+       GitHub
+     </a>
+     <a class="sd-btn sd-btn-outline-secondary" href="https://pypi.org/project/ler/" target="_blank" rel="noopener noreferrer">
+       <svg class="ler-icon" viewBox="0 0 24 24" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+       Release v<span class="ler-pypi-version"></span>
+     </a>
+   </p>
 
-:red:`ler` : :red_first:`LVK` (LIGO-Virgo-KAGRA) :red_first:`Event` (compact-binary mergers) :red_first:`Rate` calculator and simulator
-----------------------------------------------------------------------------------------
+Explore the documentation
+-------------------------
 
-**Try ler now at** `Google Colab Notebook <https://colab.research.google.com/drive/14OMlNVn-cbF6Cddu3NaKVPYNj96a13g6?usp=sharing>`_! See the `ler paper <https://arxiv.org/abs/2407.07526>`_ for a detailed technical overview.
+.. grid:: 1 1 2 2
+   :gutter: 3
+   :class-container: ler-explore-grid
 
-``ler`` (/ˈɛlɚ/) is a statistical-based Python package whose core function is to calculate detectable rates of gravitational wave events (both lensed and unlensed). It provides a comprehensive framework for simulating compact binary coalescence events and their detection by ground-based gravitational wave detectors.
+   .. grid-item-card::
+      :link: Installation
+      :link-type: doc
+      :class-card: ler-explore-card
 
-``ler`` is closely integrated with the ``gwsnr`` package (`see gwsnr documentation <https://gwsnr.hemantaph.com>`_), which provides efficient gravitational-wave Signal-to-Noise Ratio calculation. This allows researchers to perform fast Probability of Detection (:math:`P_{\text{det}}`) calculations for population studies and hierarchical Bayesian inference with selection effects.
+      .. raw:: html
 
-For a detailed technical overview, see the :doc:`Summary` section, and browse the topics under :blue:`CONTENTS` in the sidebar (or top-left menu) of your browser.
+         <div class="ler-card-icon">
+           <svg viewBox="0 0 24 24" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="2"></rect><polyline points="7 9 11 12 7 15"></polyline><line x1="13" y1="15" x2="17" y2="15"></line></svg>
+         </div>
 
+      **Getting started**
 
-Quick Start
+      Installation, configuration, and your first rate calculation.
+
+      Installation →
+
+   .. grid-item-card::
+      :link: tutorials
+      :link-type: doc
+      :class-card: ler-explore-card
+
+      .. raw:: html
+
+         <div class="ler-card-icon">
+           <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+         </div>
+
+      **Tutorials and examples**
+
+      Practical notebooks for population simulation and rate estimation.
+
+      Explore examples →
+
+   .. grid-item-card::
+      :link: Summary
+      :link-type: doc
+      :class-card: ler-explore-card
+
+      .. raw:: html
+
+         <div class="ler-card-icon">
+           <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M18 4H6l6 8-6 8h12"></path></svg>
+         </div>
+
+      **Scientific framework**
+
+      Mathematical formulations, astrophysical models, and assumptions.
+
+      Scientific methods →
+
+   .. grid-item-card::
+      :link: autoapi/ler/rates/index
+      :link-type: doc
+      :class-card: ler-explore-card
+
+      .. raw:: html
+
+         <div class="ler-card-icon">
+           <svg viewBox="0 0 24 24" stroke-width="1.75"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="14" y1="4" x2="10" y2="20"></line></svg>
+         </div>
+
+      **API reference**
+
+      Classes, functions, parameters, and return values.
+
+      Browse API →
+
+.. _quick-start:
+
+Quick start
 -----------
 
-Install the package using pip:
+Install ler from PyPI.
 
 .. code-block:: bash
 
    pip install ler
 
-Then, calculate gravitational wave event rates:
+In a fresh directory, simulate 100,000 binary black hole mergers from each
+population and calculate their detectable rates in mergers per observer year.
 
 .. code-block:: python
 
    from ler import LeR
 
-   # Initialize the rate calculator
-   ler = LeR()
+   ler = LeR(npool=4, event_type="BBH")
 
-   # Generate unlensed and lensed event parameters
-   unlensed_param = ler.unlensed_cbc_statistics(size=1000)
-   lensed_param = ler.lensed_cbc_statistics(size=1000)
+   # Simulate the two populations
+   unlensed = ler.unlensed_cbc_statistics(size=100000, resume=False)
+   lensed = ler.lensed_cbc_statistics(size=100000, resume=False)
 
-   # Calculate detectable rates
-   unlensed_rate, unlensed_param_detected = ler.unlensed_rate()
-   lensed_rate, lensed_param_detected = ler.lensed_rate()
+   # Calculate detectable rates and select detectable mergers
+   R_U, unlensed_detected = ler.unlensed_rate()
+   R_L, lensed_detected = ler.lensed_rate()
 
-   # compare rates
-   ratio = ler.rate_ratio()
+   # Detectable unlensed-to-lensed rate ratio
+   if R_L > 0:
+       ratio = ler.rate_ratio()
 
 .. note::
 
-   ``ler`` supports Python 3.10+ (but 3.11 recommended) and utilizes multi-core CPUs and multi-threaded CPUs when available. Refer to the :doc:`Installation` section for detailed setup instructions.
+   For a rate forecast, choose the population models, detector network, and
+   detection criteria for your analysis, and check Monte Carlo convergence.
 
-About the Project
------------
+Example simulation results
+--------------------------
 
-* **Source Code:** `github.com/hemantaph/ler <https://github.com/hemantaph/ler>`_
-* **Issue Tracker:** `Report an issue <https://github.com/hemantaph/ler/issues>`_
-* **Main Developer:** `Hemanta Ph. <https://www.hemantaph.com>`_
-* **Contributors:** Anupreeta More, Harsh Narola, Ng Chung Yin (Leo), Justin Janquart, Chris Van Den Broeck, Otto Akseli Hannuksela, Neha Singh, David Keitel
-* **Citation:** If you use ``ler`` in your research, please cite the `ler paper <https://arxiv.org/abs/2306.03827>`_.
+.. figure:: _static/ler_results.svg
+   :class: ler-results-figure
+   :width: 82%
+   :align: center
+   :target: _static/ler_results.svg
+   :alt: Source and lens redshifts, image configuration for an example lensed BBH, detectable populations, and predicted BBH and BNS rates for O4 and third-generation networks.
 
+   The marked system connects the population redshift distributions to its
+   lens configuration. Two of its four images satisfy the detection criterion.
+   The table compares unlensed and lensed merger rates for the detector networks shown.
 
+Research applications
+---------------------
+
+.. grid:: 1 1 2 2
+   :gutter: 3
+   :class-container: ler-app-grid
+
+   .. grid-item::
+
+      .. raw:: html
+
+         <div class="ler-app-item">
+           <div class="ler-card-icon">
+             <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M3 17l6-6 4 4 8-8"></path><polyline points="17 7 21 7 21 11"></polyline></svg>
+           </div>
+           <h3>GW detection forecasts</h3>
+           <p>Estimate how many compact-binary mergers current and future detector networks can observe.</p>
+         </div>
+
+   .. grid-item::
+
+      .. raw:: html
+
+         <div class="ler-app-item">
+           <div class="ler-card-icon">
+             <svg viewBox="0 0 24 24" stroke-width="1.75"><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M8.6 8.6L15.4 15.4"></path><circle cx="18" cy="6" r="2"></circle></svg>
+           </div>
+           <h3>GW lensing searches</h3>
+           <p>Generate astrophysical distributions of magnifications and time delays for candidate lensing priors.</p>
+         </div>
+
+   .. grid-item::
+
+      .. raw:: html
+
+         <div class="ler-app-item">
+           <div class="ler-card-icon">
+             <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M3 3v18h18"></path><circle cx="9" cy="13" r="1.5"></circle><circle cx="14" cy="9" r="1.5"></circle><circle cx="18" cy="15" r="1.5"></circle></svg>
+           </div>
+           <h3>Population inference</h3>
+           <p>Use detection probabilities to construct <a href="examples/selection_function.html">selection functions for hierarchical Bayesian analyses</a>.</p>
+         </div>
+
+   .. grid-item::
+
+      .. raw:: html
+
+         <div class="ler-app-item">
+           <div class="ler-card-icon">
+             <svg viewBox="0 0 24 24" stroke-width="1.75"><circle cx="12" cy="5" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><path d="M10.8 7.2L7.2 15.8M13.2 7.2l3.6 8.6"></path></svg>
+           </div>
+           <h3>Multimessenger astronomy</h3>
+           <p>Adapt the detection criterion to study strongly lensed gamma-ray bursts and GW counterparts.</p>
+         </div>
+
+Citing ler
+----------
+
+Phurailatpam et al. (2026). *ler: LVK (LIGO-Virgo-KAGRA collaboration) event
+(compact-binary mergers) rate calculator and simulator*. Journal of Open Source
+Software, **11** (124), 7420.
+
+.. raw:: html
+
+   <p class="ler-cite-actions">
+     <a class="sd-btn sd-btn-outline-secondary" href="https://doi.org/10.21105/joss.07420" target="_blank" rel="noopener noreferrer">
+       <svg class="ler-icon" viewBox="0 0 24 24" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+       JOSS Paper (10.21105/joss.07420)
+     </a>
+     <a class="sd-btn sd-btn-outline-secondary" href="https://arxiv.org/abs/2407.07526" target="_blank" rel="noopener noreferrer">
+       <svg class="ler-icon" viewBox="0 0 24 24" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+       arXiv:2407.07526
+     </a>
+   </p>
+
+.. dropdown:: BibTeX
+
+   .. code-block:: bibtex
+
+      @article{Phurailatpam2026ler,
+        author  = {Phurailatpam, Hemantakumar and More, Anupreeta and Narola, Harsh
+                   and Ng, Leo C. Y. and Janquart, Justin and Van Den Broeck, Chris
+                   and Hannuksela, Otto Akseli and Singh, Neha and Keitel, David},
+        title   = {ler: {LVK} ({LIGO-Virgo-KAGRA} collaboration) event
+                   (compact-binary mergers) rate calculator and simulator},
+        journal = {Journal of Open Source Software},
+        year    = {2026},
+        volume  = {11},
+        number  = {124},
+        pages   = {7420},
+        doi     = {10.21105/joss.07420}
+      }
+
+Development and contributions
+-----------------------------
+
+**Main developer:** `Hemantakumar Phurailatpam <https://hemantaph.com>`_
+
+**Contributors:** Anupreeta More, Harsh Narola, Leo C. Y. Ng, Justin Janquart,
+Chris Van Den Broeck, Otto Akseli Hannuksela, Neha Singh, and David Keitel.
+
+.. raw:: html
+
+   <p class="ler-dev-actions">
+     <a class="sd-btn sd-btn-outline-secondary" href="https://github.com/hemantaph/ler" target="_blank" rel="noopener noreferrer">
+       <svg class="ler-icon ler-icon-fill" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+       Source code
+     </a>
+     <a class="sd-btn sd-btn-outline-secondary" href="https://github.com/hemantaph/ler/issues" target="_blank" rel="noopener noreferrer">
+       <svg class="ler-icon" viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+       Report an issue
+     </a>
+     <a class="sd-btn sd-btn-outline-secondary" href="https://pypi.org/project/ler/" target="_blank" rel="noopener noreferrer">
+       <svg class="ler-icon" viewBox="0 0 24 24" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+       PyPI
+     </a>
+   </p>
+
+Background image: `JWST/NIRCam Cosmic Cliffs in the Carina Nebula <https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/>`_ (NASA, ESA, CSA, STScI).
 
 .. _glossary:
 
-Glossary
-========
+.. dropdown:: Scientific background and glossary
 
-.. glossary::
+   .. glossary::
 
-   Gravitational waves
+      Gravitational waves
 
-      Ripples in the fabric of spacetime, first predicted by Albert Einstein in his theory of General Relativity in 1916. They are created by some of the most violent and energetic events in the universe, such as the collision of black holes, the merging of neutron stars, or supernova explosions. These waves travel outward from their source at the speed of light, carrying information about their origins and the nature of gravity itself.
+         Ripples in the fabric of spacetime, first predicted by Albert Einstein in his theory of General Relativity in 1916. They are created by some of the most violent and energetic events in the universe, such as the collision of black holes, the merging of neutron stars, or supernova explosions. These waves travel outward from their source at the speed of light, carrying information about their origins and the nature of gravity itself.
 
-      For a century, gravitational waves remained a theoretical prediction. It wasn't until 2015 that the LIGO and Virgo collaborations made the first direct detection, an achievement that earned the 2017 Nobel Prize in Physics and opened an entirely new way of observing the cosmos.
+         For a century, gravitational waves remained a theoretical prediction. It wasn't until 2015 that the LIGO and Virgo collaborations made the first direct detection, an achievement that earned the 2017 Nobel Prize in Physics and opened an entirely new way of observing the cosmos.
 
-      .. raw:: html
+         .. raw:: html
 
-         <div style="text-align:center;">
-         <img src="_static/gw.gif" width="90%" alt="Animation of GW propagation">
-          <div style="text-align:left; max-width:90%; margin: 0 auto;">
-            <p style="font-size: 0.9em; font-family: Arial, sans-serif; line-height: 1.5em;">
-               Animation showing the propagation of gravitational waves from inspiraling binary black holes. As the waves travel, they stretch and squeeze spacetime in their path. <em>Source: <a href="https://community.wolfram.com/groups/-/m/t/790989">Jeffrey Bryant, Wolfram | Alpha, LLC.</a>.</em>
-            </p>
-         </div>
-         </div>
-
-
-
-   Lensing of gravitational waves
-
-      A process similar to the gravitational lensing of light, where gravitational waves emitted from distant astrophysical events are bent and split (strong-lensing case) into multiple images by the gravity of intervening massive objects, such as galaxies and galaxy clusters. This can magnify and change the arrival time of the gravitational waves.
-
-      .. raw:: html
-
-         <div style="text-align: center; margin-bottom: 2em;">
-         <iframe src="_static/gwlensing.html"
-            width="90%"
-            height="500"
-            frameborder="0"></iframe>
-         <div style="text-align:left; max-width:600px; margin: 0 auto;">
-            <p style="font-size: 0.9em; font-family: Arial, sans-serif; line-height: 1.5em;">
-               Interactive animation showing the lensing of gravitational waves by a massive object.
-            </p>
-         </div>
-         </div>
+            <div style="text-align:center;">
+            <img src="_static/gw.gif" width="90%" alt="Animation of GW propagation">
+             <div style="text-align:left; max-width:90%; margin: 0 auto;">
+               <p style="font-size: 0.9em; font-family: Arial, sans-serif; line-height: 1.5em;">
+                  Animation showing the propagation of gravitational waves from inspiraling binary black holes. As the waves travel, they stretch and squeeze spacetime in their path. <em>Source: <a href="https://community.wolfram.com/groups/-/m/t/790989">Jeffrey Bryant, Wolfram | Alpha, LLC.</a>.</em>
+               </p>
+            </div>
+            </div>
 
 
 
-      .. raw:: html
+      Lensing of gravitational waves
 
-         <div style="text-align:center;">
-         <img src="_static/Light_Bending.gif" width="90%" alt="Animation of light bending">
-          <div style="text-align:left; max-width:90%; margin: 0 auto;">
-            <p style="font-size: 0.9em; font-family: Arial, sans-serif; line-height: 1.5em;">
-               Animation showing the bending of light by a massive object. <em>Source: <a href="https://science.nasa.gov/universe/how-gravity-warps-light/">NASA, ESA, and Goddard Space Flight Center/K. Jackson.</a>.</em>
-            </p>
-         </div>
-         </div>
+         A process similar to the gravitational lensing of light, where gravitational waves emitted from distant astrophysical events are bent and split (strong-lensing case) into multiple images by the gravity of intervening massive objects, such as galaxies and galaxy clusters. This can magnify and change the arrival time of the gravitational waves.
+
+         .. raw:: html
+
+            <div style="text-align: center; margin-bottom: 2em;">
+            <iframe src="_static/gwlensing.html"
+               width="90%"
+               height="500"
+               frameborder="0"></iframe>
+            <div style="text-align:left; max-width:600px; margin: 0 auto;">
+               <p style="font-size: 0.9em; font-family: Arial, sans-serif; line-height: 1.5em;">
+                  Interactive animation showing the lensing of gravitational waves by a massive object.
+               </p>
+            </div>
+            </div>
 
 
 
-   Rate calculation and statistics
+         .. raw:: html
 
-      In the context of astrophysics and gravitational wave science, rate calculation involves predicting the frequency of events such as compact-binary mergers based on observed data and theoretical models. Statistical methods are used to analyze and interpret the data, estimate parameters, and test hypotheses.
+            <div style="text-align:center;">
+            <img src="_static/Light_Bending.gif" width="90%" alt="Animation of light bending">
+             <div style="text-align:left; max-width:90%; margin: 0 auto;">
+               <p style="font-size: 0.9em; font-family: Arial, sans-serif; line-height: 1.5em;">
+                  Animation showing the bending of light by a massive object. <em>Source: <a href="https://science.nasa.gov/universe/how-gravity-warps-light/">NASA, ESA, and Goddard Space Flight Center/K. Jackson.</a>.</em>
+               </p>
+            </div>
+            </div>
 
-      .. raw:: html
 
-         <div style="text-align:center;">
-         <img src="_static/Merger_rate_density_and_PDF_of_redshift.png" width="90%" alt="BBH Merger rate density">
-          <div style="text-align:left; max-width:90%; margin: 0 auto;">
-            <p style="font-size: 0.9em; font-family: Arial, sans-serif; line-height: 1.5em;">
-               Figure showing the merger rate density of binary black hole (BBH) mergers as a function of redshift. <em>Source: <a href="https://ler.hemantaph.comGW_events.html">generated by the LeR package.</a>.</em>
-            </p>
-         </div>
-         </div>
 
-      The ``ler`` package efficiently computes detectable event rates for large-scale astrophysical simulations, supporting both lensed and unlensed gravitational wave events.
+      Rate calculation and statistics
 
+         In the context of astrophysics and gravitational wave science, rate calculation involves predicting the frequency of events such as compact-binary mergers based on observed data and theoretical models. Statistical methods are used to analyze and interpret the data, estimate parameters, and test hypotheses.
+
+         .. raw:: html
+
+            <div style="text-align:center;">
+            <img src="_static/Merger_rate_density_and_PDF_of_redshift.png" width="90%" alt="BBH Merger rate density">
+             <div style="text-align:left; max-width:90%; margin: 0 auto;">
+               <p style="font-size: 0.9em; font-family: Arial, sans-serif; line-height: 1.5em;">
+                  Figure showing the merger rate density of binary black hole (BBH) mergers as a function of redshift. <em>Source: <a href="analytical_formulation_unlensed.html">generated by the ler package.</a>.</em>
+               </p>
+            </div>
+            </div>
+
+         The ``ler`` package efficiently computes detectable event rates for large-scale astrophysical simulations, supporting both lensed and unlensed gravitational wave events.
 
 .. toctree::
+   :hidden:
    :maxdepth: 2
    :caption: Contents:
 
    Installation
    Summary
-   code_overview
-   analytical_formulation_unlensed
-   analytical_formulation_lensed
+   Simulation workflow <code_overview>
+
+.. toctree::
+   :hidden:
+   :maxdepth: 2
+   :caption: Analytical formulation
+
+   Unlensed event rates <analytical_formulation_unlensed>
+   Strongly lensed event rates <analytical_formulation_lensed>
+   Results <results>
    
 .. toctree::
+   :hidden:
    :maxdepth: 2
    :caption: API:
 
@@ -161,20 +396,14 @@ Glossary
    autoapi/ler/utils/index
    
 .. toctree::
+   :hidden:
    :maxdepth: 2
    :caption: Examples:
-   
+
+   tutorials
    examples/LeR_short_examples
    examples/GWRATES_complete_examples
    examples/LeR_custom_functions
    examples/LeR_advanced_sampling
    examples/LeR_model_uncertainty
    examples/selection_function
-
-
-Indices and tables
-==================
-
-* :ref:`genindex`
-* :ref:`modindex`
-* :ref:`search`

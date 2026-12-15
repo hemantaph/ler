@@ -6,21 +6,21 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to ler’s documentation! &mdash; ler 0.6.0 documentation</title>
+  <title>Welcome to ler’s documentation! &mdash; ler 1.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
       <link rel="stylesheet" type="text/css" href="_static/scalefix.css?v=551ad726" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=753c9bd5" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=9c23f9a6" />
       <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=8fa8b3e9"></script>
+      <script src="_static/documentation_options.js?v=baaebd52"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -37,7 +37,128 @@
     <link rel="next" title="Installation" href="Installation.html" /> 
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
+<header class="ler-topnav" role="banner">
+  <div class="ler-topnav-inner">
+    <a class="ler-brand" href="#">
+      <img src="_static/lerlogo.png" alt="ler logo" class="ler-brand-logo" />
+      <span class="ler-brand-name">ler</span>
+    </a>
+
+    <button class="ler-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="document.querySelector('.ler-topnav').classList.toggle('is-open'); this.setAttribute('aria-expanded', document.querySelector('.ler-topnav').classList.contains('is-open'));">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="ler-nav" aria-label="Main navigation">
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-haspopup="true" aria-expanded="false">
+          Get Started <span class="ler-caret">▾</span>
+        </button>
+        <div class="ler-dropdown">
+          <a href="Installation.html">Installation</a>
+          <a href="Summary.html">Summary</a>
+          <a href="code_overview.html">Simulation workflow</a>
+        </div>
+      </div>
+
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-haspopup="true" aria-expanded="false">
+          Formulation <span class="ler-caret">▾</span>
+        </button>
+        <div class="ler-dropdown">
+          <a href="analytical_formulation_unlensed.html">Unlensed event rates</a>
+          <a href="analytical_formulation_lensed.html">Strongly lensed event rates</a>
+          <a href="results.html">Results</a>
+        </div>
+      </div>
+
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-haspopup="true" aria-expanded="false">
+          Examples <span class="ler-caret">▾</span>
+        </button>
+        <div class="ler-dropdown">
+          <a href="tutorials.html">All tutorials &amp; examples</a>
+          <a href="examples/LeR_short_examples.html">LeR Short Example</a>
+          <a href="examples/GWRATES_complete_examples.html">GWRATES Complete Example</a>
+          <a href="examples/LeR_custom_functions.html">Custom Functions</a>
+          <a href="examples/LeR_advanced_sampling.html">Advanced Sampling</a>
+          <a href="examples/LeR_model_uncertainty.html">Model Uncertainty</a>
+          <a href="examples/selection_function.html">Selection Function</a>
+        </div>
+      </div>
+
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-haspopup="true" aria-expanded="false">
+          API <span class="ler-caret">▾</span>
+        </button>
+        <div class="ler-dropdown">
+          <a href="autoapi/ler/index.html">Package overview</a>
+          <a href="autoapi/ler/rates/index.html">ler.rates</a>
+          <a href="autoapi/ler/gw_source_population/index.html">ler.gw_source_population</a>
+          <a href="autoapi/ler/lens_galaxy_population/index.html">ler.lens_galaxy_population</a>
+          <a href="autoapi/ler/image_properties/index.html">ler.image_properties</a>
+          <a href="autoapi/ler/utils/index.html">ler.utils</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="ler-topnav-right">
+      <form class="ler-nav-search" action="search.html" method="get" role="search">
+        <input type="text" name="q" placeholder="Search docs..." aria-label="Search docs" />
+        <input type="hidden" name="check_keywords" value="yes" />
+        <input type="hidden" name="area" value="default" />
+      </form>
+      <a class="ler-github-link" href="https://github.com/hemantaph/ler" target="_blank" rel="noopener" aria-label="GitHub repository" title="GitHub">
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".ler-has-dropdown > .ler-nav-link").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var item = btn.closest(".ler-has-dropdown");
+        var wasOpen = item.classList.contains("is-open");
+        document.querySelectorAll(".ler-has-dropdown.is-open").forEach(function (el) {
+          el.classList.remove("is-open");
+        });
+        if (!wasOpen) {
+          item.classList.add("is-open");
+        }
+      });
+    });
+    document.addEventListener("click", function () {
+      document.querySelectorAll(".ler-has-dropdown.is-open").forEach(function (el) {
+        el.classList.remove("is-open");
+      });
+    });
+    document.querySelectorAll('.rst-content a[href^="http"]').forEach(function (link) {
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
+    });
+    var versionEls = document.querySelectorAll(".ler-pypi-version");
+    if (versionEls.length) {
+      versionEls.forEach(function (el) {
+        el.textContent = "1.0.3";
+      });
+      fetch("https://pypi.org/pypi/ler/json")
+        .then(function (resp) { return resp.ok ? resp.json() : null; })
+        .then(function (data) {
+          if (data && data.info && data.info.version) {
+            versionEls.forEach(function (el) {
+              el.textContent = data.info.version;
+            });
+          }
+        })
+        .catch(function () {});
+    }
+  });
+</script>
+
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
@@ -60,9 +181,13 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Summary.html">Summary</a></li>
-<li class="toctree-l1"><a class="reference internal" href="code_overview.html">Code overview</a></li>
-<li class="toctree-l1"><a class="reference internal" href="analytical_formulation_unlensed.html">Analytical Formulation for Gravitational Wave Event Rates</a></li>
-<li class="toctree-l1"><a class="reference internal" href="analytical_formulation_lensed.html">Analytical Formulation for Lensed Gravitational Wave Event Rates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="code_overview.html">Simulation workflow</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analytical formulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="analytical_formulation_unlensed.html">Unlensed event rates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analytical_formulation_lensed.html">Strongly lensed event rates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="results.html">Results</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API:</span></p>
 <ul>
@@ -74,6 +199,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Examples:</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorials.html">Tutorials and Examples</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/LeR_short_examples.html">LeR Short Example</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/GWRATES_complete_examples.html">GWRATES complete example</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/LeR_custom_functions.html">LeR with Custom Functions and Parameters</a></li>
@@ -106,62 +232,228 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="welcome-to-ler-s-documentation">
+  <section class="ler-homepage" id="welcome-to-ler-s-documentation">
 <h1>Welcome to <span class="red">ler</span>’s documentation!<a class="headerlink" href="#welcome-to-ler-s-documentation" title="Link to this heading"></a></h1>
-<div style="text-align: center; margin-top: 0px; margin-bottom: 10px; padding-top: 0px; padding-bottom: 10px;">
-   <img src="_static/lerlogo.png" width="220" alt="ler logo">
-</div><section id="ler-lvk-ligo-virgo-kagra-event-compact-binary-mergers-rate-calculator-and-simulator">
-<h2><span class="red">ler</span> : <span class="red">L</span><span>VK</span> (LIGO-Virgo-KAGRA) <span class="red">E</span><span>vent</span> (compact-binary mergers) <span class="red">R</span><span>ate</span> calculator and simulator<a class="headerlink" href="#ler-lvk-ligo-virgo-kagra-event-compact-binary-mergers-rate-calculator-and-simulator" title="Link to this heading"></a></h2>
-<p><strong>Try ler now at</strong> <a class="reference external" href="https://colab.research.google.com/drive/14OMlNVn-cbF6Cddu3NaKVPYNj96a13g6?usp=sharing">Google Colab Notebook</a>! See the <a class="reference external" href="https://arxiv.org/abs/2407.07526">ler paper</a> for a detailed technical overview.</p>
-<p><code class="docutils literal notranslate"><span class="pre">ler</span></code> (/ˈɛlɚ/) is a statistical-based Python package whose core function is to calculate detectable rates of gravitational wave events (both lensed and unlensed). It provides a comprehensive framework for simulating compact binary coalescence events and their detection by ground-based gravitational wave detectors.</p>
-<p><code class="docutils literal notranslate"><span class="pre">ler</span></code> is closely integrated with the <code class="docutils literal notranslate"><span class="pre">gwsnr</span></code> package (<a class="reference external" href="https://gwsnr.hemantaph.com">see gwsnr documentation</a>), which provides efficient gravitational-wave Signal-to-Noise Ratio calculation. This allows researchers to perform fast Probability of Detection (<span class="math notranslate nohighlight">\(P_{\text{det}}\)</span>) calculations for population studies and hierarchical Bayesian inference with selection effects.</p>
-<p>For a detailed technical overview, see the <a class="reference internal" href="Summary.html"><span class="doc">Summary</span></a> section, and browse the topics under <span class="blue">CONTENTS</span> in the sidebar (or top-left menu) of your browser.</p>
+<a class="reference internal image-reference" href="_images/lerlogo.png"><img alt="ler logo" class="align-center" src="_images/lerlogo.png" style="width: 220px;" />
+</a>
+<p class="ler-name rubric"><span class="red">ler</span> : <span class="red">L</span><span>VK</span> (LIGO-Virgo-KAGRA) <span class="red">E</span><span>vent</span> (compact-binary mergers) <span class="red">R</span><span>ate</span> calculator and simulator</p>
+<div class="ler-metadata docutils container">
+<div class="ler-badges">
+  <a class="ler-badge ler-badge-link" href="https://pypi.org/project/ler/" target="_blank" rel="noopener noreferrer">PyPI v<span class="ler-pypi-version"></span></a>
+  <a class="ler-badge ler-badge-link" href="https://doi.org/10.21105/joss.07420" target="_blank" rel="noopener noreferrer">JOSS 2026</a>
+  <a class="ler-badge ler-badge-link" href="https://arxiv.org/abs/2407.07526" target="_blank" rel="noopener noreferrer">arXiv:2407.07526</a>
+</div></div>
+<p><strong>ler</strong> is a Python package that uses Monte Carlo simulations to generate unlensed
+and strongly lensed compact-binary gravitational-wave populations and estimate
+their detectable event rates. It samples compact-binary sources and lens
+galaxies, solves the lens equation for the individual images, and applies
+detector selection to obtain detectable populations and rates.</p>
+<p class="ler-home-actions">
+  <a class="sd-btn sd-btn-primary" href="#quick-start">Quick start</a>
+  <a class="sd-btn sd-btn-outline-secondary" href="https://colab.research.google.com/drive/14OMlNVn-cbF6Cddu3NaKVPYNj96a13g6?usp=sharing" target="_blank" rel="noopener noreferrer">
+    <svg class="ler-icon" viewBox="0 0 24 24" stroke-width="1.8"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+    Try in Colab
+  </a>
+  <a class="sd-btn sd-btn-outline-secondary" href="https://github.com/hemantaph/ler" target="_blank" rel="noopener noreferrer">
+    <svg class="ler-icon ler-icon-fill" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+    GitHub
+  </a>
+  <a class="sd-btn sd-btn-outline-secondary" href="https://pypi.org/project/ler/" target="_blank" rel="noopener noreferrer">
+    <svg class="ler-icon" viewBox="0 0 24 24" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+    Release v<span class="ler-pypi-version"></span>
+  </a>
+</p><section id="explore-the-documentation">
+<h2>Explore the documentation<a class="headerlink" href="#explore-the-documentation" title="Link to this heading"></a></h2>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 ler-explore-grid docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover ler-explore-card docutils">
+<div class="sd-card-body docutils">
+<div class="ler-card-icon">
+  <svg viewBox="0 0 24 24" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="2"></rect><polyline points="7 9 11 12 7 15"></polyline><line x1="13" y1="15" x2="17" y2="15"></line></svg>
+</div><p class="sd-card-text"><strong>Getting started</strong></p>
+<p class="sd-card-text">Installation, configuration, and your first rate calculation.</p>
+<p class="sd-card-text">Installation →</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="Installation.html"><span class="doc">Installation</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover ler-explore-card docutils">
+<div class="sd-card-body docutils">
+<div class="ler-card-icon">
+  <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+</div><p class="sd-card-text"><strong>Tutorials and examples</strong></p>
+<p class="sd-card-text">Practical notebooks for population simulation and rate estimation.</p>
+<p class="sd-card-text">Explore examples →</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="tutorials.html"><span class="doc">Tutorials and Examples</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover ler-explore-card docutils">
+<div class="sd-card-body docutils">
+<div class="ler-card-icon">
+  <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M18 4H6l6 8-6 8h12"></path></svg>
+</div><p class="sd-card-text"><strong>Scientific framework</strong></p>
+<p class="sd-card-text">Mathematical formulations, astrophysical models, and assumptions.</p>
+<p class="sd-card-text">Scientific methods →</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="Summary.html"><span class="doc">Summary</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover ler-explore-card docutils">
+<div class="sd-card-body docutils">
+<div class="ler-card-icon">
+  <svg viewBox="0 0 24 24" stroke-width="1.75"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="14" y1="4" x2="10" y2="20"></line></svg>
+</div><p class="sd-card-text"><strong>API reference</strong></p>
+<p class="sd-card-text">Classes, functions, parameters, and return values.</p>
+<p class="sd-card-text">Browse API →</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="autoapi/ler/rates/index.html"><span class="doc">ler.rates</span></a></div>
+</div>
+</div>
+</div>
 </section>
 <section id="quick-start">
-<h2>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
-<p>Install the package using pip:</p>
+<span id="id1"></span><h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
+<p>Install ler from PyPI.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>ler
 </pre></div>
 </div>
-<p>Then, calculate gravitational wave event rates:</p>
+<p>In a fresh directory, simulate 100,000 binary black hole mergers from each
+population and calculate their detectable rates in mergers per observer year.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">ler</span> <span class="kn">import</span> <span class="n">LeR</span>
 
-<span class="c1"># Initialize the rate calculator</span>
-<span class="n">ler</span> <span class="o">=</span> <span class="n">LeR</span><span class="p">()</span>
+<span class="n">ler</span> <span class="o">=</span> <span class="n">LeR</span><span class="p">(</span><span class="n">npool</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">event_type</span><span class="o">=</span><span class="s2">&quot;BBH&quot;</span><span class="p">)</span>
 
-<span class="c1"># Generate unlensed and lensed event parameters</span>
-<span class="n">unlensed_param</span> <span class="o">=</span> <span class="n">ler</span><span class="o">.</span><span class="n">unlensed_cbc_statistics</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
-<span class="n">lensed_param</span> <span class="o">=</span> <span class="n">ler</span><span class="o">.</span><span class="n">lensed_cbc_statistics</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+<span class="c1"># Simulate the two populations</span>
+<span class="n">unlensed</span> <span class="o">=</span> <span class="n">ler</span><span class="o">.</span><span class="n">unlensed_cbc_statistics</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">100000</span><span class="p">,</span> <span class="n">resume</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">lensed</span> <span class="o">=</span> <span class="n">ler</span><span class="o">.</span><span class="n">lensed_cbc_statistics</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">100000</span><span class="p">,</span> <span class="n">resume</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-<span class="c1"># Calculate detectable rates</span>
-<span class="n">unlensed_rate</span><span class="p">,</span> <span class="n">unlensed_param_detected</span> <span class="o">=</span> <span class="n">ler</span><span class="o">.</span><span class="n">unlensed_rate</span><span class="p">()</span>
-<span class="n">lensed_rate</span><span class="p">,</span> <span class="n">lensed_param_detected</span> <span class="o">=</span> <span class="n">ler</span><span class="o">.</span><span class="n">lensed_rate</span><span class="p">()</span>
+<span class="c1"># Calculate detectable rates and select detectable mergers</span>
+<span class="n">R_U</span><span class="p">,</span> <span class="n">unlensed_detected</span> <span class="o">=</span> <span class="n">ler</span><span class="o">.</span><span class="n">unlensed_rate</span><span class="p">()</span>
+<span class="n">R_L</span><span class="p">,</span> <span class="n">lensed_detected</span> <span class="o">=</span> <span class="n">ler</span><span class="o">.</span><span class="n">lensed_rate</span><span class="p">()</span>
 
-<span class="c1"># compare rates</span>
-<span class="n">ratio</span> <span class="o">=</span> <span class="n">ler</span><span class="o">.</span><span class="n">rate_ratio</span><span class="p">()</span>
+<span class="c1"># Detectable unlensed-to-lensed rate ratio</span>
+<span class="k">if</span> <span class="n">R_L</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">ratio</span> <span class="o">=</span> <span class="n">ler</span><span class="o">.</span><span class="n">rate_ratio</span><span class="p">()</span>
 </pre></div>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><code class="docutils literal notranslate"><span class="pre">ler</span></code> supports Python 3.10+ (but 3.11 recommended) and utilizes multi-core CPUs and multi-threaded CPUs when available. Refer to the <a class="reference internal" href="Installation.html"><span class="doc">Installation</span></a> section for detailed setup instructions.</p>
+<p>For a rate forecast, choose the population models, detector network, and
+detection criteria for your analysis, and check Monte Carlo convergence.</p>
 </div>
 </section>
-<section id="about-the-project">
-<h2>About the Project<a class="headerlink" href="#about-the-project" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><strong>Source Code:</strong> <a class="reference external" href="https://github.com/hemantaph/ler">github.com/hemantaph/ler</a></p></li>
-<li><p><strong>Issue Tracker:</strong> <a class="reference external" href="https://github.com/hemantaph/ler/issues">Report an issue</a></p></li>
-<li><p><strong>Main Developer:</strong> <a class="reference external" href="https://www.hemantaph.com">Hemanta Ph.</a></p></li>
-<li><p><strong>Contributors:</strong> Anupreeta More, Harsh Narola, Ng Chung Yin (Leo), Justin Janquart, Chris Van Den Broeck, Otto Akseli Hannuksela, Neha Singh, David Keitel</p></li>
-<li><p><strong>Citation:</strong> If you use <code class="docutils literal notranslate"><span class="pre">ler</span></code> in your research, please cite the <a class="reference external" href="https://arxiv.org/abs/2306.03827">ler paper</a>.</p></li>
-</ul>
+<section id="example-simulation-results">
+<h2>Example simulation results<a class="headerlink" href="#example-simulation-results" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id2">
+<a class="reference external image-reference" href="_static/ler_results.svg"><img alt="Source and lens redshifts, image configuration for an example lensed BBH, detectable populations, and predicted BBH and BNS rates for O4 and third-generation networks." class="ler-results-figure" src="_images/ler_results.svg" style="width: 82%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The marked system connects the population redshift distributions to its
+lens configuration. Two of its four images satisfy the detection criterion.
+The table compares unlensed and lensed merger rates for the detector networks shown.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
+<section id="research-applications">
+<h2>Research applications<a class="headerlink" href="#research-applications" title="Link to this heading"></a></h2>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 ler-app-grid docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-column docutils">
+<div class="ler-app-item">
+  <div class="ler-card-icon">
+    <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M3 17l6-6 4 4 8-8"></path><polyline points="17 7 21 7 21 11"></polyline></svg>
+  </div>
+  <h3>GW detection forecasts</h3>
+  <p>Estimate how many compact-binary mergers current and future detector networks can observe.</p>
+</div></div>
+<div class="sd-col sd-d-flex-column docutils">
+<div class="ler-app-item">
+  <div class="ler-card-icon">
+    <svg viewBox="0 0 24 24" stroke-width="1.75"><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M8.6 8.6L15.4 15.4"></path><circle cx="18" cy="6" r="2"></circle></svg>
+  </div>
+  <h3>GW lensing searches</h3>
+  <p>Generate astrophysical distributions of magnifications and time delays for candidate lensing priors.</p>
+</div></div>
+<div class="sd-col sd-d-flex-column docutils">
+<div class="ler-app-item">
+  <div class="ler-card-icon">
+    <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M3 3v18h18"></path><circle cx="9" cy="13" r="1.5"></circle><circle cx="14" cy="9" r="1.5"></circle><circle cx="18" cy="15" r="1.5"></circle></svg>
+  </div>
+  <h3>Population inference</h3>
+  <p>Use detection probabilities to construct <a href="examples/selection_function.html">selection functions for hierarchical Bayesian analyses</a>.</p>
+</div></div>
+<div class="sd-col sd-d-flex-column docutils">
+<div class="ler-app-item">
+  <div class="ler-card-icon">
+    <svg viewBox="0 0 24 24" stroke-width="1.75"><circle cx="12" cy="5" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><path d="M10.8 7.2L7.2 15.8M13.2 7.2l3.6 8.6"></path></svg>
+  </div>
+  <h3>Multimessenger astronomy</h3>
+  <p>Adapt the detection criterion to study strongly lensed gamma-ray bursts and GW counterparts.</p>
+</div></div>
+</div>
+</div>
 </section>
-<section id="glossary">
-<span id="id2"></span><h1>Glossary<a class="headerlink" href="#glossary" title="Link to this heading"></a></h1>
+<section id="citing-ler">
+<h2>Citing ler<a class="headerlink" href="#citing-ler" title="Link to this heading"></a></h2>
+<p>Phurailatpam et al. (2026). <em>ler: LVK (LIGO-Virgo-KAGRA collaboration) event
+(compact-binary mergers) rate calculator and simulator</em>. Journal of Open Source
+Software, <strong>11</strong> (124), 7420.</p>
+<p class="ler-cite-actions">
+  <a class="sd-btn sd-btn-outline-secondary" href="https://doi.org/10.21105/joss.07420" target="_blank" rel="noopener noreferrer">
+    <svg class="ler-icon" viewBox="0 0 24 24" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+    JOSS Paper (10.21105/joss.07420)
+  </a>
+  <a class="sd-btn sd-btn-outline-secondary" href="https://arxiv.org/abs/2407.07526" target="_blank" rel="noopener noreferrer">
+    <svg class="ler-icon" viewBox="0 0 24 24" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+    arXiv:2407.07526
+  </a>
+</p><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">BibTeX</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@article</span><span class="p">{</span><span class="nl">Phurailatpam2026ler</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{Phurailatpam, Hemantakumar and More, Anupreeta and Narola, Harsh</span>
+<span class="s">             and Ng, Leo C. Y. and Janquart, Justin and Van Den Broeck, Chris</span>
+<span class="s">             and Hannuksela, Otto Akseli and Singh, Neha and Keitel, David}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{ler: {LVK} ({LIGO-Virgo-KAGRA} collaboration) event</span>
+<span class="s">             (compact-binary mergers) rate calculator and simulator}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Journal of Open Source Software}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">volume</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{11}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">number</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{124}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">pages</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{7420}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{10.21105/joss.07420}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="development-and-contributions">
+<h2>Development and contributions<a class="headerlink" href="#development-and-contributions" title="Link to this heading"></a></h2>
+<p><strong>Main developer:</strong> <a class="reference external" href="https://hemantaph.com">Hemantakumar Phurailatpam</a></p>
+<p><strong>Contributors:</strong> Anupreeta More, Harsh Narola, Leo C. Y. Ng, Justin Janquart,
+Chris Van Den Broeck, Otto Akseli Hannuksela, Neha Singh, and David Keitel.</p>
+<p class="ler-dev-actions">
+  <a class="sd-btn sd-btn-outline-secondary" href="https://github.com/hemantaph/ler" target="_blank" rel="noopener noreferrer">
+    <svg class="ler-icon ler-icon-fill" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+    Source code
+  </a>
+  <a class="sd-btn sd-btn-outline-secondary" href="https://github.com/hemantaph/ler/issues" target="_blank" rel="noopener noreferrer">
+    <svg class="ler-icon" viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+    Report an issue
+  </a>
+  <a class="sd-btn sd-btn-outline-secondary" href="https://pypi.org/project/ler/" target="_blank" rel="noopener noreferrer">
+    <svg class="ler-icon" viewBox="0 0 24 24" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+    PyPI
+  </a>
+</p><p>Background image: <a class="reference external" href="https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/">JWST/NIRCam Cosmic Cliffs in the Carina Nebula</a> (NASA, ESA, CSA, STScI).</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="glossary">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Scientific background and glossary</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <dl class="glossary">
-<dt id="term-Gravitational-waves">Gravitational waves<a class="headerlink" href="#term-Gravitational-waves" title="Link to this term"></a></dt><dd><p>Ripples in the fabric of spacetime, first predicted by Albert Einstein in his theory of General Relativity in 1916. They are created by some of the most violent and energetic events in the universe, such as the collision of black holes, the merging of neutron stars, or supernova explosions. These waves travel outward from their source at the speed of light, carrying information about their origins and the nature of gravity itself.</p>
-<p>For a century, gravitational waves remained a theoretical prediction. It wasn’t until 2015 that the LIGO and Virgo collaborations made the first direct detection, an achievement that earned the 2017 Nobel Prize in Physics and opened an entirely new way of observing the cosmos.</p>
+<dt id="term-Gravitational-waves">Gravitational waves<a class="headerlink" href="#term-Gravitational-waves" title="Link to this term"></a></dt><dd><p class="sd-card-text">Ripples in the fabric of spacetime, first predicted by Albert Einstein in his theory of General Relativity in 1916. They are created by some of the most violent and energetic events in the universe, such as the collision of black holes, the merging of neutron stars, or supernova explosions. These waves travel outward from their source at the speed of light, carrying information about their origins and the nature of gravity itself.</p>
+<p class="sd-card-text">For a century, gravitational waves remained a theoretical prediction. It wasn’t until 2015 that the LIGO and Virgo collaborations made the first direct detection, an achievement that earned the 2017 Nobel Prize in Physics and opened an entirely new way of observing the cosmos.</p>
 <div style="text-align:center;">
 <img src="_static/gw.gif" width="90%" alt="Animation of GW propagation">
  <div style="text-align:left; max-width:90%; margin: 0 auto;">
@@ -170,7 +462,7 @@
    </p>
 </div>
 </div></dd>
-<dt id="term-Lensing-of-gravitational-waves">Lensing of gravitational waves<a class="headerlink" href="#term-Lensing-of-gravitational-waves" title="Link to this term"></a></dt><dd><p>A process similar to the gravitational lensing of light, where gravitational waves emitted from distant astrophysical events are bent and split (strong-lensing case) into multiple images by the gravity of intervening massive objects, such as galaxies and galaxy clusters. This can magnify and change the arrival time of the gravitational waves.</p>
+<dt id="term-Lensing-of-gravitational-waves">Lensing of gravitational waves<a class="headerlink" href="#term-Lensing-of-gravitational-waves" title="Link to this term"></a></dt><dd><p class="sd-card-text">A process similar to the gravitational lensing of light, where gravitational waves emitted from distant astrophysical events are bent and split (strong-lensing case) into multiple images by the gravity of intervening massive objects, such as galaxies and galaxy clusters. This can magnify and change the arrival time of the gravitational waves.</p>
 <div style="text-align: center; margin-bottom: 2em;">
 <iframe src="_static/gwlensing.html"
    width="90%"
@@ -189,168 +481,27 @@
    </p>
 </div>
 </div></dd>
-<dt id="term-Rate-calculation-and-statistics">Rate calculation and statistics<a class="headerlink" href="#term-Rate-calculation-and-statistics" title="Link to this term"></a></dt><dd><p>In the context of astrophysics and gravitational wave science, rate calculation involves predicting the frequency of events such as compact-binary mergers based on observed data and theoretical models. Statistical methods are used to analyze and interpret the data, estimate parameters, and test hypotheses.</p>
+<dt id="term-Rate-calculation-and-statistics">Rate calculation and statistics<a class="headerlink" href="#term-Rate-calculation-and-statistics" title="Link to this term"></a></dt><dd><p class="sd-card-text">In the context of astrophysics and gravitational wave science, rate calculation involves predicting the frequency of events such as compact-binary mergers based on observed data and theoretical models. Statistical methods are used to analyze and interpret the data, estimate parameters, and test hypotheses.</p>
 <div style="text-align:center;">
 <img src="_static/Merger_rate_density_and_PDF_of_redshift.png" width="90%" alt="BBH Merger rate density">
  <div style="text-align:left; max-width:90%; margin: 0 auto;">
    <p style="font-size: 0.9em; font-family: Arial, sans-serif; line-height: 1.5em;">
-      Figure showing the merger rate density of binary black hole (BBH) mergers as a function of redshift. <em>Source: <a href="https://ler.hemantaph.comGW_events.html">generated by the LeR package.</a>.</em>
+      Figure showing the merger rate density of binary black hole (BBH) mergers as a function of redshift. <em>Source: <a href="analytical_formulation_unlensed.html">generated by the ler package.</a>.</em>
    </p>
 </div>
-</div><p>The <code class="docutils literal notranslate"><span class="pre">ler</span></code> package efficiently computes detectable event rates for large-scale astrophysical simulations, supporting both lensed and unlensed gravitational wave events.</p>
+</div><p class="sd-card-text">The <code class="docutils literal notranslate"><span class="pre">ler</span></code> package efficiently computes detectable event rates for large-scale astrophysical simulations, supporting both lensed and unlensed gravitational wave events.</p>
 </dd>
 </dl>
-<div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="Installation.html">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Installation.html#ler-for-development">ler for development</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Installation.html#installation-of-numba-with-conda">Installation of numba with conda</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="Summary.html">Summary</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Summary.html#main-workflow">Main workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Summary.html#scientific-models">Scientific models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Summary.html#rate-calculation">Rate calculation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Summary.html#example-outputs">Example outputs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Summary.html#learn-more">Learn more</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="code_overview.html">Code overview</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="code_overview.html#simplified-workflow">Simplified workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code_overview.html#main-entry-points">Main entry points</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="analytical_formulation_unlensed.html">Analytical Formulation for Gravitational Wave Event Rates</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_unlensed.html#overview">Overview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_unlensed.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_unlensed.html#introduction">Introduction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_unlensed.html#parameter-marginalized-event-rate">Parameter-Marginalized Event Rate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_unlensed.html#redshift-distribution-and-intrinsic-merger-rates">Redshift Distribution and Intrinsic Merger Rates</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_unlensed.html#detection-criterion-and-snr-modeling">Detection Criterion and SNR Modeling</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_unlensed.html#complete-expression-for-gw-unlensed-event-rate">Complete Expression for GW (unlensed) Event Rate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_unlensed.html#simulation-results">Simulation Results</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_unlensed.html#rate-estimates-for-different-gw-detector-networks">Rate Estimates for Different GW Detector Networks</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="analytical_formulation_lensed.html">Analytical Formulation for Lensed Gravitational Wave Event Rates</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_lensed.html#overview">Overview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_lensed.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_lensed.html#introduction">Introduction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_lensed.html#parameter-marginalized-event-rate">Parameter-Marginalized Event Rate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_lensed.html#decomposing-the-joint-sourcelens-parameter-distribution">Decomposing the Joint Source–Lens Parameter Distribution</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_lensed.html#source-redshift-distributions-of-lensed-events">Source Redshift Distributions of Lensed Events</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_lensed.html#optical-depth">Optical Depth</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_lensed.html#lens-redshift-distribution-of-lensed-events">Lens Redshift Distribution of Lensed Events</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_lensed.html#multi-image-caustic-cross-section">Multi-Image Caustic Cross-Section</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_lensed.html#lens-parameter-distributions-of-lensed-events">Lens Parameter Distributions of Lensed Events</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_lensed.html#source-position-distribution-and-image-properties">Source Position Distribution and Image Properties</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_lensed.html#detection-probability-of-lensed-events">Detection Probability of Lensed Events</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_lensed.html#complete-expression-for-lensed-event-rate">Complete Expression for Lensed Event Rate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_lensed.html#simulation-results">Simulation Results</a></li>
-<li class="toctree-l2"><a class="reference internal" href="analytical_formulation_lensed.html#rate-estimates-and-comparisons">Rate Estimates and Comparisons</a></li>
-</ul>
-</li>
-</ul>
+</div>
+</details><div class="toctree-wrapper compound">
 </div>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">API:</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/rates/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.rates</span></code></a><ul>
-<li class="toctree-l2"><a class="reference internal" href="autoapi/ler/rates/index.html#submodules">Submodules</a></li>
-<li class="toctree-l2"><a class="reference internal" href="autoapi/ler/rates/index.html#package-contents">Package Contents</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/gw_source_population/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.gw_source_population</span></code></a><ul>
-<li class="toctree-l2"><a class="reference internal" href="autoapi/ler/gw_source_population/index.html#submodules">Submodules</a></li>
-<li class="toctree-l2"><a class="reference internal" href="autoapi/ler/gw_source_population/index.html#package-contents">Package Contents</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/lens_galaxy_population/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.lens_galaxy_population</span></code></a><ul>
-<li class="toctree-l2"><a class="reference internal" href="autoapi/ler/lens_galaxy_population/index.html#submodules">Submodules</a></li>
-<li class="toctree-l2"><a class="reference internal" href="autoapi/ler/lens_galaxy_population/index.html#package-contents">Package Contents</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/image_properties/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.image_properties</span></code></a><ul>
-<li class="toctree-l2"><a class="reference internal" href="autoapi/ler/image_properties/index.html#submodules">Submodules</a></li>
-<li class="toctree-l2"><a class="reference internal" href="autoapi/ler/image_properties/index.html#package-contents">Package Contents</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/utils/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.utils</span></code></a><ul>
-<li class="toctree-l2"><a class="reference internal" href="autoapi/ler/utils/index.html#submodules">Submodules</a></li>
-<li class="toctree-l2"><a class="reference internal" href="autoapi/ler/utils/index.html#package-contents">Package Contents</a></li>
-</ul>
-</li>
-</ul>
 </div>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Examples:</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="examples/LeR_short_examples.html">LeR Short Example</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_short_examples.html#Table-of-Contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_short_examples.html#1.-LeR-initialization-with-default-arguments">1. LeR initialization with default arguments</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_short_examples.html#2.-Basic-GW-Event-Simulation-and-Rate-Calculation">2. Basic GW Event Simulation and Rate Calculation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_short_examples.html#3.-Lensed-GW-Population-Simulation-and-Rates">3. Lensed GW Population Simulation and Rates</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_short_examples.html#4.-Rate-Comparison-and-Visualization">4. Rate Comparison and Visualization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_short_examples.html#5.-Available-Internal-Functions-and-Their-Usage">5. Available Internal Functions and Their Usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_short_examples.html#6.-Summary">6. Summary</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="examples/GWRATES_complete_examples.html">GWRATES complete example</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="examples/GWRATES_complete_examples.html#Table-of-Contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/GWRATES_complete_examples.html#Part-1:-Basic-GW-Event-Simulation-and-Rate-Calculation-(BBH-Example)">Part 1: Basic GW Event Simulation and Rate Calculation (BBH Example)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/GWRATES_complete_examples.html#Part-2:-Custom-Functions-and-Parameters">Part 2: Custom Functions and Parameters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/GWRATES_complete_examples.html#Part-3:-Advanced-Sampling---Generating-Detectable-Events">Part 3: Advanced Sampling - Generating Detectable Events</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/GWRATES_complete_examples.html#Part-4:-Model-Uncertainty-Consideration">Part 4: Model Uncertainty Consideration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/GWRATES_complete_examples.html#Summary">Summary</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="examples/LeR_custom_functions.html">LeR with Custom Functions and Parameters</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_custom_functions.html#Table-of-Contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_custom_functions.html#1.-LeR-initialization">1. LeR initialization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_custom_functions.html#2.-Examine-Available-Prior-Functions">2. Examine Available Prior Functions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_custom_functions.html#3.-Using-Custom-Functions-in-LeR-Initialization">3. Using Custom Functions in LeR Initialization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_custom_functions.html#4.-Compare-Custom-vs-Internal-Models">4. Compare Custom vs Internal Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_custom_functions.html#5.-Summary">5. Summary</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="examples/LeR_advanced_sampling.html">LeR Advanced Sampling — Generating Detectable Events</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_advanced_sampling.html#Table-of-Contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_advanced_sampling.html#1.-Initialize-LeR">1. Initialize LeR</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_advanced_sampling.html#2.-Sampling-N-Detectable-Events">2. Sampling N Detectable Events</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_advanced_sampling.html#3.-Parameter-Distributions:-All-vs-Detectable">3. Parameter Distributions: All vs Detectable</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_advanced_sampling.html#4.-Visualizing-Lensed-Detectable-Events">4. Visualizing Lensed Detectable Events</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_advanced_sampling.html#5.-Summary">5. Summary</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="examples/LeR_model_uncertainty.html">LeR model uncertainty example</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_model_uncertainty.html#Table-of-Contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_model_uncertainty.html#Part-1:-Load-Hyperparameter-Posterior-and-Inspect-Inputs">Part 1: Load Hyperparameter Posterior and Inspect Inputs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_model_uncertainty.html#Velocity-Dispersion">Velocity Dispersion</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_model_uncertainty.html#Merger-Rate-Denisity">Merger Rate Denisity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_model_uncertainty.html#Cosmology">Cosmology</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_model_uncertainty.html#Part-2:-Define-Baseline-Sampler-and-Initialize-LeR">Part 2: Define Baseline Sampler and Initialize LeR</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_model_uncertainty.html#Part-3:-Median-Hyperparameter-Baseline-Run">Part 3: Median-Hyperparameter Baseline Run</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_model_uncertainty.html#Part-4:-Posterior-Propagation-Across-Hyperparameter-Draws">Part 4: Posterior Propagation Across Hyperparameter Draws</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_model_uncertainty.html#Part-5:-Visualize-Uncertainty-in-Rates-and-Mass-Distribution">Part 5: Visualize Uncertainty in Rates and Mass Distribution</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/LeR_model_uncertainty.html#Summary">Summary</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="examples/selection_function.html">Selection Function</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="examples/selection_function.html#Create-priors">Create priors</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples/selection_function.html#Find-selection-function-for-sampled-prior-points">Find selection function for sampled prior points</a></li>
-</ul>
-</li>
-</ul>
+</div>
+<div class="toctree-wrapper compound">
 </div>
 </section>
-<section id="indices-and-tables">
-<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading"></a></h1>
-<ul class="simple">
-<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
-<li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
-<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
-</ul>
 </section>
 
 

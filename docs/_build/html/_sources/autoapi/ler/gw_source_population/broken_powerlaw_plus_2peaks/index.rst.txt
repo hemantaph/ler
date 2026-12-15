@@ -52,7 +52,7 @@ Functions
 
 
 
-.. py:function:: broken_powerlaw_plus_2peaks_pdf(m1, lam_0=0.361, lam_1=0.586, mpp_1=9.764, sigpp_1=0.649, mpp_2=32.763, sigpp_2=3.918, mlow_1=5.059, delta_m_1=4.321, break_mass=35.622, alpha_1=1.728, alpha_2=4.512, mmax=300.0, normalization_size=500)
+.. py:function:: broken_powerlaw_plus_2peaks_pdf(m1, lam_0=0.4003832959761328, lam_1=0.5456918152967174, mpp_1=9.910922088965902, sigpp_1=0.7841400525546414, mpp_2=32.327257249648866, sigpp_2=5.726331669112833, mlow_1=4.485622822005297, delta_m_1=3.5301760691945265, break_mass=37.45099814539542, alpha_1=1.4816146797419463, alpha_2=5.418655131964411, mmax=300.0, normalization_size=500)
 
    
    Evaluate fully normalized primary-mass probability density (equation B20).
@@ -70,27 +70,27 @@ Functions
            +------------+---------+-----------------------------------------------------------+
            | param      | default | description                                               |
            +============+=========+===========================================================+
-           | lam_0      | 0.361   | Fraction of broken power-law component (0 <= lam_0 <= 1)  |
+           | lam_0      | 0.40038 | Fraction of broken power-law component (0 <= lam_0 <= 1)  |
            +------------+---------+-----------------------------------------------------------+
-           | lam_1      | 0.586   | Fraction of first Gaussian peak (0 <= lam_1 <= 1)         |
+           | lam_1      | 0.54569 | Fraction of first Gaussian peak (0 <= lam_1 <= 1)         |
            +------------+---------+-----------------------------------------------------------+
-           | mpp_1      | 9.764   | Mean of first Gaussian peak (solar masses)                |
+           | mpp_1      | 9.91092 | Mean of first Gaussian peak (solar masses)                |
            +------------+---------+-----------------------------------------------------------+
-           | sigpp_1    | 0.649   | Standard deviation of first Gaussian peak (solar masses)  |
+           | sigpp_1    | 0.78414 | Standard deviation of first Gaussian peak (solar masses)  |
            +------------+---------+-----------------------------------------------------------+
-           | mpp_2      | 32.763  | Mean of second Gaussian peak (solar masses)               |
+           | mpp_2      | 32.3273 | Mean of second Gaussian peak (solar masses)               |
            +------------+---------+-----------------------------------------------------------+
-           | sigpp_2    | 3.918   | Standard deviation of second Gaussian peak (solar masses) |
+           | sigpp_2    | 5.72633 | Standard deviation of second Gaussian peak (solar masses) |
            +------------+---------+-----------------------------------------------------------+
-           | mlow_1     | 5.059   | Minimum primary mass (solar masses)                       |
+           | mlow_1     | 4.48562 | Minimum primary mass (solar masses)                       |
            +------------+---------+-----------------------------------------------------------+
-           | delta_m_1  | 4.321   | Taper width (solar masses)                                |
+           | delta_m_1  | 3.53018 | Taper width (solar masses)                                |
            +------------+---------+-----------------------------------------------------------+
-           | break_mass | 35.622  | Power-law break mass (solar masses)                       |
+           | break_mass | 37.4510 | Power-law break mass (solar masses)                       |
            +------------+---------+-----------------------------------------------------------+
-           | alpha_1    | 1.728   | Power-law index below break mass                          |
+           | alpha_1    | 1.48161 | Power-law index below break mass                          |
            +------------+---------+-----------------------------------------------------------+
-           | alpha_2    | 4.512   | Power-law index above break mass                          |
+           | alpha_2    | 5.41866 | Power-law index above break mass                          |
            +------------+---------+-----------------------------------------------------------+
            | mmax       | 300.0   | Maximum primary mass (solar masses)                       |
            +------------+---------+-----------------------------------------------------------+
@@ -126,7 +126,7 @@ Functions
    ..
        !! processed by numpydoc !!
 
-.. py:function:: broken_powerlaw_plus_2peaks_function(m1, lam_0=0.361, lam_1=0.586, mpp_1=9.764, sigpp_1=0.649, mpp_2=32.763, sigpp_2=3.918, mlow_1=5.059, delta_m_1=4.321, break_mass=35.622, alpha_1=1.728, alpha_2=4.512, mmax=300.0, normalization_size=500, R0=16.158, kappa=3.166, z_eval=0.2)
+.. py:function:: broken_powerlaw_plus_2peaks_function(m1, lam_0=0.4003832959761328, lam_1=0.5456918152967174, mpp_1=9.910922088965902, sigpp_1=0.7841400525546414, mpp_2=32.327257249648866, sigpp_2=5.726331669112833, mlow_1=4.485622822005297, delta_m_1=3.5301760691945265, break_mass=37.45099814539542, alpha_1=1.4816146797419463, alpha_2=5.418655131964411, mmax=300.0, normalization_size=500, R0=19.122523176170002, kappa=3.166, z_eval=0.2)
 
    
    Compute event rate as function of primary mass (equation B20).
@@ -144,27 +144,27 @@ Functions
            +------------+---------+-----------------------------------------------------------+
            | param      | default | description                                               |
            +============+=========+===========================================================+
-           | lam_0      | 0.361   | Fraction of broken power-law component (0 <= lam_0 <= 1)  |
+           | lam_0      | 0.40038 | Fraction of broken power-law component (0 <= lam_0 <= 1)  |
            +------------+---------+-----------------------------------------------------------+
-           | lam_1      | 0.586   | Fraction of first Gaussian peak (0 <= lam_1 <= 1)         |
+           | lam_1      | 0.54569 | Fraction of first Gaussian peak (0 <= lam_1 <= 1)         |
            +------------+---------+-----------------------------------------------------------+
-           | mpp_1      | 9.764   | Mean of first Gaussian peak (solar masses)                |
+           | mpp_1      | 9.91092 | Mean of first Gaussian peak (solar masses)                |
            +------------+---------+-----------------------------------------------------------+
-           | sigpp_1    | 0.649   | Standard deviation of first Gaussian peak (solar masses)  |
+           | sigpp_1    | 0.78414 | Standard deviation of first Gaussian peak (solar masses)  |
            +------------+---------+-----------------------------------------------------------+
-           | mpp_2      | 32.763  | Mean of second Gaussian peak (solar masses)               |
+           | mpp_2      | 32.3273 | Mean of second Gaussian peak (solar masses)               |
            +------------+---------+-----------------------------------------------------------+
-           | sigpp_2    | 3.918   | Standard deviation of second Gaussian peak (solar masses) |
+           | sigpp_2    | 5.72633 | Standard deviation of second Gaussian peak (solar masses) |
            +------------+---------+-----------------------------------------------------------+
-           | mlow_1     | 5.059   | Minimum primary mass (solar masses)                       |
+           | mlow_1     | 4.48562 | Minimum primary mass (solar masses)                       |
            +------------+---------+-----------------------------------------------------------+
-           | delta_m_1  | 4.321   | Taper width (solar masses)                                |
+           | delta_m_1  | 3.53018 | Taper width (solar masses)                                |
            +------------+---------+-----------------------------------------------------------+
-           | break_mass | 35.622  | Power-law break mass (solar masses)                       |
+           | break_mass | 37.4510 | Power-law break mass (solar masses)                       |
            +------------+---------+-----------------------------------------------------------+
-           | alpha_1    | 1.728   | Power-law index below break mass                          |
+           | alpha_1    | 1.48161 | Power-law index below break mass                          |
            +------------+---------+-----------------------------------------------------------+
-           | alpha_2    | 4.512   | Power-law index above break mass                          |
+           | alpha_2    | 5.41866 | Power-law index above break mass                          |
            +------------+---------+-----------------------------------------------------------+
            | mmax       | 300.0   | Maximum primary mass (solar masses)                       |
            +------------+---------+-----------------------------------------------------------+
@@ -175,10 +175,12 @@ Functions
 
        **R0** : ``float``
            Local merger rate (Gpc$^{-3}$ yr$^{-1}$).
-           default: 16.158
+           default: 19.122523176170002
 
        **kappa** : ``float``
            Power-law index for redshift evolution.
+           This remains the existing ler value because no GWTC-5 median was
+           supplied for it.
            default: 3.166
 
        **z_eval** : ``float``
@@ -212,7 +214,7 @@ Functions
    ..
        !! processed by numpydoc !!
 
-.. py:function:: broken_powerlaw_plus_2peaks_cdf(size, lam_0=0.361, lam_1=0.586, mpp_1=9.764, sigpp_1=0.649, mpp_2=32.763, sigpp_2=3.918, mlow_1=5.059, delta_m_1=4.321, break_mass=35.622, alpha_1=1.728, alpha_2=4.512, mmax=300.0)
+.. py:function:: broken_powerlaw_plus_2peaks_cdf(size, lam_0=0.4003832959761328, lam_1=0.5456918152967174, mpp_1=9.910922088965902, sigpp_1=0.7841400525546414, mpp_2=32.327257249648866, sigpp_2=5.726331669112833, mlow_1=4.485622822005297, delta_m_1=3.5301760691945265, break_mass=37.45099814539542, alpha_1=1.4816146797419463, alpha_2=5.418655131964411, mmax=300.0)
 
    
    Compute cumulative distribution function (CDF) for primary masses.
@@ -230,27 +232,27 @@ Functions
            +------------+---------+-----------------------------------------------------------+
            | param      | default | description                                               |
            +============+=========+===========================================================+
-           | lam_0      | 0.361   | Fraction of broken power-law component (0 <= lam_0 <= 1)  |
+           | lam_0      | 0.40038 | Fraction of broken power-law component (0 <= lam_0 <= 1)  |
            +------------+---------+-----------------------------------------------------------+
-           | lam_1      | 0.586   | Fraction of first Gaussian peak (0 <= lam_1 <= 1)         |
+           | lam_1      | 0.54569 | Fraction of first Gaussian peak (0 <= lam_1 <= 1)         |
            +------------+---------+-----------------------------------------------------------+
-           | mpp_1      | 9.764   | Mean of first Gaussian peak (solar masses)                |
+           | mpp_1      | 9.91092 | Mean of first Gaussian peak (solar masses)                |
            +------------+---------+-----------------------------------------------------------+
-           | sigpp_1    | 0.649   | Standard deviation of first Gaussian peak (solar masses)  |
+           | sigpp_1    | 0.78414 | Standard deviation of first Gaussian peak (solar masses)  |
            +------------+---------+-----------------------------------------------------------+
-           | mpp_2      | 32.763  | Mean of second Gaussian peak (solar masses)               |
+           | mpp_2      | 32.3273 | Mean of second Gaussian peak (solar masses)               |
            +------------+---------+-----------------------------------------------------------+
-           | sigpp_2    | 3.918   | Standard deviation of second Gaussian peak (solar masses) |
+           | sigpp_2    | 5.72633 | Standard deviation of second Gaussian peak (solar masses) |
            +------------+---------+-----------------------------------------------------------+
-           | mlow_1     | 5.059   | Minimum primary mass (solar masses)                       |
+           | mlow_1     | 4.48562 | Minimum primary mass (solar masses)                       |
            +------------+---------+-----------------------------------------------------------+
-           | delta_m_1  | 4.321   | Taper width (solar masses)                                |
+           | delta_m_1  | 3.53018 | Taper width (solar masses)                                |
            +------------+---------+-----------------------------------------------------------+
-           | break_mass | 35.622  | Power-law break mass (solar masses)                       |
+           | break_mass | 37.4510 | Power-law break mass (solar masses)                       |
            +------------+---------+-----------------------------------------------------------+
-           | alpha_1    | 1.728   | Power-law index below break mass                          |
+           | alpha_1    | 1.48161 | Power-law index below break mass                          |
            +------------+---------+-----------------------------------------------------------+
-           | alpha_2    | 4.512   | Power-law index above break mass                          |
+           | alpha_2    | 5.41866 | Power-law index above break mass                          |
            +------------+---------+-----------------------------------------------------------+
            | mmax       | 300.0   | Maximum primary mass (solar masses)                       |
            +------------+---------+-----------------------------------------------------------+
@@ -284,7 +286,7 @@ Functions
    ..
        !! processed by numpydoc !!
 
-.. py:function:: broken_powerlaw_plus_2peaks_rvs(size, lam_0=0.361, lam_1=0.586, mpp_1=9.764, sigpp_1=0.649, mpp_2=32.763, sigpp_2=3.918, mlow_1=5.059, delta_m_1=4.321, break_mass=35.622, alpha_1=1.728, alpha_2=4.512, mmax=300.0, normalization_size=500)
+.. py:function:: broken_powerlaw_plus_2peaks_rvs(size, lam_0=0.4003832959761328, lam_1=0.5456918152967174, mpp_1=9.910922088965902, sigpp_1=0.7841400525546414, mpp_2=32.327257249648866, sigpp_2=5.726331669112833, mlow_1=4.485622822005297, delta_m_1=3.5301760691945265, break_mass=37.45099814539542, alpha_1=1.4816146797419463, alpha_2=5.418655131964411, mmax=300.0, normalization_size=500)
 
    
    Generate random samples from the primary-mass distribution.
@@ -302,27 +304,27 @@ Functions
            +------------+---------+-----------------------------------------------------------+
            | param      | default | description                                               |
            +============+=========+===========================================================+
-           | lam_0      | 0.361   | Fraction of broken power-law component (0 <= lam_0 <= 1)  |
+           | lam_0      | 0.40038 | Fraction of broken power-law component (0 <= lam_0 <= 1)  |
            +------------+---------+-----------------------------------------------------------+
-           | lam_1      | 0.586   | Fraction of first Gaussian peak (0 <= lam_1 <= 1)         |
+           | lam_1      | 0.54569 | Fraction of first Gaussian peak (0 <= lam_1 <= 1)         |
            +------------+---------+-----------------------------------------------------------+
-           | mpp_1      | 9.764   | Mean of first Gaussian peak (solar masses)                |
+           | mpp_1      | 9.91092 | Mean of first Gaussian peak (solar masses)                |
            +------------+---------+-----------------------------------------------------------+
-           | sigpp_1    | 0.649   | Standard deviation of first Gaussian peak (solar masses)  |
+           | sigpp_1    | 0.78414 | Standard deviation of first Gaussian peak (solar masses)  |
            +------------+---------+-----------------------------------------------------------+
-           | mpp_2      | 32.763  | Mean of second Gaussian peak (solar masses)               |
+           | mpp_2      | 32.3273 | Mean of second Gaussian peak (solar masses)               |
            +------------+---------+-----------------------------------------------------------+
-           | sigpp_2    | 3.918   | Standard deviation of second Gaussian peak (solar masses) |
+           | sigpp_2    | 5.72633 | Standard deviation of second Gaussian peak (solar masses) |
            +------------+---------+-----------------------------------------------------------+
-           | mlow_1     | 5.059   | Minimum primary mass (solar masses)                       |
+           | mlow_1     | 4.48562 | Minimum primary mass (solar masses)                       |
            +------------+---------+-----------------------------------------------------------+
-           | delta_m_1  | 4.321   | Taper width (solar masses)                                |
+           | delta_m_1  | 3.53018 | Taper width (solar masses)                                |
            +------------+---------+-----------------------------------------------------------+
-           | break_mass | 35.622  | Power-law break mass (solar masses)                       |
+           | break_mass | 37.4510 | Power-law break mass (solar masses)                       |
            +------------+---------+-----------------------------------------------------------+
-           | alpha_1    | 1.728   | Power-law index below break mass                          |
+           | alpha_1    | 1.48161 | Power-law index below break mass                          |
            +------------+---------+-----------------------------------------------------------+
-           | alpha_2    | 4.512   | Power-law index above break mass                          |
+           | alpha_2    | 5.41866 | Power-law index above break mass                          |
            +------------+---------+-----------------------------------------------------------+
            | mmax       | 300.0   | Maximum primary mass (solar masses)                       |
            +------------+---------+-----------------------------------------------------------+
@@ -357,7 +359,7 @@ Functions
    ..
        !! processed by numpydoc !!
 
-.. py:function:: mass_ratio_powerlaw_with_smoothing_scalar(q, m1, beta=1.171, mlow_2=3.551, delta_m_2=4.91, normalization_size=500)
+.. py:function:: mass_ratio_powerlaw_with_smoothing_scalar(q, m1, beta=1.0438315504839957, mlow_2=3.4633199687872867, delta_m_2=4.812780413203075, normalization_size=500)
 
    
    Compute normalized conditional mass ratio density for a scalar secondary mass.
@@ -375,15 +377,15 @@ Functions
 
        **beta** : ``float``
            Power-law index for mass ratio distribution.
-           default: 1.171
+           default: 1.043832
 
        **mlow_2** : ``float``
            Minimum secondary mass (solar masses).
-           default: 3.551
+           default: 3.463320
 
        **delta_m_2** : ``float``
            Taper width for secondary mass (solar masses).
-           default: 4.910
+           default: 4.812780
 
        **normalization_size** : ``int``
            Number of grid points for numerical integration.
@@ -409,7 +411,7 @@ Functions
    ..
        !! processed by numpydoc !!
 
-.. py:function:: mass_ratio_powerlaw_with_smoothing_pdf(q, m1, beta=1.171, mlow_2=3.551, delta_m_2=4.91, normalization_size=500)
+.. py:function:: mass_ratio_powerlaw_with_smoothing_pdf(q, m1, beta=1.0438315504839957, mlow_2=3.4633199687872867, delta_m_2=4.812780413203075, normalization_size=500)
 
    
    Evaluate fully normalized conditional mass ratio density (equation B22).
@@ -427,15 +429,15 @@ Functions
 
        **beta** : ``float``
            Power-law index for mass ratio distribution.
-           default: 1.171
+           default: 1.043832
 
        **mlow_2** : ``float``
            Minimum secondary mass (solar masses).
-           default: 3.551
+           default: 3.463320
 
        **delta_m_2** : ``float``
            Taper width for secondary mass (solar masses).
-           default: 4.910
+           default: 4.812780
 
        **normalization_size** : ``int``
            Number of grid points for numerical integration.
@@ -469,7 +471,7 @@ Functions
    ..
        !! processed by numpydoc !!
 
-.. py:function:: mass_ratio_powerlaw_with_smoothing_cdf(size, m1, beta=1.171, mlow_2=3.551, delta_m_2=4.91)
+.. py:function:: mass_ratio_powerlaw_with_smoothing_cdf(size, m1, beta=1.0438315504839957, mlow_2=3.4633199687872867, delta_m_2=4.812780413203075)
 
    
    Compute cumulative distribution function for mass ratio distribution.
@@ -487,15 +489,15 @@ Functions
 
        **beta** : ``float``
            Power-law index for mass ratio distribution.
-           default: 1.171
+           default: 1.043832
 
        **mlow_2** : ``float``
            Minimum secondary mass (solar masses).
-           default: 3.551
+           default: 3.463320
 
        **delta_m_2** : ``float``
            Taper width for secondary mass (solar masses).
-           default: 4.910
+           default: 4.812780
 
    :Returns:
 
@@ -517,7 +519,7 @@ Functions
    .. rubric:: Examples
 
    >>> from ler.gw_source_population.broken_powerlaw_plus_2peaks import mass_ratio_powerlaw_with_smoothing_cdf
-   >>> cdf_values, q_grid = mass_ratio_powerlaw_with_smoothing_cdf(size=100, m1=30.0, beta=1.171, mlow_2=3.551, delta_m_2=4.910)
+   >>> cdf_values, q_grid = mass_ratio_powerlaw_with_smoothing_cdf(size=100, m1=30.0, beta=1.043832, mlow_2=3.463320, delta_m_2=4.812780)
    >>> print(cdf_values[-1])  # CDF should approach 1
    1.0
 
@@ -526,7 +528,7 @@ Functions
    ..
        !! processed by numpydoc !!
 
-.. py:function:: mass_ratio_powerlaw_with_smoothing_rvs(m1, beta=1.171, mlow_2=3.551, delta_m_2=4.91, normalization_size=500)
+.. py:function:: mass_ratio_powerlaw_with_smoothing_rvs(m1, beta=1.0438315504839957, mlow_2=3.4633199687872867, delta_m_2=4.812780413203075, normalization_size=500)
 
    
    Generate random samples from the mass ratio distribution.
@@ -542,15 +544,15 @@ Functions
 
        **beta** : ``float``
            Power-law index for mass ratio distribution.
-           default: 1.171
+           default: 1.043832
 
        **mlow_2** : ``float``
            Minimum secondary mass (solar masses).
-           default: 3.551
+           default: 3.463320
 
        **delta_m_2** : ``float``
            Taper width for secondary mass (solar masses).
-           default: 4.910
+           default: 4.812780
 
        **normalization_size** : ``int``
            Number of grid points for CDF computation.

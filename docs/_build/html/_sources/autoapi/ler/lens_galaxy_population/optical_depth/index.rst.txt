@@ -1346,7 +1346,7 @@ Classes
    .. py:method:: normal(size, get_attribute=False, **kwargs)
 
       
-      Sample with a normal distribution.
+      Sample with a normal distribution bounded by ``x_min`` and ``x_max``.
 
 
       :Parameters:
@@ -1365,6 +1365,10 @@ Classes
               - mu: Mean of the normal distribution, default: 1.99
 
               - sigma: Standard deviation of the normal distribution, default: 0.149
+
+              - x_min: Minimum value, default: -numpy.inf
+
+              - x_max: Maximum value, default: numpy.inf
 
       :Returns:
 

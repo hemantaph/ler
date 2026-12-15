@@ -1259,35 +1259,35 @@ Attributes
           **\*\*kwargs** : ``dict``
               Model parameters:
 
-              - lam_0: Fraction of broken power-law component, default: 0.361
+              - lam_0: Fraction of broken power-law component, default: 0.4003832959761328
 
-              - lam_1: Fraction of first Gaussian peak, default: 0.586
+              - lam_1: Fraction of first Gaussian peak, default: 0.5456918152967174
 
-              - mpp_1: Mean of first Gaussian peak (Msun), default: 9.764
+              - mpp_1: Mean of first Gaussian peak (Msun), default: 9.910922088965902
 
-              - sigpp_1: Std dev of first Gaussian peak (Msun), default: 0.649
+              - sigpp_1: Std dev of first Gaussian peak (Msun), default: 0.7841400525546414
 
-              - mpp_2: Mean of second Gaussian peak (Msun), default: 32.763
+              - mpp_2: Mean of second Gaussian peak (Msun), default: 32.327257249648866
 
-              - sigpp_2: Std dev of second Gaussian peak (Msun), default: 3.918
+              - sigpp_2: Std dev of second Gaussian peak (Msun), default: 5.726331669112833
 
-              - mlow_1: Minimum primary mass (Msun), default: 5.059
+              - mlow_1: Minimum primary mass (Msun), default: 4.485622822005297
 
-              - delta_m_1: Low-mass tapering range (Msun), default: 4.321
+              - delta_m_1: Low-mass tapering range (Msun), default: 3.5301760691945265
 
-              - break_mass: Power-law break mass (Msun), default: 35.622
+              - break_mass: Power-law break mass (Msun), default: 37.45099814539542
 
-              - alpha_1: Power-law index below break, default: 1.728
+              - alpha_1: Power-law index below break, default: 1.4816146797419463
 
-              - alpha_2: Power-law index above break, default: 4.512
+              - alpha_2: Power-law index above break, default: 5.418655131964411
 
               - mmax: Maximum primary mass (Msun), default: 300.0
 
-              - beta: Mass ratio power-law index, default: 1.171
+              - beta: Mass ratio power-law index, default: 1.0438315504839957
 
-              - mlow_2: Minimum secondary mass (Msun), default: 3.551
+              - mlow_2: Minimum secondary mass (Msun), default: 3.4633199687872867
 
-              - delta_m_2: Secondary mass tapering range (Msun), default: 4.910
+              - delta_m_2: Secondary mass tapering range (Msun), default: 4.812780413203075
 
       :Returns:
 
@@ -1406,15 +1406,15 @@ Attributes
           **\*\*kwargs** : ``dict``
               Model parameters:
 
-              - q_min: Minimum mass ratio, default: 0.01
+              - q_min: Minimum mass ratio, default: 0.1
 
               - q_max: Maximum mass ratio, default: 1.0
 
-              - beta: Power-law index, default: 1.171
+              - beta: Power-law index, default: 1.0438315504839957
 
-              - mlow_2: Minimum secondary mass (Msun), default: 3.551
+              - mlow_2: Minimum secondary mass (Msun), default: 3.4633199687872867
 
-              - delta_m_2: Tapering range for secondary mass (Msun), default: 4.910
+              - delta_m_2: Tapering range for secondary mass (Msun), default: 4.812780413203075
 
       :Returns:
 

@@ -96,7 +96,7 @@ Attributes
        !! processed by numpydoc !!
 
 .. py:data:: __version__
-   :value: "'0.6.0'"
+   :value: "'1.0.3'"
 
    
 

@@ -638,3 +638,131 @@ Estimated detectable annual merger rates for BBH (Pop I–II)  populations are l
 | Detector <br>Configuration | Unlensed <br>Merger Rate (${\rm yr}^{-1}$) | Lensed <br>Merger Rate (${\rm yr}^{-1}$) | Ratio <br>Unlensed:Lensed |
 | :--- | :--- | :--- | :--- |
 | [L1, H1, V1] (O4) | 299.56 | 0.10 | 2996:1 |
+
+
+<!-- ## Prior reweighting 
+
+### Unlensed Events
+
+$$
+\begin{split}
+\frac{\Delta N^{\rm obs}_{\rm U}}{\Delta t}
+= {\cal N}_{\rm U} \bigg\langle P({\rm obs} \mid  \vec{\theta}) \bigg\rangle_{\vec{\theta} \sim P(\vec{\theta})}
+\end{split}
+$$
+
+$$
+\begin{split}
+\frac{\Delta N^{\rm obs}_{\rm U}}{\Delta t}
+= {\cal N}_{\rm U} \bigg\langle P({\rm obs} \mid  \vec{\theta}) \frac{P(\vec{\theta}\mid \lambda)}{P(\vec{\theta}\mid \lambda_{\rm ref})} \bigg\rangle_{\vec{\theta} \sim P(\vec{\theta}\mid \lambda_{\rm ref})}
+\end{split}
+$$
+
+$$
+\begin{split}
+{\cal N}_{\rm U} &= \int_{z_{\rm min}}^{z_{\rm max}} \frac{R_{\rm U}(z_s\mid \lambda_{z_s})}{1+z_s} \frac{dV_c}{dz_s} \, dz_s\\
+&= \int_{z_{\rm min}}^{z_{\rm max}} \frac{R_0\,R^*_{\rm U}(z_s\mid \lambda_{z_s})}{1+z_s} \frac{dV_c}{dz_s} \, dz_s \\
+\end{split}
+$$
+
+if only $R_0$ is changed and $\lambda_{z_s}=\lambda_{z_s, {\rm ref}}$, then
+$$
+{\cal N}_{\rm U} = \frac{R_0}{R_{0, {\rm ref}}} \, {\cal N}_{\rm U, {\rm ref}} \,.
+$$
+
+### Lensed Events
+
+Lensing rates reads,
+
+$$ 
+\begin{split}
+P({\rm obs}\mid{\rm SL})
+= \int P({\rm obs}\mid \vec{\theta}_{\rm U},\vec{\theta}_{\rm L},\vec{\beta},{\rm SL})\,
+P(\vec{\theta}_{\rm U},\vec{\theta}_{\rm L},\vec{\beta}\mid{\rm SL})\,
+d\vec{\theta}_{\rm U}\,d\vec{\theta}_{\rm L}\,d\vec{\beta} \, ,
+\end{split}
+$$
+
+where,
+
+$$ 
+\begin{split}
+P&(\vec{\theta}_{\rm U},\vec{\theta}_{\rm L},\vec{\beta}\mid{\rm SL}, \vec{\lambda}_{\rm ref}) \\
+&= P(\vec{\theta}^*_{\rm U}\mid \vec{\lambda}_{\vec{\theta}^*_{\rm U},{\rm ref}})\,P(\vec{\beta}\mid z_s, \vec{\theta}_{\rm L}, {\rm SL})\\
+&\quad \times P(z_s, \vec{\theta}_{\rm L}\mid {\rm SL}, \vec{\lambda}_{\rm ref})\,,
+\end{split}
+$$
+
+with,
+
+$$ 
+\begin{split}
+P&(z_s, \vec{\theta}_{\rm L}\mid {\rm SL}, \vec{\lambda}_{\rm ref}) \\
+&\propto P(SL\mid z_s, \vec{\theta}_{\rm L}, \vec{\lambda}_{\rm ref})\,P(\vec{\theta}_{\rm L}\mid z_s, \vec{\lambda}_{\vec{\theta}_{\rm L},{\rm ref}})\,P(z_s\mid \vec{\lambda}_{z_s, {\rm ref}}) \, .
+\end{split}
+$$
+
+Reference hyperparameters $\vec{\lambda}_{\rm ref}$ is,
+
+$$
+\begin{split}
+\vec{\lambda}_{\rm ref} \in \{\vec{\lambda}_{\vec{\theta}^*_{\rm U},{\rm ref}}, \vec{\lambda}_{z_s, {\rm ref}}, \vec{\lambda}_{\vec{\theta}_{\rm L},{\rm ref}}\} \, .
+\end{split}
+$$ 
+
+For SIS lens model,
+
+$$ 
+\begin{split}
+P&(z_s, z_L, \sigma, \mid {\rm SL}, \vec{\lambda}_{\rm ref}) \\
+&\propto P(SL\mid z_s, z_L, \sigma, \vec{\lambda}_{\rm ref})\,P(\sigma\mid z_L, \vec{\lambda}_{\sigma,{\rm ref}})\,P(z_L\mid z_s, \vec{\lambda}_{z_L,{\rm ref}})\,P(z_s\mid \vec{\lambda}_{z_s, {\rm ref}})
+\end{split}
+$$
+
+For general hyperparameters the prior reweighting can be expressed as,
+
+$$ 
+\begin{split}
+P&(z_s, z_L, \sigma, \mid {\rm SL}, \vec{\lambda}) \\
+&\propto P(SL\mid z_s, z_L, \sigma, \vec{\lambda})\,P(\sigma\mid z_L, \vec{\lambda}_{\sigma})\,P(z_L\mid z_s, \vec{\lambda}_{z_L})\,P(z_s\mid \vec{\lambda}_{z_s}) \\
+&\propto P(SL\mid z_s, z_L, \sigma, \vec{\lambda})\\
+&\quad\times \frac{P(\sigma\mid z_L, \vec{\lambda}_{\sigma})}{P(\sigma\mid z_L, \vec{\lambda}_{\sigma,{\rm ref}})}\,P(\sigma\mid z_L, \vec{\lambda}_{\sigma,{\rm ref}})\\
+&\quad\times \frac{P(z_L\mid z_s, \vec{\lambda}_{z_L})}{P(z_L\mid z_s, \vec{\lambda}_{z_L,{\rm ref}})}\,P(z_L\mid z_s, \vec{\lambda}_{z_L,{\rm ref}})\\
+&\quad\times \frac{P(z_s\mid \vec{\lambda}_{z_s})}{P(z_s\mid \vec{\lambda}_{z_s,{\rm ref}})}\,P(z_s\mid \vec{\lambda}_{z_s,{\rm ref}}) \\
+&\propto P(SL\mid z_s, z_L, \sigma, \vec{\lambda}_{\rm ref})\,P(\sigma\mid z_L, \vec{\lambda}_{\sigma,{\rm ref}})\,P(z_L\mid z_s, \vec{\lambda}_{z_L,{\rm ref}})\,P(z_s\mid \vec{\lambda}_{z_s, {\rm ref}}) \\
+&\quad\times \frac{P(\sigma\mid z_L, \vec{\lambda}_{\sigma})}{P(\sigma\mid z_L, \vec{\lambda}_{\sigma,{\rm ref}})}\,\frac{P(z_L\mid z_s, \vec{\lambda}_{z_L})}{P(z_L\mid z_s, \vec{\lambda}_{z_L,{\rm ref}})}\,\frac{P(z_s\mid \vec{\lambda}_{z_s})}{P(z_s\mid \vec{\lambda}_{z_s,{\rm ref}})} \\
+&\propto P(z_s, z_L, \sigma, \mid {\rm SL}, \vec{\lambda}_{\rm ref})\,\frac{P(\sigma\mid z_L, \vec{\lambda}_{\sigma})}{P(\sigma\mid z_L, \vec{\lambda}_{\sigma,{\rm ref}})}\,\frac{P(z_L\mid z_s, \vec{\lambda}_{z_L})}{P(z_L\mid z_s, \vec{\lambda}_{z_L,{\rm ref}})}\,\frac{P(z_s\mid \vec{\lambda}_{z_s})}{P(z_s\mid \vec{\lambda}_{z_s,{\rm ref}})} \, ,
+\end{split}
+$$
+
+and for the GW parameters,
+
+$$
+\begin{split}
+P(\vec{\theta}^*_{\rm U}\mid \vec{\lambda}_{\vec{\theta}^*_{\rm U}})
+&=  P(\vec{\theta}^*_{\rm U}\mid \vec{\lambda}_{\vec{\theta}^*_{\rm U},{\rm ref}})\,\frac{P(\vec{\theta}^*_{\rm U}\mid \vec{\lambda}_{\vec{\theta}^*_{\rm U}})}{P(\vec{\theta}^*_{\rm U}\mid \vec{\lambda}_{\vec{\theta}^*_{\rm U},{\rm ref}})} \, .
+\end{split}
+$$
+
+Now, the lensed rate, with general hyperparameters, can be expressed as
+
+$$
+\begin{split}
+\frac{\Delta N^{\rm obs}_{\rm L}}{\Delta t}&=\\
+&
+{\cal N}_{\rm L}
+\bigg\langle
+P({\rm obs}\mid \vec{\theta}^{*}_{\rm U}, z_s, \vec{\theta}_{\rm L}, \vec{\beta}, {\rm SL}, \vec{\lambda})\\
+&\quad\quad\quad \times \frac{P(\vec{\theta}^*_{\rm U}\mid \vec{\lambda}_{\vec{\theta}^*_{\rm U}})}{P(\vec{\theta}^*_{\rm U}\mid \vec{\lambda}_{\vec{\theta}^*_{\rm U},{\rm ref}})}\\
+&\quad\quad\quad \times \frac{P(\vec{\theta}^{*}_{\rm L} \mid z_L, \vec{\lambda}_{\vec{\theta}^{*}_{\rm L}})}{P(\vec{\theta}^{*}_{\rm L} \mid z_L, \vec{\lambda}_{\vec{\theta}^{*}_{\rm L},{\rm ref}})}\,\frac{P(z_L\mid z_s, \vec{\lambda}_{z_L})}{P(z_L\mid z_s, \vec{\lambda}_{z_L,{\rm ref}})}\,\frac{P(z_s\mid \vec{\lambda}_{z_s})}{P(z_s\mid \vec{\lambda}_{z_s,{\rm ref}})} 
+\bigg\rangle_{\substack{
+\vec{\theta}^{*}_{\rm U}\sim P(\vec{\theta}^{*}_{\rm U}\mid \vec{\lambda}_{\vec{\theta}^*_{\rm U},{\rm ref}}) \\
+z_s \sim P(z_s \mid {\rm SL}, \vec{\lambda}_{z_s,{\rm ref}}) \\
+z_L \sim P(z_L \mid z_s, {\rm SL}, \vec{\lambda}_{z_L,{\rm ref}}) \\
+\vec{\theta}^{*}_{\rm L} \sim P(\vec{\theta}^{*}_{\rm L} \mid z_L, z_s, {\rm SL}, \vec{\lambda}_{\vec{\theta}^{*}_{\rm L},{\rm ref}}) \\
+\vec{\beta} \sim P(\vec{\beta} \mid z_s, \vec{\theta}_{\rm L}, {\rm SL})
+}} \, .
+\end{split}
+$$
+
+Prior reweighting for ${\cal N}_{\rm L}$ is not straightforward, since it involves the optical depth $\tau(z_s)$ and the differential optical depth $d\tau/dz_L$, which are pre-computed for a specific lens population and cosmology. -->

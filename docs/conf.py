@@ -18,6 +18,13 @@
 # -- Project information -----------------------------------
 import os
 import sys
+from pathlib import Path
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10
+    import tomli as tomllib
+
 sys.path.insert(0, os.path.abspath('.'))
 sys.path.insert(0, os.path.abspath("../ler")) 
 
@@ -33,6 +40,9 @@ project = 'ler'
 copyright = '2023, Phurailatpam Hemantakumar'
 author = 'Phurailatpam Hemantakumar'
 release = get_version()
+with (Path(__file__).resolve().parents[1] / "pyproject.toml").open("rb") as metadata:
+    python_requirement = tomllib.load(metadata)["project"]["requires-python"]
+rst_epilog = f".. |python-requirement| replace:: {python_requirement}"
 
 
 # -- General configuration ---------------------------------

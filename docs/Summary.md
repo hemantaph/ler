@@ -20,6 +20,16 @@ supports both unlensed and strongly lensed events.
 The package is designed for gravitational-wave population studies, lensing
 studies, and forecasting for current and future detector networks.
 
+## Scientific capabilities
+
+| Component | Capabilities |
+| --- | --- |
+| Compact-binary populations | Sample BBH, BNS, and NSBH populations with configurable merger-rate densities, masses, spins, and cosmology. |
+| Galaxy-scale strong lensing | Calculate optical depths and multiple-imaging cross-sections, sample source–lens systems, and obtain image magnifications, time delays, and Morse phases. |
+| Detector selection | Evaluate image or source detectability with `gwsnr` or a user-defined detection function. |
+| Event rates | Estimate detectable merger rates and propagate [population-model uncertainties](examples/LeR_model_uncertainty.ipynb). |
+| Computation | Generate large populations using batch processing, interpolation, multiprocessing, and Numba-compiled routines. |
+
 ## Main workflow
 
 `ler` separates the calculation into two related workflows.

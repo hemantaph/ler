@@ -105,12 +105,12 @@ Classes
 
            - callable: User-defined function f(z) -> rate density
 
-           default: None (uses 'merger_rate_density_bbh_oguri2018')
+           default: None (uses the event-type default merger-rate model)
 
        **merger_rate_density_param** : ``dict`` or ``None``
            Parameters for the merger rate density function.
 
-           default: None (uses dict(R0=19 * 1e-9, b2=1.6, b3=2.1, b4=30))
+           default: None (uses the event-type default merger-rate model and parameters)
 
        **cosmology** : ``astropy.cosmology`` or ``None``
            Cosmology for distance calculations.

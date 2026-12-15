@@ -258,10 +258,14 @@ Functions
    ..
        !! processed by numpydoc !!
 
-.. py:function:: merger_rate_density_madau_dickinson_belczynski_ng_function(zs, R0=19 * 1e-09, alpha_F=2.57, beta_F=5.83, c_F=3.36)
+.. py:function:: merger_rate_density_madau_dickinson_belczynski_ng_function(zs, R0=19.122523176170002 * 1e-09, alpha_F=2.57, beta_F=5.83, c_F=3.36)
 
    
    Compute BBH merger rate density following Ng et al. (2021).
+
+   The default local normalization is the GWTC-5 default-BBH posterior
+   median from Zenodo record 20292639. The redshift-shape parameters retain
+   the existing ler values.
 
    This model uses a Madau-Dickinson-like functional form to fit the
    merger rate density of field BHs, accounting for time delays and
@@ -282,7 +286,7 @@ Functions
        **R0** : ``float``
            Local merger rate density (Mpc^-3 yr^-1).
 
-           default: 19e-9
+           default: 19.122523176170002e-9
 
        **alpha_F** : ``float``
            Low-redshift power-law slope.
@@ -1040,7 +1044,7 @@ Functions
    ..
        !! processed by numpydoc !!
 
-.. py:function:: gaussian_plus_isotropic_pdf(x, mu_t=0.426, sigma_t=1.222, zeta=0.652)
+.. py:function:: gaussian_plus_isotropic_pdf(x, mu_t=0.31929023833802783, sigma_t=1.1092135624111874, zeta=0.67055780162256)
 
    
    1D marginal PDF for a single cosine tilt x = cos(theta).
@@ -1064,7 +1068,7 @@ Functions
    ..
        !! processed by numpydoc !!
 
-.. py:function:: gaussian_plus_isotropic_joint_pdf(x1, x2, mu_t=0.426, sigma_t=1.222, zeta=0.652)
+.. py:function:: gaussian_plus_isotropic_joint_pdf(x1, x2, mu_t=0.31929023833802783, sigma_t=1.1092135624111874, zeta=0.67055780162256)
 
    
    2D joint PDF for (x1, x2) = (cos(theta1), cos(theta2)).

@@ -1,31 +1,352 @@
-/* Fix package name area - set proper RTD theme blue background with white text */
+/* ==========================================================================
+   Astropy-inspired fixed top navbar + centered transparent layout + palette
+   ========================================================================== */
 
-
-/* Fix package name area - set proper RTD theme blue background with white text */
-.wy-nav-side .wy-nav-top {
-  background-color: #2980b9 !important;
-  /* RTD theme blue background */
-  color: white !important;
-  /* White text */
+:root {
+  --astropy-navy: #222938;
+  --astropy-navy-dark: #151a24;
+  --astropy-orange: #e8590c;
+  --astropy-orange-hover: #c94708;
+  --astropy-orange-light: #ff7b47;
+  --astropy-text: #1f2937;
+  --astropy-heading: #111827;
 }
 
-.wy-nav-side .wy-nav-top a {
-  color: white !important;
-  /* White text for the link */
+html[data-theme="dark"] {
+  --astropy-text: #e5e7eb;
+  --astropy-heading: #f8fafc;
+}
+
+.wy-nav-side,
+.wy-nav-top {
+  display: none !important;
+}
+
+.wy-grid-for-nav {
+  display: block !important;
+}
+
+.wy-nav-content-wrap {
+  margin-left: 0 !important;
+  width: 100% !important;
+  --ler-page-overlay: rgb(255 255 255 / 84%);
+  background-image: linear-gradient(var(--ler-page-overlay), var(--ler-page-overlay)),
+                    url("jwst-cosmic-cliffs.jpg");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  min-height: 100vh;
+  padding: calc(60px + 1.5rem) 1.25rem 3rem;
+}
+
+html[data-theme="dark"] .wy-nav-content-wrap {
+  --ler-page-overlay: rgb(15 19 26 / calc(100% - var(--ler-jwst-opacity)));
+}
+
+/* Transparent centered reading column (no blocking container box) */
+.wy-nav-content-wrap .wy-nav-content,
+html[data-theme="dark"] .wy-nav-content-wrap .wy-nav-content {
+  max-width: 1020px !important;
+  margin: 0 auto !important;
+  padding: 1.5rem 2rem 2.5rem !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Astropy-inspired typography, links, and buttons */
+.rst-content,
+.rst-content p,
+.rst-content li {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--astropy-text);
+}
+
+.rst-content h1,
+.rst-content h2,
+.rst-content h3,
+.rst-content h4 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--astropy-heading);
+}
+
+.rst-content a,
+.rst-content a:visited {
+  color: var(--astropy-orange);
+}
+
+.rst-content a:hover,
+.rst-content a:focus {
+  color: var(--astropy-orange-hover);
+}
+
+html[data-theme="dark"] .rst-content a,
+html[data-theme="dark"] .rst-content a:visited {
+  color: var(--astropy-orange-light);
+}
+
+html[data-theme="dark"] .rst-content a:hover,
+html[data-theme="dark"] .rst-content a:focus {
+  color: #ffa27a;
+}
+
+/* Hide breadcrumbs on the homepage for a clean Astropy-style landing page */
+.rst-content:has(.ler-homepage) > div[role="navigation"] {
+  display: none;
+}
+
+/* Fixed top navigation bar (Apple Liquid Glass) */
+.ler-topnav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  width: 100%;
+  background: linear-gradient(180deg, rgba(28, 36, 52, 0.72) 0%, rgba(20, 26, 40, 0.62) 100%);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  backdrop-filter: blur(10px) saturate(180%);
+  color: #f1f5f9;
+  border-bottom: 1.5px solid rgba(232, 89, 12, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.18);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html[data-theme="dark"] .ler-topnav {
+  background: linear-gradient(180deg, rgba(18, 24, 36, 0.74) 0%, rgba(12, 16, 26, 0.66) 100%);
+}
+
+.ler-topnav-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.ler-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   text-decoration: none !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
 }
 
-/* Dark mode package name styling */
-[data-theme="dark"] .wy-nav-side .wy-nav-top {
-  background-color: #1a1a1a !important;
-  /* Dark background */
-  color: #5dade2 !important;
-  /* Lighter blue text */
+.ler-brand-logo {
+  height: 30px;
+  width: auto;
+  display: block;
 }
 
-[data-theme="dark"] .wy-nav-side .wy-nav-top a {
-  color: #5dade2 !important;
-  /* Lighter blue for dark mode */
+.ler-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-right: auto;
+}
+
+.ler-nav-item {
+  position: relative;
+}
+
+.ler-nav-link {
+  background: transparent;
+  border: 0;
+  color: #e2e8f0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ler-nav-link:hover,
+.ler-has-dropdown.is-open > .ler-nav-link {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.ler-caret {
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+
+.ler-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 230px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.68) 100%);
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  backdrop-filter: blur(8px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75), 0 14px 32px rgba(15, 23, 42, 0.18);
+  padding: 0.45rem 0;
+  z-index: 1050;
+}
+
+html[data-theme="dark"] .ler-dropdown {
+  background: linear-gradient(135deg, rgba(30, 38, 52, 0.82) 0%, rgba(20, 26, 38, 0.72) 100%);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14), 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+
+.ler-has-dropdown:hover > .ler-dropdown,
+.ler-has-dropdown.is-open > .ler-dropdown {
+  display: block;
+}
+
+.ler-dropdown a {
+  display: block;
+  padding: 0.48rem 1rem;
+  color: #1e293b !important;
+  text-decoration: none !important;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.ler-dropdown a:hover {
+  background-color: #fff4ed;
+  color: var(--astropy-orange) !important;
+}
+
+html[data-theme="dark"] .ler-dropdown a {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .ler-dropdown a:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--astropy-orange-light) !important;
+}
+
+.ler-topnav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.ler-nav-search input[type="text"] {
+  width: 190px;
+  height: 32px;
+  padding: 0 0.75rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.875rem;
+  outline: none;
+  transition: width 0.2s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ler-nav-search input[type="text"]::placeholder {
+  color: rgba(226, 232, 240, 0.7);
+}
+
+.ler-nav-search input[type="text"]:focus {
+  width: 230px;
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: var(--astropy-orange-light);
+}
+
+.ler-github-link {
+  color: #e2e8f0 !important;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ler-github-link:hover {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.ler-nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ler-nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #f1f5f9;
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .ler-topnav-inner {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 58px;
+    padding: 0.6rem 1rem;
+  }
+  .ler-nav-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+  .ler-nav,
+  .ler-topnav-right {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 0.5rem;
+  }
+  .ler-topnav.is-open .ler-nav,
+  .ler-topnav.is-open .ler-topnav-right {
+    display: flex;
+  }
+  .ler-nav-link {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .ler-dropdown {
+    position: static;
+    box-shadow: none;
+    border: 0;
+    background-color: rgba(255, 255, 255, 0.06);
+    margin: 0.25rem 0 0.5rem;
+  }
+  .ler-dropdown a {
+    color: #e2e8f0 !important;
+    padding-left: 1.5rem;
+  }
+  .ler-nav-search input[type="text"],
+  .ler-nav-search input[type="text"]:focus {
+    width: 100%;
+  }
+  .wy-nav-content-wrap {
+    padding: calc(60px + 0.75rem) 0.5rem 2rem;
+  }
+  .wy-nav-content-wrap .wy-nav-content {
+    padding: 1rem 0.75rem !important;
+  }
 }
 
 
@@ -138,7 +459,11 @@
 }
 
 .red {
-  color: #d25847;
+  color: var(--astropy-orange);
+}
+
+html[data-theme="dark"] .red {
+  color: var(--astropy-orange-light);
 }
 
 .orange {
@@ -182,5 +507,425 @@
 
   .sd-tab-content code {
     color: #e0e0e0 !important;
+  }
+}
+
+/* JWST background opacity in dark mode. */
+html[data-theme="dark"] {
+  --ler-jwst-opacity: 20%;
+}
+
+/* Homepage accents and quick-start syntax highlighting. */
+.ler-homepage {
+  --ler-blue: #569CD6;
+  --ler-teal: #4EC9B0;
+  --ler-yellow: #DCDCAA;
+  --ler-cyan: #9CDCFE;
+  --ler-salmon: #CE9178;
+  --ler-green: #6A9955;
+}
+.ler-homepage h1, .ler-homepage h2 {
+  color: var(--astropy-heading);
+  font-family: inherit;
+  line-height: 1.25;
+}
+.ler-homepage h1 {
+  font-size: clamp(1.75rem, 4vw, 2.2rem);
+  font-weight: 700;
+  text-align: center;
+}
+.ler-homepage h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 2rem;
+}
+.ler-homepage p, .ler-homepage li {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.ler-homepage .ler-name {
+  text-align: center;
+  font-family: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 1rem auto 0.75rem;
+  max-width: 52ch;
+}
+.ler-homepage .ler-metadata {
+  text-align: center;
+}
+.ler-homepage .ler-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.25rem;
+}
+.ler-homepage .ler-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.14) 100%);
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  backdrop-filter: blur(8px) saturate(180%);
+  color: var(--astropy-text);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), 0 4px 12px rgba(15, 23, 42, 0.06);
+  text-decoration: none !important;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.ler-homepage .ler-badge-link:hover {
+  transform: translateY(-1px);
+  border-color: var(--astropy-orange);
+  color: var(--astropy-orange) !important;
+}
+html[data-theme="dark"] .ler-homepage .ler-badge {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+html[data-theme="dark"] .ler-homepage .ler-badge-link:hover {
+  border-color: var(--astropy-orange-light);
+  color: var(--astropy-orange-light) !important;
+}
+.ler-homepage .ler-home-actions,
+.ler-homepage .ler-cite-actions,
+.ler-homepage .ler-dev-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1.1rem 0 1.4rem;
+}
+.ler-homepage .ler-cite-actions,
+.ler-homepage .ler-dev-actions {
+  justify-content: flex-start;
+  margin: 0.75rem 0 1rem;
+}
+/* Monochrome SVG icons (matching Lucide/Octicons style) */
+.ler-icon {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -2px;
+  flex-shrink: 0;
+}
+.ler-icon-fill {
+  stroke: none;
+  fill: currentColor;
+}
+.ler-homepage .sd-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 9999px !important;
+  padding: 0.48rem 1.15rem !important;
+  font-size: 0.92rem !important;
+  text-decoration: none !important;
+  transition: all 0.15s ease;
+}
+.ler-card-icon {
+  margin-bottom: 0.6rem;
+  color: var(--astropy-heading);
+}
+.ler-card-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+.ler-app-grid {
+  margin: 1rem 0 1.5rem;
+}
+.ler-app-item h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+}
+.ler-app-item p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.ler-homepage .sd-btn-primary {
+  background: linear-gradient(135deg, rgba(249, 108, 42, 0.82) 0%, rgba(232, 89, 12, 0.72) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  backdrop-filter: blur(8px) saturate(180%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 6px 18px rgba(232, 89, 12, 0.22);
+  color: #ffffff !important;
+  font-weight: 600;
+}
+.ler-homepage .sd-btn-primary:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, rgba(232, 89, 12, 0.92) 0%, rgba(201, 71, 8, 0.88) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+}
+.ler-homepage .sd-btn-outline-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  color: var(--astropy-navy) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.14) 100%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  backdrop-filter: blur(8px) saturate(180%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.72), 0 4px 14px rgba(15, 23, 42, 0.08);
+  font-weight: 600;
+}
+.ler-homepage .sd-btn-outline-secondary:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, rgba(34, 41, 56, 0.84) 0%, rgba(21, 26, 36, 0.78) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .ler-homepage .sd-btn-outline-secondary {
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 4px 14px rgba(0, 0, 0, 0.28);
+  color: #f1f5f9 !important;
+}
+html[data-theme="dark"] .ler-homepage .sd-btn-outline-secondary:hover {
+  background: linear-gradient(135deg, rgba(249, 108, 42, 0.85) 0%, rgba(232, 89, 12, 0.78) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  color: #ffffff !important;
+}
+
+/* Explore the documentation cards (Apple Liquid Glass) */
+.ler-explore-grid {
+  margin: 1rem 0 1.5rem;
+}
+.ler-explore-card {
+  border-radius: 18px !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.14) 100%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  backdrop-filter: blur(8px) saturate(180%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.72), 0 8px 26px rgba(15, 23, 42, 0.08) !important;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+.ler-explore-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 89, 12, 0.65) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 12px 30px rgba(232, 89, 12, 0.14) !important;
+}
+.ler-explore-card .sd-card-header {
+  background: transparent !important;
+  border-bottom: none !important;
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+  padding-bottom: 0.25rem !important;
+  color: var(--astropy-heading) !important;
+}
+.ler-explore-card .sd-card-body {
+  padding: 0.85rem 1.15rem !important;
+}
+.ler-explore-card .sd-card-body p {
+  margin-bottom: 0.35rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.ler-explore-card .sd-card-body p:last-child {
+  margin-bottom: 0;
+}
+.ler-explore-card .ler-card-icon {
+  margin-bottom: 0.35rem;
+}
+.ler-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+.ler-card-top .ler-card-icon {
+  margin-bottom: 0;
+}
+.ler-tutorial-tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: rgba(232, 89, 12, 0.1);
+  color: var(--astropy-orange);
+  border: 1px solid rgba(232, 89, 12, 0.25);
+}
+html[data-theme="dark"] .ler-tutorial-tag {
+  background-color: rgba(255, 123, 71, 0.14);
+  color: var(--astropy-orange-light);
+  border-color: rgba(255, 123, 71, 0.3);
+}
+html[data-theme="dark"] .ler-explore-card {
+  border-color: rgba(255, 255, 255, 0.20) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15), 0 8px 26px rgba(0, 0, 0, 0.32) !important;
+}
+html[data-theme="dark"] .ler-explore-card:hover {
+  border-color: var(--astropy-orange-light) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Apple Liquid Glass code blocks */
+.rst-content div[class^="highlight"] {
+  background: transparent !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  overflow: hidden;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+html[data-theme="dark"] .rst-content div[class^="highlight"] {
+  border-color: rgba(255, 255, 255, 0.20) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14), 0 8px 26px rgba(0, 0, 0, 0.36);
+}
+.rst-content div[class^="highlight"] pre {
+  padding: 1rem 1.25rem !important;
+  border-radius: 16px !important;
+  font-size: 0.9rem !important;
+  line-height: 1.55 !important;
+  background: linear-gradient(135deg, rgba(30, 38, 54, 0.88) 0%, rgba(20, 26, 38, 0.82) 100%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(160%);
+  backdrop-filter: blur(8px) saturate(160%);
+  color: #f1f5f9 !important;
+}
+html[data-theme="dark"] .rst-content div[class^="highlight"] pre {
+  background: linear-gradient(135deg, rgba(22, 28, 40, 0.88) 0%, rgba(14, 18, 28, 0.82) 100%) !important;
+}
+.rst-content div[class^="highlight"] .hll { background-color: rgba(255, 255, 255, 0.08); }
+.rst-content div[class^="highlight"] :is(.k, .kn, .o, .ow) { color: #ff8c5a; }
+.rst-content div[class^="highlight"] :is(.nc, .nb) { color: #7dd3fc; }
+.rst-content div[class^="highlight"] :is(.nf, .fm) { color: #fde68a; }
+.rst-content div[class^="highlight"] :is(.s, .s1, .s2) { color: #a7f3d0; }
+.rst-content div[class^="highlight"] .c1 { color: #94a3b8; font-style: italic; }
+.rst-content div[class^="highlight"] :is(.mi, .kc) { color: #fca5a5; }
+.rst-content div[class^="highlight"] .go { color: #cbd5e1; }
+
+/* Apple Liquid Glass admonitions & dropdowns across all pages */
+.rst-content .admonition,
+.rst-content details.sd-dropdown {
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.14) 100%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  backdrop-filter: blur(8px) saturate(180%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+.rst-content .admonition {
+  border-left: 4px solid var(--astropy-orange) !important;
+  padding: 0.95rem 1.2rem !important;
+}
+.rst-content details.sd-dropdown summary.sd-card-header {
+  background-color: transparent !important;
+  border-bottom-color: rgba(255, 255, 255, 0.25) !important;
+}
+.rst-content .admonition .admonition-title {
+  background: transparent !important;
+  color: var(--astropy-heading) !important;
+  font-weight: 700 !important;
+  padding: 0 0 0.35rem 0 !important;
+  margin: 0 !important;
+}
+html[data-theme="dark"] .rst-content .admonition,
+html[data-theme="dark"] .rst-content details.sd-dropdown {
+  border-color: rgba(255, 255, 255, 0.20) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14), 0 8px 24px rgba(0, 0, 0, 0.30);
+}
+html[data-theme="dark"] .rst-content .admonition {
+  border-left: 4px solid var(--astropy-orange-light) !important;
+}
+
+/* Astropy-style sphinx_design tabs (e.g. uv / pip, conda env) */
+.rst-content .sd-tab-set > input:checked + label {
+  color: var(--astropy-orange) !important;
+  border-color: var(--astropy-orange) !important;
+  font-weight: 600;
+}
+.rst-content .sd-tab-set > label {
+  color: var(--astropy-text) !important;
+  font-weight: 500;
+}
+.rst-content .sd-tab-set > label:hover {
+  color: var(--astropy-orange) !important;
+}
+.rst-content .sd-tab-content {
+  border-top: 1px solid rgba(15, 23, 42, 0.12) !important;
+  padding-top: 0.9rem !important;
+  background: transparent !important;
+}
+html[data-theme="dark"] .rst-content .sd-tab-set > input:checked + label {
+  color: var(--astropy-orange-light) !important;
+  border-color: var(--astropy-orange-light) !important;
+}
+html[data-theme="dark"] .rst-content .sd-tab-content {
+  border-top-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Clean breadcrumbs & rounded Next/Prev footer buttons */
+.rst-content div[role="navigation"] hr {
+  display: none;
+}
+.rst-content .wy-breadcrumbs {
+  font-size: 0.875rem;
+  margin-bottom: 1.25rem;
+}
+.rst-content .rst-footer-buttons .btn {
+  border-radius: 9999px !important;
+  padding: 0.45rem 1.15rem !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.14) 100%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  backdrop-filter: blur(8px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  color: var(--astropy-navy) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.72), 0 4px 14px rgba(15, 23, 42, 0.08) !important;
+}
+.rst-content .rst-footer-buttons .btn:hover {
+  background: linear-gradient(135deg, rgba(249, 108, 42, 0.88) 0%, rgba(232, 89, 12, 0.82) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .rst-content .rst-footer-buttons .btn {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+  color: #f1f5f9 !important;
+}
+html[data-theme="dark"] .rst-content .rst-footer-buttons .btn:hover {
+  background-color: var(--astropy-orange) !important;
+  border-color: var(--astropy-orange) !important;
+  color: #ffffff !important;
+}
+.ler-homepage img.ler-results-figure {
+  background-color: transparent;
+  max-width: 760px;
+  width: 82%;
+  margin: 0 auto;
+  display: block;
+}
+[data-theme="dark"] .ler-homepage .image-reference:has(> .ler-results-figure) {
+  display: block;
+}
+[data-theme="dark"] .ler-homepage img.ler-results-figure {
+  /* Light lettering and dark legend boxes, with the series hues retained. */
+  display: block;
+  filter: invert(92%) hue-rotate(180deg);
+}
+.ler-mobile-nav {
+  display: none;
+}
+@media (max-width: 768px) {
+  .ler-mobile-nav {
+    display: block;
+  }
+  .rst-content table.ler-rate-table td,
+  .rst-content table.ler-rate-table th {
+    white-space: normal;
   }
 }

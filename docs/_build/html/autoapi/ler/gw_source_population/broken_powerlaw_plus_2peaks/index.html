@@ -6,21 +6,21 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ler.gw_source_population.broken_powerlaw_plus_2peaks &mdash; ler 0.6.0 documentation</title>
+  <title>ler.gw_source_population.broken_powerlaw_plus_2peaks &mdash; ler 1.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=fa44fd50" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/scalefix.css?v=551ad726" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=753c9bd5" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=9c23f9a6" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/dark.css?v=70edf1c7" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=8fa8b3e9"></script>
+      <script src="../../../../_static/documentation_options.js?v=baaebd52"></script>
       <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -36,7 +36,128 @@
     <link rel="prev" title="ler.gw_source_population" href="../index.html" /> 
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
+<header class="ler-topnav" role="banner">
+  <div class="ler-topnav-inner">
+    <a class="ler-brand" href="../../../../index.html">
+      <img src="../../../../_static/lerlogo.png" alt="ler logo" class="ler-brand-logo" />
+      <span class="ler-brand-name">ler</span>
+    </a>
+
+    <button class="ler-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="document.querySelector('.ler-topnav').classList.toggle('is-open'); this.setAttribute('aria-expanded', document.querySelector('.ler-topnav').classList.contains('is-open'));">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="ler-nav" aria-label="Main navigation">
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-haspopup="true" aria-expanded="false">
+          Get Started <span class="ler-caret">▾</span>
+        </button>
+        <div class="ler-dropdown">
+          <a href="../../../../Installation.html">Installation</a>
+          <a href="../../../../Summary.html">Summary</a>
+          <a href="../../../../code_overview.html">Simulation workflow</a>
+        </div>
+      </div>
+
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-haspopup="true" aria-expanded="false">
+          Formulation <span class="ler-caret">▾</span>
+        </button>
+        <div class="ler-dropdown">
+          <a href="../../../../analytical_formulation_unlensed.html">Unlensed event rates</a>
+          <a href="../../../../analytical_formulation_lensed.html">Strongly lensed event rates</a>
+          <a href="../../../../results.html">Results</a>
+        </div>
+      </div>
+
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-haspopup="true" aria-expanded="false">
+          Examples <span class="ler-caret">▾</span>
+        </button>
+        <div class="ler-dropdown">
+          <a href="../../../../tutorials.html">All tutorials &amp; examples</a>
+          <a href="../../../../examples/LeR_short_examples.html">LeR Short Example</a>
+          <a href="../../../../examples/GWRATES_complete_examples.html">GWRATES Complete Example</a>
+          <a href="../../../../examples/LeR_custom_functions.html">Custom Functions</a>
+          <a href="../../../../examples/LeR_advanced_sampling.html">Advanced Sampling</a>
+          <a href="../../../../examples/LeR_model_uncertainty.html">Model Uncertainty</a>
+          <a href="../../../../examples/selection_function.html">Selection Function</a>
+        </div>
+      </div>
+
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-haspopup="true" aria-expanded="false">
+          API <span class="ler-caret">▾</span>
+        </button>
+        <div class="ler-dropdown">
+          <a href="../../index.html">Package overview</a>
+          <a href="../../rates/index.html">ler.rates</a>
+          <a href="../index.html">ler.gw_source_population</a>
+          <a href="../../lens_galaxy_population/index.html">ler.lens_galaxy_population</a>
+          <a href="../../image_properties/index.html">ler.image_properties</a>
+          <a href="../../utils/index.html">ler.utils</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="ler-topnav-right">
+      <form class="ler-nav-search" action="../../../../search.html" method="get" role="search">
+        <input type="text" name="q" placeholder="Search docs..." aria-label="Search docs" />
+        <input type="hidden" name="check_keywords" value="yes" />
+        <input type="hidden" name="area" value="default" />
+      </form>
+      <a class="ler-github-link" href="https://github.com/hemantaph/ler" target="_blank" rel="noopener" aria-label="GitHub repository" title="GitHub">
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".ler-has-dropdown > .ler-nav-link").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var item = btn.closest(".ler-has-dropdown");
+        var wasOpen = item.classList.contains("is-open");
+        document.querySelectorAll(".ler-has-dropdown.is-open").forEach(function (el) {
+          el.classList.remove("is-open");
+        });
+        if (!wasOpen) {
+          item.classList.add("is-open");
+        }
+      });
+    });
+    document.addEventListener("click", function () {
+      document.querySelectorAll(".ler-has-dropdown.is-open").forEach(function (el) {
+        el.classList.remove("is-open");
+      });
+    });
+    document.querySelectorAll('.rst-content a[href^="http"]').forEach(function (link) {
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
+    });
+    var versionEls = document.querySelectorAll(".ler-pypi-version");
+    if (versionEls.length) {
+      versionEls.forEach(function (el) {
+        el.textContent = "1.0.3";
+      });
+      fetch("https://pypi.org/pypi/ler/json")
+        .then(function (resp) { return resp.ok ? resp.json() : null; })
+        .then(function (data) {
+          if (data && data.info && data.info.version) {
+            versionEls.forEach(function (el) {
+              el.textContent = data.info.version;
+            });
+          }
+        })
+        .catch(function () {});
+    }
+  });
+</script>
+
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
@@ -59,9 +180,13 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../../Installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../Summary.html">Summary</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../code_overview.html">Code overview</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../analytical_formulation_unlensed.html">Analytical Formulation for Gravitational Wave Event Rates</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../analytical_formulation_lensed.html">Analytical Formulation for Lensed Gravitational Wave Event Rates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../code_overview.html">Simulation workflow</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analytical formulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../analytical_formulation_unlensed.html">Unlensed event rates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../analytical_formulation_lensed.html">Strongly lensed event rates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../results.html">Results</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API:</span></p>
 <ul class="current">
@@ -88,6 +213,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Examples:</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../tutorials.html">Tutorials and Examples</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/LeR_short_examples.html">LeR Short Example</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/GWRATES_complete_examples.html">GWRATES complete example</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/LeR_custom_functions.html">LeR with Custom Functions and Parameters</a></li>
@@ -178,7 +304,7 @@ paper. The model is parameterized with 12 parameters for the primary mass and
 </table>
 <dl class="py function">
 <dt class="sig sig-object py" id="ler.gw_source_population.broken_powerlaw_plus_2peaks.broken_powerlaw_plus_2peaks_pdf">
-<span class="sig-prename descclassname"><span class="pre">ler.gw_source_population.broken_powerlaw_plus_2peaks.</span></span><span class="sig-name descname"><span class="pre">broken_powerlaw_plus_2peaks_pdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.361</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.586</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpp_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9.764</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigpp_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.649</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpp_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32.763</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigpp_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.918</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlow_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.059</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_m_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.321</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">break_mass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">35.622</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.728</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalization_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/gw_source_population/broken_powerlaw_plus_2peaks.html#broken_powerlaw_plus_2peaks_pdf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.gw_source_population.broken_powerlaw_plus_2peaks.broken_powerlaw_plus_2peaks_pdf" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">ler.gw_source_population.broken_powerlaw_plus_2peaks.</span></span><span class="sig-name descname"><span class="pre">broken_powerlaw_plus_2peaks_pdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.4003832959761328</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5456918152967174</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpp_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9.910922088965902</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigpp_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.7841400525546414</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpp_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32.327257249648866</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigpp_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.726331669112833</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlow_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.485622822005297</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_m_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.5301760691945265</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">break_mass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">37.45099814539542</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.4816146797419463</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.418655131964411</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalization_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/gw_source_population/broken_powerlaw_plus_2peaks.html#broken_powerlaw_plus_2peaks_pdf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.gw_source_population.broken_powerlaw_plus_2peaks.broken_powerlaw_plus_2peaks_pdf" title="Link to this definition"></a></dt>
 <dd><p>Evaluate fully normalized primary-mass probability density (equation B20).</p>
 <p>Computes the normalized probability density $π(m_1 | Λ)$ by integrating
 the unnormalized mixture in log-space for numerical stability and consistency.</p>
@@ -191,27 +317,27 @@ the unnormalized mixture in log-space for numerical stability and consistency.</
 +------------+---------+-----------------------------------------------------------+
 | param      | default | description                                               |
 +============+=========+===========================================================+
-| lam_0      | 0.361   | Fraction of broken power-law component (0 &lt;= lam_0 &lt;= 1)  |
+| lam_0      | 0.40038 | Fraction of broken power-law component (0 &lt;= lam_0 &lt;= 1)  |
 +------------+---------+-----------------------------------------------------------+
-| lam_1      | 0.586   | Fraction of first Gaussian peak (0 &lt;= lam_1 &lt;= 1)         |
+| lam_1      | 0.54569 | Fraction of first Gaussian peak (0 &lt;= lam_1 &lt;= 1)         |
 +------------+---------+-----------------------------------------------------------+
-| mpp_1      | 9.764   | Mean of first Gaussian peak (solar masses)                |
+| mpp_1      | 9.91092 | Mean of first Gaussian peak (solar masses)                |
 +------------+---------+-----------------------------------------------------------+
-| sigpp_1    | 0.649   | Standard deviation of first Gaussian peak (solar masses)  |
+| sigpp_1    | 0.78414 | Standard deviation of first Gaussian peak (solar masses)  |
 +------------+---------+-----------------------------------------------------------+
-| mpp_2      | 32.763  | Mean of second Gaussian peak (solar masses)               |
+| mpp_2      | 32.3273 | Mean of second Gaussian peak (solar masses)               |
 +------------+---------+-----------------------------------------------------------+
-| sigpp_2    | 3.918   | Standard deviation of second Gaussian peak (solar masses) |
+| sigpp_2    | 5.72633 | Standard deviation of second Gaussian peak (solar masses) |
 +------------+---------+-----------------------------------------------------------+
-| mlow_1     | 5.059   | Minimum primary mass (solar masses)                       |
+| mlow_1     | 4.48562 | Minimum primary mass (solar masses)                       |
 +------------+---------+-----------------------------------------------------------+
-| delta_m_1  | 4.321   | Taper width (solar masses)                                |
+| delta_m_1  | 3.53018 | Taper width (solar masses)                                |
 +------------+---------+-----------------------------------------------------------+
-| break_mass | 35.622  | Power-law break mass (solar masses)                       |
+| break_mass | 37.4510 | Power-law break mass (solar masses)                       |
 +------------+---------+-----------------------------------------------------------+
-| alpha_1    | 1.728   | Power-law index below break mass                          |
+| alpha_1    | 1.48161 | Power-law index below break mass                          |
 +------------+---------+-----------------------------------------------------------+
-| alpha_2    | 4.512   | Power-law index above break mass                          |
+| alpha_2    | 5.41866 | Power-law index above break mass                          |
 +------------+---------+-----------------------------------------------------------+
 | mmax       | 300.0   | Maximum primary mass (solar masses)                       |
 +------------+---------+-----------------------------------------------------------+</p>
@@ -240,7 +366,7 @@ default: 500</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="ler.gw_source_population.broken_powerlaw_plus_2peaks.broken_powerlaw_plus_2peaks_function">
-<span class="sig-prename descclassname"><span class="pre">ler.gw_source_population.broken_powerlaw_plus_2peaks.</span></span><span class="sig-name descname"><span class="pre">broken_powerlaw_plus_2peaks_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.361</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.586</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpp_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9.764</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigpp_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.649</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpp_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32.763</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigpp_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.918</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlow_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.059</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_m_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.321</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">break_mass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">35.622</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.728</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalization_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">16.158</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kappa</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.166</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_eval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/gw_source_population/broken_powerlaw_plus_2peaks.html#broken_powerlaw_plus_2peaks_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.gw_source_population.broken_powerlaw_plus_2peaks.broken_powerlaw_plus_2peaks_function" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">ler.gw_source_population.broken_powerlaw_plus_2peaks.</span></span><span class="sig-name descname"><span class="pre">broken_powerlaw_plus_2peaks_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.4003832959761328</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5456918152967174</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpp_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9.910922088965902</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigpp_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.7841400525546414</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpp_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32.327257249648866</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigpp_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.726331669112833</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlow_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.485622822005297</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_m_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.5301760691945265</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">break_mass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">37.45099814539542</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.4816146797419463</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.418655131964411</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalization_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">19.122523176170002</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kappa</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.166</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_eval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/gw_source_population/broken_powerlaw_plus_2peaks.html#broken_powerlaw_plus_2peaks_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.gw_source_population.broken_powerlaw_plus_2peaks.broken_powerlaw_plus_2peaks_function" title="Link to this definition"></a></dt>
 <dd><p>Compute event rate as function of primary mass (equation B20).</p>
 <p>Combines the normalized primary-mass PDF with a redshift-dependent rate,
 modeling the merger rate evolution $R(z) = R_0 (1+z)^κ$.</p>
@@ -253,27 +379,27 @@ modeling the merger rate evolution $R(z) = R_0 (1+z)^κ$.</p>
 +------------+---------+-----------------------------------------------------------+
 | param      | default | description                                               |
 +============+=========+===========================================================+
-| lam_0      | 0.361   | Fraction of broken power-law component (0 &lt;= lam_0 &lt;= 1)  |
+| lam_0      | 0.40038 | Fraction of broken power-law component (0 &lt;= lam_0 &lt;= 1)  |
 +------------+---------+-----------------------------------------------------------+
-| lam_1      | 0.586   | Fraction of first Gaussian peak (0 &lt;= lam_1 &lt;= 1)         |
+| lam_1      | 0.54569 | Fraction of first Gaussian peak (0 &lt;= lam_1 &lt;= 1)         |
 +------------+---------+-----------------------------------------------------------+
-| mpp_1      | 9.764   | Mean of first Gaussian peak (solar masses)                |
+| mpp_1      | 9.91092 | Mean of first Gaussian peak (solar masses)                |
 +------------+---------+-----------------------------------------------------------+
-| sigpp_1    | 0.649   | Standard deviation of first Gaussian peak (solar masses)  |
+| sigpp_1    | 0.78414 | Standard deviation of first Gaussian peak (solar masses)  |
 +------------+---------+-----------------------------------------------------------+
-| mpp_2      | 32.763  | Mean of second Gaussian peak (solar masses)               |
+| mpp_2      | 32.3273 | Mean of second Gaussian peak (solar masses)               |
 +------------+---------+-----------------------------------------------------------+
-| sigpp_2    | 3.918   | Standard deviation of second Gaussian peak (solar masses) |
+| sigpp_2    | 5.72633 | Standard deviation of second Gaussian peak (solar masses) |
 +------------+---------+-----------------------------------------------------------+
-| mlow_1     | 5.059   | Minimum primary mass (solar masses)                       |
+| mlow_1     | 4.48562 | Minimum primary mass (solar masses)                       |
 +------------+---------+-----------------------------------------------------------+
-| delta_m_1  | 4.321   | Taper width (solar masses)                                |
+| delta_m_1  | 3.53018 | Taper width (solar masses)                                |
 +------------+---------+-----------------------------------------------------------+
-| break_mass | 35.622  | Power-law break mass (solar masses)                       |
+| break_mass | 37.4510 | Power-law break mass (solar masses)                       |
 +------------+---------+-----------------------------------------------------------+
-| alpha_1    | 1.728   | Power-law index below break mass                          |
+| alpha_1    | 1.48161 | Power-law index below break mass                          |
 +------------+---------+-----------------------------------------------------------+
-| alpha_2    | 4.512   | Power-law index above break mass                          |
+| alpha_2    | 5.41866 | Power-law index above break mass                          |
 +------------+---------+-----------------------------------------------------------+
 | mmax       | 300.0   | Maximum primary mass (solar masses)                       |
 +------------+---------+-----------------------------------------------------------+</p>
@@ -282,9 +408,11 @@ modeling the merger rate evolution $R(z) = R_0 (1+z)^κ$.</p>
 default: 500</p>
 </dd>
 <dt><strong>R0</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Local merger rate (Gpc$^{-3}$ yr$^{-1}$).
-default: 16.158</p>
+default: 19.122523176170002</p>
 </dd>
 <dt><strong>kappa</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Power-law index for redshift evolution.
+This remains the existing ler value because no GWTC-5 median was
+supplied for it.
 default: 3.166</p>
 </dd>
 <dt><strong>z_eval</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Redshift at which to evaluate the rate.
@@ -311,7 +439,7 @@ default: 0.2</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="ler.gw_source_population.broken_powerlaw_plus_2peaks.broken_powerlaw_plus_2peaks_cdf">
-<span class="sig-prename descclassname"><span class="pre">ler.gw_source_population.broken_powerlaw_plus_2peaks.</span></span><span class="sig-name descname"><span class="pre">broken_powerlaw_plus_2peaks_cdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.361</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.586</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpp_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9.764</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigpp_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.649</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpp_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32.763</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigpp_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.918</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlow_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.059</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_m_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.321</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">break_mass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">35.622</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.728</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/gw_source_population/broken_powerlaw_plus_2peaks.html#broken_powerlaw_plus_2peaks_cdf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.gw_source_population.broken_powerlaw_plus_2peaks.broken_powerlaw_plus_2peaks_cdf" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">ler.gw_source_population.broken_powerlaw_plus_2peaks.</span></span><span class="sig-name descname"><span class="pre">broken_powerlaw_plus_2peaks_cdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.4003832959761328</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5456918152967174</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpp_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9.910922088965902</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigpp_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.7841400525546414</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpp_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32.327257249648866</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigpp_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.726331669112833</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlow_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.485622822005297</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_m_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.5301760691945265</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">break_mass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">37.45099814539542</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.4816146797419463</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.418655131964411</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/gw_source_population/broken_powerlaw_plus_2peaks.html#broken_powerlaw_plus_2peaks_cdf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.gw_source_population.broken_powerlaw_plus_2peaks.broken_powerlaw_plus_2peaks_cdf" title="Link to this definition"></a></dt>
 <dd><p>Compute cumulative distribution function (CDF) for primary masses.</p>
 <p>Evaluates the CDF using log-space numerical integration for consistency
 with the PDF normalization, enabling inverse transform sampling.</p>
@@ -324,27 +452,27 @@ with the PDF normalization, enabling inverse transform sampling.</p>
 +------------+---------+-----------------------------------------------------------+
 | param      | default | description                                               |
 +============+=========+===========================================================+
-| lam_0      | 0.361   | Fraction of broken power-law component (0 &lt;= lam_0 &lt;= 1)  |
+| lam_0      | 0.40038 | Fraction of broken power-law component (0 &lt;= lam_0 &lt;= 1)  |
 +------------+---------+-----------------------------------------------------------+
-| lam_1      | 0.586   | Fraction of first Gaussian peak (0 &lt;= lam_1 &lt;= 1)         |
+| lam_1      | 0.54569 | Fraction of first Gaussian peak (0 &lt;= lam_1 &lt;= 1)         |
 +------------+---------+-----------------------------------------------------------+
-| mpp_1      | 9.764   | Mean of first Gaussian peak (solar masses)                |
+| mpp_1      | 9.91092 | Mean of first Gaussian peak (solar masses)                |
 +------------+---------+-----------------------------------------------------------+
-| sigpp_1    | 0.649   | Standard deviation of first Gaussian peak (solar masses)  |
+| sigpp_1    | 0.78414 | Standard deviation of first Gaussian peak (solar masses)  |
 +------------+---------+-----------------------------------------------------------+
-| mpp_2      | 32.763  | Mean of second Gaussian peak (solar masses)               |
+| mpp_2      | 32.3273 | Mean of second Gaussian peak (solar masses)               |
 +------------+---------+-----------------------------------------------------------+
-| sigpp_2    | 3.918   | Standard deviation of second Gaussian peak (solar masses) |
+| sigpp_2    | 5.72633 | Standard deviation of second Gaussian peak (solar masses) |
 +------------+---------+-----------------------------------------------------------+
-| mlow_1     | 5.059   | Minimum primary mass (solar masses)                       |
+| mlow_1     | 4.48562 | Minimum primary mass (solar masses)                       |
 +------------+---------+-----------------------------------------------------------+
-| delta_m_1  | 4.321   | Taper width (solar masses)                                |
+| delta_m_1  | 3.53018 | Taper width (solar masses)                                |
 +------------+---------+-----------------------------------------------------------+
-| break_mass | 35.622  | Power-law break mass (solar masses)                       |
+| break_mass | 37.4510 | Power-law break mass (solar masses)                       |
 +------------+---------+-----------------------------------------------------------+
-| alpha_1    | 1.728   | Power-law index below break mass                          |
+| alpha_1    | 1.48161 | Power-law index below break mass                          |
 +------------+---------+-----------------------------------------------------------+
-| alpha_2    | 4.512   | Power-law index above break mass                          |
+| alpha_2    | 5.41866 | Power-law index above break mass                          |
 +------------+---------+-----------------------------------------------------------+
 | mmax       | 300.0   | Maximum primary mass (solar masses)                       |
 +------------+---------+-----------------------------------------------------------+</p>
@@ -371,7 +499,7 @@ with the PDF normalization, enabling inverse transform sampling.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="ler.gw_source_population.broken_powerlaw_plus_2peaks.broken_powerlaw_plus_2peaks_rvs">
-<span class="sig-prename descclassname"><span class="pre">ler.gw_source_population.broken_powerlaw_plus_2peaks.</span></span><span class="sig-name descname"><span class="pre">broken_powerlaw_plus_2peaks_rvs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.361</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.586</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpp_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9.764</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigpp_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.649</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpp_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32.763</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigpp_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.918</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlow_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.059</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_m_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.321</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">break_mass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">35.622</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.728</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalization_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/gw_source_population/broken_powerlaw_plus_2peaks.html#broken_powerlaw_plus_2peaks_rvs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.gw_source_population.broken_powerlaw_plus_2peaks.broken_powerlaw_plus_2peaks_rvs" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">ler.gw_source_population.broken_powerlaw_plus_2peaks.</span></span><span class="sig-name descname"><span class="pre">broken_powerlaw_plus_2peaks_rvs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.4003832959761328</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5456918152967174</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpp_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9.910922088965902</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigpp_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.7841400525546414</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpp_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32.327257249648866</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigpp_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.726331669112833</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlow_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.485622822005297</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_m_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.5301760691945265</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">break_mass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">37.45099814539542</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.4816146797419463</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.418655131964411</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalization_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/gw_source_population/broken_powerlaw_plus_2peaks.html#broken_powerlaw_plus_2peaks_rvs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.gw_source_population.broken_powerlaw_plus_2peaks.broken_powerlaw_plus_2peaks_rvs" title="Link to this definition"></a></dt>
 <dd><p>Generate random samples from the primary-mass distribution.</p>
 <p>Draws random samples using inverse transform sampling applied to the CDF,
 which is computed using numerically stable log-space integration.</p>
@@ -384,27 +512,27 @@ which is computed using numerically stable log-space integration.</p>
 +------------+---------+-----------------------------------------------------------+
 | param      | default | description                                               |
 +============+=========+===========================================================+
-| lam_0      | 0.361   | Fraction of broken power-law component (0 &lt;= lam_0 &lt;= 1)  |
+| lam_0      | 0.40038 | Fraction of broken power-law component (0 &lt;= lam_0 &lt;= 1)  |
 +------------+---------+-----------------------------------------------------------+
-| lam_1      | 0.586   | Fraction of first Gaussian peak (0 &lt;= lam_1 &lt;= 1)         |
+| lam_1      | 0.54569 | Fraction of first Gaussian peak (0 &lt;= lam_1 &lt;= 1)         |
 +------------+---------+-----------------------------------------------------------+
-| mpp_1      | 9.764   | Mean of first Gaussian peak (solar masses)                |
+| mpp_1      | 9.91092 | Mean of first Gaussian peak (solar masses)                |
 +------------+---------+-----------------------------------------------------------+
-| sigpp_1    | 0.649   | Standard deviation of first Gaussian peak (solar masses)  |
+| sigpp_1    | 0.78414 | Standard deviation of first Gaussian peak (solar masses)  |
 +------------+---------+-----------------------------------------------------------+
-| mpp_2      | 32.763  | Mean of second Gaussian peak (solar masses)               |
+| mpp_2      | 32.3273 | Mean of second Gaussian peak (solar masses)               |
 +------------+---------+-----------------------------------------------------------+
-| sigpp_2    | 3.918   | Standard deviation of second Gaussian peak (solar masses) |
+| sigpp_2    | 5.72633 | Standard deviation of second Gaussian peak (solar masses) |
 +------------+---------+-----------------------------------------------------------+
-| mlow_1     | 5.059   | Minimum primary mass (solar masses)                       |
+| mlow_1     | 4.48562 | Minimum primary mass (solar masses)                       |
 +------------+---------+-----------------------------------------------------------+
-| delta_m_1  | 4.321   | Taper width (solar masses)                                |
+| delta_m_1  | 3.53018 | Taper width (solar masses)                                |
 +------------+---------+-----------------------------------------------------------+
-| break_mass | 35.622  | Power-law break mass (solar masses)                       |
+| break_mass | 37.4510 | Power-law break mass (solar masses)                       |
 +------------+---------+-----------------------------------------------------------+
-| alpha_1    | 1.728   | Power-law index below break mass                          |
+| alpha_1    | 1.48161 | Power-law index below break mass                          |
 +------------+---------+-----------------------------------------------------------+
-| alpha_2    | 4.512   | Power-law index above break mass                          |
+| alpha_2    | 5.41866 | Power-law index above break mass                          |
 +------------+---------+-----------------------------------------------------------+
 | mmax       | 300.0   | Maximum primary mass (solar masses)                       |
 +------------+---------+-----------------------------------------------------------+</p>
@@ -432,7 +560,7 @@ default: 500</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="ler.gw_source_population.broken_powerlaw_plus_2peaks.mass_ratio_powerlaw_with_smoothing_scalar">
-<span class="sig-prename descclassname"><span class="pre">ler.gw_source_population.broken_powerlaw_plus_2peaks.</span></span><span class="sig-name descname"><span class="pre">mass_ratio_powerlaw_with_smoothing_scalar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.171</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlow_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.551</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_m_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.91</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalization_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/gw_source_population/broken_powerlaw_plus_2peaks.html#mass_ratio_powerlaw_with_smoothing_scalar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.gw_source_population.broken_powerlaw_plus_2peaks.mass_ratio_powerlaw_with_smoothing_scalar" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">ler.gw_source_population.broken_powerlaw_plus_2peaks.</span></span><span class="sig-name descname"><span class="pre">mass_ratio_powerlaw_with_smoothing_scalar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0438315504839957</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlow_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.4633199687872867</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_m_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.812780413203075</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalization_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/gw_source_population/broken_powerlaw_plus_2peaks.html#mass_ratio_powerlaw_with_smoothing_scalar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.gw_source_population.broken_powerlaw_plus_2peaks.mass_ratio_powerlaw_with_smoothing_scalar" title="Link to this definition"></a></dt>
 <dd><p>Compute normalized conditional mass ratio density for a scalar secondary mass.</p>
 <p>Evaluates the normalized PDF $p(q | m_1, Λ)$ for a single primary mass value,
 integrating the unnormalized density to determine the normalization constant.</p>
@@ -444,13 +572,13 @@ integrating the unnormalized density to determine the normalization constant.</p
 <dt><strong>m1</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Primary mass (solar masses).</p>
 </dd>
 <dt><strong>beta</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Power-law index for mass ratio distribution.
-default: 1.171</p>
+default: 1.043832</p>
 </dd>
 <dt><strong>mlow_2</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Minimum secondary mass (solar masses).
-default: 3.551</p>
+default: 3.463320</p>
 </dd>
 <dt><strong>delta_m_2</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Taper width for secondary mass (solar masses).
-default: 4.910</p>
+default: 4.812780</p>
 </dd>
 <dt><strong>normalization_size</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">int</span></code></span></dt><dd><p>Number of grid points for numerical integration.
 default: 500</p>
@@ -468,7 +596,7 @@ default: 500</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="ler.gw_source_population.broken_powerlaw_plus_2peaks.mass_ratio_powerlaw_with_smoothing_pdf">
-<span class="sig-prename descclassname"><span class="pre">ler.gw_source_population.broken_powerlaw_plus_2peaks.</span></span><span class="sig-name descname"><span class="pre">mass_ratio_powerlaw_with_smoothing_pdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.171</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlow_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.551</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_m_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.91</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalization_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/gw_source_population/broken_powerlaw_plus_2peaks.html#mass_ratio_powerlaw_with_smoothing_pdf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.gw_source_population.broken_powerlaw_plus_2peaks.mass_ratio_powerlaw_with_smoothing_pdf" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">ler.gw_source_population.broken_powerlaw_plus_2peaks.</span></span><span class="sig-name descname"><span class="pre">mass_ratio_powerlaw_with_smoothing_pdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0438315504839957</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlow_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.4633199687872867</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_m_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.812780413203075</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalization_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/gw_source_population/broken_powerlaw_plus_2peaks.html#mass_ratio_powerlaw_with_smoothing_pdf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.gw_source_population.broken_powerlaw_plus_2peaks.mass_ratio_powerlaw_with_smoothing_pdf" title="Link to this definition"></a></dt>
 <dd><p>Evaluate fully normalized conditional mass ratio density (equation B22).</p>
 <p>Computes the normalized conditional PDF $p(q | m_1, Λ)$ for mass ratio distributions.
 Supports both scalar and array inputs through element-wise evaluation.</p>
@@ -480,13 +608,13 @@ Supports both scalar and array inputs through element-wise evaluation.</p>
 <dt><strong>m1</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></span></dt><dd><p>Primary masses (solar masses). Must have same shape as q.</p>
 </dd>
 <dt><strong>beta</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Power-law index for mass ratio distribution.
-default: 1.171</p>
+default: 1.043832</p>
 </dd>
 <dt><strong>mlow_2</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Minimum secondary mass (solar masses).
-default: 3.551</p>
+default: 3.463320</p>
 </dd>
 <dt><strong>delta_m_2</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Taper width for secondary mass (solar masses).
-default: 4.910</p>
+default: 4.812780</p>
 </dd>
 <dt><strong>normalization_size</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">int</span></code></span></dt><dd><p>Number of grid points for numerical integration.
 default: 500</p>
@@ -513,7 +641,7 @@ default: 500</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="ler.gw_source_population.broken_powerlaw_plus_2peaks.mass_ratio_powerlaw_with_smoothing_cdf">
-<span class="sig-prename descclassname"><span class="pre">ler.gw_source_population.broken_powerlaw_plus_2peaks.</span></span><span class="sig-name descname"><span class="pre">mass_ratio_powerlaw_with_smoothing_cdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.171</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlow_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.551</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_m_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.91</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/gw_source_population/broken_powerlaw_plus_2peaks.html#mass_ratio_powerlaw_with_smoothing_cdf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.gw_source_population.broken_powerlaw_plus_2peaks.mass_ratio_powerlaw_with_smoothing_cdf" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">ler.gw_source_population.broken_powerlaw_plus_2peaks.</span></span><span class="sig-name descname"><span class="pre">mass_ratio_powerlaw_with_smoothing_cdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0438315504839957</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlow_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.4633199687872867</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_m_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.812780413203075</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/gw_source_population/broken_powerlaw_plus_2peaks.html#mass_ratio_powerlaw_with_smoothing_cdf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.gw_source_population.broken_powerlaw_plus_2peaks.mass_ratio_powerlaw_with_smoothing_cdf" title="Link to this definition"></a></dt>
 <dd><p>Compute cumulative distribution function for mass ratio distribution.</p>
 <p>Evaluates the CDF $P(q ≤ q_0 | m_1, Λ)$ using spline-based numerical integration,
 enabling efficient inverse transform sampling for a single primary mass value.</p>
@@ -525,13 +653,13 @@ enabling efficient inverse transform sampling for a single primary mass value.</
 <dt><strong>m1</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Primary mass (solar masses).</p>
 </dd>
 <dt><strong>beta</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Power-law index for mass ratio distribution.
-default: 1.171</p>
+default: 1.043832</p>
 </dd>
 <dt><strong>mlow_2</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Minimum secondary mass (solar masses).
-default: 3.551</p>
+default: 3.463320</p>
 </dd>
 <dt><strong>delta_m_2</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Taper width for secondary mass (solar masses).
-default: 4.910</p>
+default: 4.812780</p>
 </dd>
 </dl>
 </dd>
@@ -546,7 +674,7 @@ default: 4.910</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">ler.gw_source_population.broken_powerlaw_plus_2peaks</span> <span class="kn">import</span> <span class="n">mass_ratio_powerlaw_with_smoothing_cdf</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">cdf_values</span><span class="p">,</span> <span class="n">q_grid</span> <span class="o">=</span> <span class="n">mass_ratio_powerlaw_with_smoothing_cdf</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">m1</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">1.171</span><span class="p">,</span> <span class="n">mlow_2</span><span class="o">=</span><span class="mf">3.551</span><span class="p">,</span> <span class="n">delta_m_2</span><span class="o">=</span><span class="mf">4.910</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cdf_values</span><span class="p">,</span> <span class="n">q_grid</span> <span class="o">=</span> <span class="n">mass_ratio_powerlaw_with_smoothing_cdf</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">m1</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">1.043832</span><span class="p">,</span> <span class="n">mlow_2</span><span class="o">=</span><span class="mf">3.463320</span><span class="p">,</span> <span class="n">delta_m_2</span><span class="o">=</span><span class="mf">4.812780</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">cdf_values</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># CDF should approach 1</span>
 <span class="go">1.0</span>
 </pre></div>
@@ -555,7 +683,7 @@ default: 4.910</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="ler.gw_source_population.broken_powerlaw_plus_2peaks.mass_ratio_powerlaw_with_smoothing_rvs">
-<span class="sig-prename descclassname"><span class="pre">ler.gw_source_population.broken_powerlaw_plus_2peaks.</span></span><span class="sig-name descname"><span class="pre">mass_ratio_powerlaw_with_smoothing_rvs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.171</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlow_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.551</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_m_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.91</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalization_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/gw_source_population/broken_powerlaw_plus_2peaks.html#mass_ratio_powerlaw_with_smoothing_rvs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.gw_source_population.broken_powerlaw_plus_2peaks.mass_ratio_powerlaw_with_smoothing_rvs" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">ler.gw_source_population.broken_powerlaw_plus_2peaks.</span></span><span class="sig-name descname"><span class="pre">mass_ratio_powerlaw_with_smoothing_rvs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0438315504839957</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlow_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.4633199687872867</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_m_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.812780413203075</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalization_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/gw_source_population/broken_powerlaw_plus_2peaks.html#mass_ratio_powerlaw_with_smoothing_rvs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.gw_source_population.broken_powerlaw_plus_2peaks.mass_ratio_powerlaw_with_smoothing_rvs" title="Link to this definition"></a></dt>
 <dd><p>Generate random samples from the mass ratio distribution.</p>
 <p>Draws random mass ratios using inverse transform sampling applied to the CDF
 for each primary mass value independently. This function uses parallel processing
@@ -566,13 +694,13 @@ to accelerate sampling for large arrays.</p>
 <dt><strong>m1</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></span></dt><dd><p>Primary masses (solar masses).</p>
 </dd>
 <dt><strong>beta</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Power-law index for mass ratio distribution.
-default: 1.171</p>
+default: 1.043832</p>
 </dd>
 <dt><strong>mlow_2</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Minimum secondary mass (solar masses).
-default: 3.551</p>
+default: 3.463320</p>
 </dd>
 <dt><strong>delta_m_2</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">float</span></code></span></dt><dd><p>Taper width for secondary mass (solar masses).
-default: 4.910</p>
+default: 4.812780</p>
 </dd>
 <dt><strong>normalization_size</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">int</span></code></span></dt><dd><p>Number of grid points for CDF computation.
 default: 500</p>

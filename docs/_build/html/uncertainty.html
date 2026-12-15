@@ -6,21 +6,21 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Taking care of uncertainty &mdash; ler 0.6.0 documentation</title>
+  <title>Taking care of uncertainty &mdash; ler 1.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
       <link rel="stylesheet" type="text/css" href="_static/scalefix.css?v=551ad726" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=753c9bd5" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=745b20aa" />
       <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=8fa8b3e9"></script>
+      <script src="_static/documentation_options.js?v=baaebd52"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -36,7 +36,128 @@
     <link rel="search" title="Search" href="search.html" /> 
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
+<header class="ler-topnav" role="banner">
+  <div class="ler-topnav-inner">
+    <a class="ler-brand" href="index.html">
+      <img src="_static/lerlogo.png" alt="ler logo" class="ler-brand-logo" />
+      <span class="ler-brand-name">ler</span>
+    </a>
+
+    <button class="ler-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="document.querySelector('.ler-topnav').classList.toggle('is-open'); this.setAttribute('aria-expanded', document.querySelector('.ler-topnav').classList.contains('is-open'));">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="ler-nav" aria-label="Main navigation">
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-haspopup="true" aria-expanded="false">
+          Get Started <span class="ler-caret">▾</span>
+        </button>
+        <div class="ler-dropdown">
+          <a href="Installation.html">Installation</a>
+          <a href="Summary.html">Summary</a>
+          <a href="code_overview.html">Simulation workflow</a>
+        </div>
+      </div>
+
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-haspopup="true" aria-expanded="false">
+          Formulation <span class="ler-caret">▾</span>
+        </button>
+        <div class="ler-dropdown">
+          <a href="analytical_formulation_unlensed.html">Unlensed event rates</a>
+          <a href="analytical_formulation_lensed.html">Strongly lensed event rates</a>
+          <a href="results.html">Results</a>
+        </div>
+      </div>
+
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-haspopup="true" aria-expanded="false">
+          Examples <span class="ler-caret">▾</span>
+        </button>
+        <div class="ler-dropdown">
+          <a href="tutorials.html">All tutorials &amp; examples</a>
+          <a href="examples/LeR_short_examples.html">LeR Short Example</a>
+          <a href="examples/GWRATES_complete_examples.html">GWRATES Complete Example</a>
+          <a href="examples/LeR_custom_functions.html">Custom Functions</a>
+          <a href="examples/LeR_advanced_sampling.html">Advanced Sampling</a>
+          <a href="examples/LeR_model_uncertainty.html">Model Uncertainty</a>
+          <a href="examples/selection_function.html">Selection Function</a>
+        </div>
+      </div>
+
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-haspopup="true" aria-expanded="false">
+          API <span class="ler-caret">▾</span>
+        </button>
+        <div class="ler-dropdown">
+          <a href="autoapi/ler/index.html">Package overview</a>
+          <a href="autoapi/ler/rates/index.html">ler.rates</a>
+          <a href="autoapi/ler/gw_source_population/index.html">ler.gw_source_population</a>
+          <a href="autoapi/ler/lens_galaxy_population/index.html">ler.lens_galaxy_population</a>
+          <a href="autoapi/ler/image_properties/index.html">ler.image_properties</a>
+          <a href="autoapi/ler/utils/index.html">ler.utils</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="ler-topnav-right">
+      <form class="ler-nav-search" action="search.html" method="get" role="search">
+        <input type="text" name="q" placeholder="Search docs..." aria-label="Search docs" />
+        <input type="hidden" name="check_keywords" value="yes" />
+        <input type="hidden" name="area" value="default" />
+      </form>
+      <a class="ler-github-link" href="https://github.com/hemantaph/ler" target="_blank" rel="noopener" aria-label="GitHub repository" title="GitHub">
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".ler-has-dropdown > .ler-nav-link").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var item = btn.closest(".ler-has-dropdown");
+        var wasOpen = item.classList.contains("is-open");
+        document.querySelectorAll(".ler-has-dropdown.is-open").forEach(function (el) {
+          el.classList.remove("is-open");
+        });
+        if (!wasOpen) {
+          item.classList.add("is-open");
+        }
+      });
+    });
+    document.addEventListener("click", function () {
+      document.querySelectorAll(".ler-has-dropdown.is-open").forEach(function (el) {
+        el.classList.remove("is-open");
+      });
+    });
+    document.querySelectorAll('.rst-content a[href^="http"]').forEach(function (link) {
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
+    });
+    var versionEls = document.querySelectorAll(".ler-pypi-version");
+    if (versionEls.length) {
+      versionEls.forEach(function (el) {
+        el.textContent = "1.0.3";
+      });
+      fetch("https://pypi.org/pypi/ler/json")
+        .then(function (resp) { return resp.ok ? resp.json() : null; })
+        .then(function (data) {
+          if (data && data.info && data.info.version) {
+            versionEls.forEach(function (el) {
+              el.textContent = data.info.version;
+            });
+          }
+        })
+        .catch(function () {});
+    }
+  });
+</script>
+
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
@@ -59,9 +180,13 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Summary.html">Summary</a></li>
-<li class="toctree-l1"><a class="reference internal" href="code_overview.html">Code overview</a></li>
-<li class="toctree-l1"><a class="reference internal" href="analytical_formulation_unlensed.html">Analytical Formulation for Gravitational Wave Event Rates</a></li>
-<li class="toctree-l1"><a class="reference internal" href="analytical_formulation_lensed.html">Analytical Formulation for Lensed Gravitational Wave Event Rates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="code_overview.html">Simulation workflow</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analytical formulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="analytical_formulation_unlensed.html">Unlensed event rates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analytical_formulation_lensed.html">Strongly lensed event rates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="results.html">Results</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API:</span></p>
 <ul>
@@ -73,6 +198,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Examples:</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorials.html">Tutorials and Examples</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/LeR_short_examples.html">LeR Short Example</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/GWRATES_complete_examples.html">GWRATES complete example</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/LeR_custom_functions.html">LeR with Custom Functions and Parameters</a></li>

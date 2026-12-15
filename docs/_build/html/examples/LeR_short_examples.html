@@ -6,22 +6,22 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LeR Short Example &mdash; ler 0.6.0 documentation</title>
+  <title>LeR Short Example &mdash; ler 1.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
-      <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
       <link rel="stylesheet" type="text/css" href="../_static/scalefix.css?v=551ad726" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=753c9bd5" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=745b20aa" />
       <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/dark.css?v=70edf1c7" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=8fa8b3e9"></script>
+      <script src="../_static/documentation_options.js?v=baaebd52"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -36,10 +36,131 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="GWRATES complete example" href="GWRATES_complete_examples.html" />
-    <link rel="prev" title="ler.utils.utils" href="../autoapi/ler/utils/utils/index.html" /> 
+    <link rel="prev" title="Tutorials and Examples" href="../tutorials.html" /> 
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
+<header class="ler-topnav" role="banner">
+  <div class="ler-topnav-inner">
+    <a class="ler-brand" href="../index.html">
+      <img src="../_static/lerlogo.png" alt="ler logo" class="ler-brand-logo" />
+      <span class="ler-brand-name">ler</span>
+    </a>
+
+    <button class="ler-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="document.querySelector('.ler-topnav').classList.toggle('is-open'); this.setAttribute('aria-expanded', document.querySelector('.ler-topnav').classList.contains('is-open'));">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="ler-nav" aria-label="Main navigation">
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-haspopup="true" aria-expanded="false">
+          Get Started <span class="ler-caret">▾</span>
+        </button>
+        <div class="ler-dropdown">
+          <a href="../Installation.html">Installation</a>
+          <a href="../Summary.html">Summary</a>
+          <a href="../code_overview.html">Simulation workflow</a>
+        </div>
+      </div>
+
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-haspopup="true" aria-expanded="false">
+          Formulation <span class="ler-caret">▾</span>
+        </button>
+        <div class="ler-dropdown">
+          <a href="../analytical_formulation_unlensed.html">Unlensed event rates</a>
+          <a href="../analytical_formulation_lensed.html">Strongly lensed event rates</a>
+          <a href="../results.html">Results</a>
+        </div>
+      </div>
+
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-haspopup="true" aria-expanded="false">
+          Examples <span class="ler-caret">▾</span>
+        </button>
+        <div class="ler-dropdown">
+          <a href="../tutorials.html">All tutorials &amp; examples</a>
+          <a href="#">LeR Short Example</a>
+          <a href="GWRATES_complete_examples.html">GWRATES Complete Example</a>
+          <a href="LeR_custom_functions.html">Custom Functions</a>
+          <a href="LeR_advanced_sampling.html">Advanced Sampling</a>
+          <a href="LeR_model_uncertainty.html">Model Uncertainty</a>
+          <a href="selection_function.html">Selection Function</a>
+        </div>
+      </div>
+
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-haspopup="true" aria-expanded="false">
+          API <span class="ler-caret">▾</span>
+        </button>
+        <div class="ler-dropdown">
+          <a href="../autoapi/ler/index.html">Package overview</a>
+          <a href="../autoapi/ler/rates/index.html">ler.rates</a>
+          <a href="../autoapi/ler/gw_source_population/index.html">ler.gw_source_population</a>
+          <a href="../autoapi/ler/lens_galaxy_population/index.html">ler.lens_galaxy_population</a>
+          <a href="../autoapi/ler/image_properties/index.html">ler.image_properties</a>
+          <a href="../autoapi/ler/utils/index.html">ler.utils</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="ler-topnav-right">
+      <form class="ler-nav-search" action="../search.html" method="get" role="search">
+        <input type="text" name="q" placeholder="Search docs..." aria-label="Search docs" />
+        <input type="hidden" name="check_keywords" value="yes" />
+        <input type="hidden" name="area" value="default" />
+      </form>
+      <a class="ler-github-link" href="https://github.com/hemantaph/ler" target="_blank" rel="noopener" aria-label="GitHub repository" title="GitHub">
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".ler-has-dropdown > .ler-nav-link").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var item = btn.closest(".ler-has-dropdown");
+        var wasOpen = item.classList.contains("is-open");
+        document.querySelectorAll(".ler-has-dropdown.is-open").forEach(function (el) {
+          el.classList.remove("is-open");
+        });
+        if (!wasOpen) {
+          item.classList.add("is-open");
+        }
+      });
+    });
+    document.addEventListener("click", function () {
+      document.querySelectorAll(".ler-has-dropdown.is-open").forEach(function (el) {
+        el.classList.remove("is-open");
+      });
+    });
+    document.querySelectorAll('.rst-content a[href^="http"]').forEach(function (link) {
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
+    });
+    var versionEls = document.querySelectorAll(".ler-pypi-version");
+    if (versionEls.length) {
+      versionEls.forEach(function (el) {
+        el.textContent = "1.0.3";
+      });
+      fetch("https://pypi.org/pypi/ler/json")
+        .then(function (resp) { return resp.ok ? resp.json() : null; })
+        .then(function (data) {
+          if (data && data.info && data.info.version) {
+            versionEls.forEach(function (el) {
+              el.textContent = data.info.version;
+            });
+          }
+        })
+        .catch(function () {});
+    }
+  });
+</script>
+
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
@@ -62,9 +183,13 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../Installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Summary.html">Summary</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../code_overview.html">Code overview</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../analytical_formulation_unlensed.html">Analytical Formulation for Gravitational Wave Event Rates</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../analytical_formulation_lensed.html">Analytical Formulation for Lensed Gravitational Wave Event Rates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code_overview.html">Simulation workflow</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analytical formulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../analytical_formulation_unlensed.html">Unlensed event rates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analytical_formulation_lensed.html">Strongly lensed event rates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results.html">Results</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API:</span></p>
 <ul>
@@ -76,6 +201,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Examples:</span></p>
 <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials.html">Tutorials and Examples</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">LeR Short Example</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#Table-of-Contents">Table of Contents</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#1.-LeR-initialization-with-default-arguments">1. LeR initialization with default arguments</a></li>
@@ -209,7 +335,7 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Extracting interpolator data from package to the current working directory.
+Extracting interpolator data from package to interpolator_json.
 
 Initializing LeR class...
 
@@ -233,7 +359,6 @@ using ler available external_shear1 function : normal
 using ler available external_shear2 function : normal
 using ler available cross_section function : cross_section_epl_shear_njit
 using ler available lens_redshift_sl function : lens_redshift_strongly_lensed_numerical
-Numerically solving the lens redshift distribution...
 lens_redshift_strongly_lensed_numerical interpolator will be loaded from ./interpolator_json/lens_redshift_sl/lens_redshift_strongly_lensed_numerical_0.json
 using ler available lens_redshift function : lens_redshift_intrinsic_numerical
 lens_redshift_intrinsic_numerical interpolator will be loaded from ./interpolator_json/lens_redshift/lens_redshift_intrinsic_numerical_1.json
@@ -245,17 +370,17 @@ Initializing CBCSourceRedshiftDistribution class...
 luminosity_distance interpolator will be loaded from ./interpolator_json/luminosity_distance/luminosity_distance_0.json
 differential_comoving_volume interpolator will be loaded from ./interpolator_json/differential_comoving_volume/differential_comoving_volume_0.json
 using ler available merger rate density model: merger_rate_density_madau_dickinson_belczynski_ng
-merger_rate_density_madau_dickinson_belczynski_ng interpolator will be loaded from ./interpolator_json/merger_rate_density/merger_rate_density_madau_dickinson_belczynski_ng_0.json
-merger_rate_density_madau_dickinson_belczynski_ng_detector_frame interpolator will be loaded from ./interpolator_json/merger_rate_density/merger_rate_density_madau_dickinson_belczynski_ng_detector_frame_1.json
-merger_rate_density_based_source_redshift interpolator will be loaded from ./interpolator_json/merger_rate_density_based_source_redshift/merger_rate_density_based_source_redshift_0.json
+merger_rate_density_madau_dickinson_belczynski_ng interpolator will be generated at ./interpolator_json/merger_rate_density/merger_rate_density_madau_dickinson_belczynski_ng_2.json
+merger_rate_density_madau_dickinson_belczynski_ng_detector_frame interpolator will be generated at ./interpolator_json/merger_rate_density/merger_rate_density_madau_dickinson_belczynski_ng_detector_frame_3.json
+merger_rate_density_based_source_redshift interpolator will be generated at ./interpolator_json/merger_rate_density_based_source_redshift/merger_rate_density_based_source_redshift_1.json
 
 Initializing CBCSourceParameterDistribution class...
 
 using ler available zs function : merger_rate_density_based_source_redshift
 using ler available mass_1_source function : broken_powerlaw_plus_2peaks
-broken_powerlaw_plus_2peaks interpolator will be loaded from ./interpolator_json/mass_1_source/broken_powerlaw_plus_2peaks_0.json
+broken_powerlaw_plus_2peaks interpolator will be generated at ./interpolator_json/mass_1_source/broken_powerlaw_plus_2peaks_1.json
 using ler available mass_ratio function : powerlaw_with_smoothing
-powerlaw_with_smoothing interpolator will be loaded from ./interpolator_json/mass_ratio/powerlaw_with_smoothing_0.json
+powerlaw_with_smoothing interpolator will be generated at ./interpolator_json/mass_ratio/powerlaw_with_smoothing_1.json
 No mass_2_source prior provided. mass_2_source = mass_1_source * mass_ratio
 using ler available geocent_time function : uniform
 using ler available ra function : uniform
@@ -273,8 +398,8 @@ Initializing GW parameter samplers...
 
 initializing epl shear njit solver
 using ler available zs_sl function : strongly_lensed_source_redshift
-strongly_lensed_source_redshift interpolator will be loaded from ./interpolator_json/zs_sl/strongly_lensed_source_redshift_0.json
-Slower, non-njit and importance sampling based lens parameter sampler will be used.
+strongly_lensed_source_redshift interpolator will be generated at ./interpolator_json/zs_sl/strongly_lensed_source_redshift_1.json
+Faster, njitted and importance sampling based lens parameter sampler will be used.
 
 Initializing GWSNR class...
 
@@ -298,13 +423,13 @@ detectors:  [&#39;L1&#39;, &#39;H1&#39;, &#39;V1&#39;]
 psds:  [[array([  10.21659,   10.23975,   10.26296, ..., 4972.81   ,
        4984.081  , 4995.378  ], shape=(2736,)), array([4.43925574e-41, 4.22777986e-41, 4.02102594e-41, ...,
        6.51153524e-46, 6.43165104e-46, 6.55252996e-46],
-      shape=(2736,)), &lt;scipy.interpolate._interpolate.interp1d object at 0x124632170&gt;], [array([  10.21659,   10.23975,   10.26296, ..., 4972.81   ,
+      shape=(2736,)), &lt;scipy.interpolate._interpolate.interp1d object at 0x1641e7010&gt;], [array([  10.21659,   10.23975,   10.26296, ..., 4972.81   ,
        4984.081  , 4995.378  ], shape=(2736,)), array([4.43925574e-41, 4.22777986e-41, 4.02102594e-41, ...,
        6.51153524e-46, 6.43165104e-46, 6.55252996e-46],
-      shape=(2736,)), &lt;scipy.interpolate._interpolate.interp1d object at 0x12463c0f0&gt;], [array([   10.      ,    10.02306 ,    10.046173, ...,
+      shape=(2736,)), &lt;scipy.interpolate._interpolate.interp1d object at 0x1641bdee0&gt;], [array([   10.      ,    10.02306 ,    10.046173, ...,
         9954.0389  ,  9976.993   , 10000.      ], shape=(3000,)), array([1.22674387e-42, 1.20400299e-42, 1.18169466e-42, ...,
        1.51304203e-43, 1.52010157e-43, 1.52719372e-43],
-      shape=(3000,)), &lt;scipy.interpolate._interpolate.interp1d object at 0x12460e0d0&gt;]]
+      shape=(3000,)), &lt;scipy.interpolate._interpolate.interp1d object at 0x1641f2750&gt;]]
 
 
 #-------------------------------------
@@ -318,7 +443,7 @@ psds:  [[array([  10.21659,   10.23975,   10.26296, ..., 4972.81   ,
     event_type = &#39;BBH&#39;,
     lens_type = &#39;epl_shear_galaxy&#39;,
     cosmology = LambdaCDM(H0=70.0 km / (Mpc s), Om0=0.3, Ode0=0.7, Tcmb0=0.0 K, Neff=3.04, m_nu=None, Ob0=0.0),
-    pdet_finder = &lt;bound method GWSNR.pdet of &lt;gwsnr.core.gwsnr.GWSNR object at 0x122cc0250&gt;&gt;,
+    pdet_finder = &lt;bound method GWSNR.pdet of &lt;gwsnr.core.gwsnr.GWSNR object at 0x1526312a0&gt;&gt;,
     json_file_names = dict(
         ler_params = &#39;ler_params.json&#39;,
         unlensed_param = &#39;unlensed_param.json&#39;,
@@ -366,7 +491,7 @@ psds:  [[array([  10.21659,   10.23975,   10.26296, ..., 4972.81   ,
         param_sampler_type = &#39;gw_parameters_rvs&#39;,
     ),
     gw_functions_params = dict(
-        merger_rate_density = {&#39;param_name&#39;: &#39;merger_rate_density&#39;, &#39;function_type&#39;: &#39;merger_rate_density_madau_dickinson_belczynski_ng&#39;, &#39;R0&#39;: 1.9e-08, &#39;alpha_F&#39;: 2.57, &#39;beta_F&#39;: 5.83, &#39;c_F&#39;: 3.36},
+        merger_rate_density = {&#39;param_name&#39;: &#39;merger_rate_density&#39;, &#39;function_type&#39;: &#39;merger_rate_density_madau_dickinson_belczynski_ng&#39;, &#39;R0&#39;: 1.9122523176170004e-08, &#39;alpha_F&#39;: 2.57, &#39;beta_F&#39;: 5.83, &#39;c_F&#39;: 3.36},
         param_sampler_type = None,
     ),
     gw_priors = dict(
@@ -389,8 +514,8 @@ psds:  [[array([  10.21659,   10.23975,   10.26296, ..., 4972.81   ,
     ),
     gw_priors_params = dict(
         zs = None,
-        mass_1_source = {&#39;param_name&#39;: &#39;mass_1_source&#39;, &#39;sampler_type&#39;: &#39;broken_powerlaw_plus_2peaks&#39;, &#39;lam_0&#39;: 0.361, &#39;lam_1&#39;: 0.586, &#39;mpp_1&#39;: 9.764, &#39;sigpp_1&#39;: 0.649, &#39;mpp_2&#39;: 32.763, &#39;sigpp_2&#39;: 3.918, &#39;mlow_1&#39;: 5.059, &#39;delta_m_1&#39;: 4.321, &#39;break_mass&#39;: 35.622, &#39;alpha_1&#39;: 1.728, &#39;alpha_2&#39;: 4.512, &#39;mmax&#39;: 300.0, &#39;normalization_size&#39;: 500},
-        mass_ratio = {&#39;param_name&#39;: &#39;mass_ratio&#39;, &#39;sampler_type&#39;: &#39;powerlaw_with_smoothing&#39;, &#39;q_min&#39;: 0.01, &#39;q_max&#39;: 1.0, &#39;mlow_2&#39;: 3.551, &#39;mmax&#39;: 300.0, &#39;beta&#39;: 1.171, &#39;delta_m&#39;: 4.91, &#39;mmin&#39;: 3.551},
+        mass_1_source = {&#39;param_name&#39;: &#39;mass_1_source&#39;, &#39;sampler_type&#39;: &#39;broken_powerlaw_plus_2peaks&#39;, &#39;lam_0&#39;: 0.4003832959761328, &#39;lam_1&#39;: 0.5456918152967174, &#39;mpp_1&#39;: 9.910922088965902, &#39;sigpp_1&#39;: 0.7841400525546414, &#39;mpp_2&#39;: 32.327257249648866, &#39;sigpp_2&#39;: 5.726331669112833, &#39;mlow_1&#39;: 4.485622822005297, &#39;delta_m_1&#39;: 3.5301760691945265, &#39;break_mass&#39;: 37.45099814539542, &#39;alpha_1&#39;: 1.4816146797419463, &#39;alpha_2&#39;: 5.418655131964411, &#39;mmax&#39;: 300.0, &#39;normalization_size&#39;: 500},
+        mass_ratio = {&#39;param_name&#39;: &#39;mass_ratio&#39;, &#39;sampler_type&#39;: &#39;powerlaw_with_smoothing&#39;, &#39;q_min&#39;: 0.1, &#39;q_max&#39;: 1.0, &#39;mlow_2&#39;: 3.4633199687872867, &#39;mmax&#39;: 300.0, &#39;beta&#39;: 1.0438315504839957, &#39;delta_m&#39;: 4.812780413203075, &#39;mmin&#39;: 3.4633199687872867},
         mass_2_source = None,
         geocent_time = {&#39;param_name&#39;: &#39;geocent_time&#39;, &#39;sampler_type&#39;: &#39;uniform&#39;, &#39;x_min&#39;: 1238166018, &#39;x_max&#39;: 1269702018},
         ra = {&#39;param_name&#39;: &#39;ra&#39;, &#39;sampler_type&#39;: &#39;uniform&#39;, &#39;x_min&#39;: 0.0, &#39;x_max&#39;: 6.283185307179586},
@@ -417,7 +542,7 @@ psds:  [[array([  10.21659,   10.23975,   10.26296, ..., 4972.81   ,
     ),
     lens_functions_params = dict(
         param_sampler_type = None,
-        cross_section_based_sampler = {&#39;n_prop&#39;: 50, &#39;threshold_factor&#39;: 0.0001, &#39;sigma_min&#39;: 100.0, &#39;sigma_max&#39;: 400.0, &#39;q_min&#39;: 0.2, &#39;q_max&#39;: 1.0, &#39;phi_min&#39;: 0.0, &#39;phi_max&#39;: 6.283185307179586, &#39;gamma_min&#39;: 1.4, &#39;gamma_max&#39;: 2.7, &#39;shear_min&#39;: -0.22, &#39;shear_max&#39;: 0.2},
+        cross_section_based_sampler = {&#39;n_prop&#39;: 50, &#39;threshold_factor&#39;: 0.0001, &#39;sigma_min&#39;: 100.0, &#39;sigma_max&#39;: 400.0, &#39;q_min&#39;: 0.2, &#39;q_max&#39;: 1.0, &#39;phi_min&#39;: 0.0, &#39;phi_max&#39;: 6.283185307179586, &#39;gamma_min&#39;: 1.4, &#39;gamma_max&#39;: 2.7, &#39;gamma1_min&#39;: -0.22, &#39;gamma1_max&#39;: 0.2, &#39;gamma2_min&#39;: -0.22, &#39;gamma2_max&#39;: 0.2},
         optical_depth = {&#39;param_name&#39;: &#39;optical_depth&#39;, &#39;function_type&#39;: &#39;optical_depth_numerical&#39;},
         cross_section = {&#39;num_th&#39;: 500, &#39;maginf&#39;: -100.0},
     ),
@@ -439,9 +564,9 @@ psds:  [[array([  10.21659,   10.23975,   10.26296, ..., 4972.81   ,
         velocity_dispersion = {&#39;param_name&#39;: &#39;velocity_dispersion&#39;, &#39;sampler_type&#39;: &#39;velocity_dispersion_ewoud&#39;, &#39;sigma_min&#39;: 100.0, &#39;sigma_max&#39;: 400.0, &#39;alpha&#39;: 0.94, &#39;beta&#39;: 1.85, &#39;phistar&#39;: np.float64(0.02099), &#39;sigmastar&#39;: 113.78},
         axis_ratio = {&#39;param_name&#39;: &#39;axis_ratio&#39;, &#39;sampler_type&#39;: &#39;rayleigh&#39;, &#39;q_min&#39;: 0.2, &#39;q_max&#39;: 1.0},
         axis_rotation_angle = {&#39;param_name&#39;: &#39;axis_rotation_angle&#39;, &#39;sampler_type&#39;: &#39;uniform&#39;, &#39;x_min&#39;: 0.0, &#39;x_max&#39;: 6.283185307179586},
-        external_shear1 = {&#39;param_name&#39;: &#39;external_shear1&#39;, &#39;sampler_type&#39;: &#39;normal&#39;, &#39;mu&#39;: 0.0, &#39;sigma&#39;: 0.05},
-        external_shear2 = {&#39;param_name&#39;: &#39;external_shear2&#39;, &#39;sampler_type&#39;: &#39;normal&#39;, &#39;mu&#39;: 0.0, &#39;sigma&#39;: 0.05},
-        density_profile_slope = {&#39;param_name&#39;: &#39;density_profile_slope&#39;, &#39;sampler_type&#39;: &#39;normal&#39;, &#39;mu&#39;: 1.99, &#39;sigma&#39;: 0.149},
+        external_shear1 = {&#39;param_name&#39;: &#39;external_shear1&#39;, &#39;sampler_type&#39;: &#39;normal&#39;, &#39;mu&#39;: 0.0, &#39;sigma&#39;: 0.05, &#39;x_min&#39;: -0.22, &#39;x_max&#39;: 0.2},
+        external_shear2 = {&#39;param_name&#39;: &#39;external_shear2&#39;, &#39;sampler_type&#39;: &#39;normal&#39;, &#39;mu&#39;: 0.0, &#39;sigma&#39;: 0.05, &#39;x_min&#39;: -0.22, &#39;x_max&#39;: 0.2},
+        density_profile_slope = {&#39;param_name&#39;: &#39;density_profile_slope&#39;, &#39;sampler_type&#39;: &#39;normal&#39;, &#39;mu&#39;: 1.99, &#39;sigma&#39;: 0.149, &#39;x_min&#39;: 1.4, &#39;x_max&#39;: 2.7},
     ),
 
     # LeR also takes other ImageProperties class input arguments as kwargs, as follows:
@@ -450,7 +575,7 @@ psds:  [[array([  10.21659,   10.23975,   10.26296, ..., 4972.81   ,
     time_window = 31536000.0,
     include_effective_parameters = False,
     lens_model_list = [&#39;EPL_NUMBA&#39;, &#39;SHEAR&#39;],
-    image_properties_function = image_properties_epl_shear_njit,
+    image_properties_function = &#39;image_properties_epl_shear_njit&#39;,
     multiprocessing_verbose = True,
     include_redundant_parameters = False,
 
@@ -467,6 +592,7 @@ psds:  [[array([  10.21659,   10.23975,   10.26296, ..., 4972.81   ,
         distribution_type = &#39;noncentral_chi2&#39;,
         include_optimal_snr = False,
         include_observed_snr = False,
+        return_only_net_results = True,
     ),
     mtot_min = 1.0,
     mtot_max = 500.0,
@@ -498,13 +624,13 @@ psds:  [[array([  10.21659,   10.23975,   10.26296, ..., 4972.81   ,
     psds_list = [[array([  10.21659,   10.23975,   10.26296, ..., 4972.81   ,
        4984.081  , 4995.378  ], shape=(2736,)), array([4.43925574e-41, 4.22777986e-41, 4.02102594e-41, ...,
        6.51153524e-46, 6.43165104e-46, 6.55252996e-46],
-      shape=(2736,)), &lt;scipy.interpolate._interpolate.interp1d object at 0x124632170&gt;], [array([  10.21659,   10.23975,   10.26296, ..., 4972.81   ,
+      shape=(2736,)), &lt;scipy.interpolate._interpolate.interp1d object at 0x1641e7010&gt;], [array([  10.21659,   10.23975,   10.26296, ..., 4972.81   ,
        4984.081  , 4995.378  ], shape=(2736,)), array([4.43925574e-41, 4.22777986e-41, 4.02102594e-41, ...,
        6.51153524e-46, 6.43165104e-46, 6.55252996e-46],
-      shape=(2736,)), &lt;scipy.interpolate._interpolate.interp1d object at 0x12463c0f0&gt;], [array([   10.      ,    10.02306 ,    10.046173, ...,
+      shape=(2736,)), &lt;scipy.interpolate._interpolate.interp1d object at 0x1641bdee0&gt;], [array([   10.      ,    10.02306 ,    10.046173, ...,
         9954.0389  ,  9976.993   , 10000.      ], shape=(3000,)), array([1.22674387e-42, 1.20400299e-42, 1.18169466e-42, ...,
        1.51304203e-43, 1.52010157e-43, 1.52719372e-43],
-      shape=(3000,)), &lt;scipy.interpolate._interpolate.interp1d object at 0x12460e0d0&gt;]],
+      shape=(3000,)), &lt;scipy.interpolate._interpolate.interp1d object at 0x1641f2750&gt;]],
 </pre></div></div>
 </div>
 <p>To print all initialization input arguments, use:</p>
@@ -545,7 +671,7 @@ psds:  [[array([  10.21659,   10.23975,   10.26296, ..., 4972.81   ,
 <p>Generate a population of unlensed Compact Binary Coalescence (CBC) events. This step: - Samples intrinsic (masses and spins) and extrinsic (redshift, sky location, inclination angle, etc.) GW parameters from initialized priors. - Calculates the probability of detection (Pdet) for each event based on the detector network sensitivity. - Stores the output in <code class="docutils literal notranslate"><span class="pre">./ler_data/unlensed_param.json</span></code>.</p>
 <p><strong>Note:</strong> For realistic results, use <code class="docutils literal notranslate"><span class="pre">size</span> <span class="pre">&gt;=</span> <span class="pre">1,000,000</span></code> with <code class="docutils literal notranslate"><span class="pre">batch_size</span> <span class="pre">=</span> <span class="pre">100,000</span></code></p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Simulate 100,000 unlensed GW events in batches of 50,000</span>
@@ -572,8 +698,8 @@ sampling gw source params...
 calculating pdet...
 saving all unlensed parameters in ./ler_data/unlensed_param.json
 
-Total unlensed events simulated: 100000
-Sampled source redshift values (first 5): [1.05789155 1.27781901 3.14671465 3.02773773 4.50519348]
+Total unlensed events simulated: 1000000
+Sampled source redshift values (first 5): [2.1991022  1.8955566  1.44819599 2.9540551  1.0642643 ]
 </pre></div></div>
 </div>
 </section>
@@ -581,7 +707,7 @@ Sampled source redshift values (first 5): [1.05789155 1.27781901 3.14671465 3.02
 <h3>2.2 Calculate Unlensed Detection Rates<a class="headerlink" href="#2.2-Calculate-Unlensed-Detection-Rates" title="Link to this heading"></a></h3>
 <p>Select detectable events and calculate the detection rate. This function: - Filters events using a Pdet threshold. By default, Pdet is based on observed detector network SNR &gt; 10 (<code class="docutils literal notranslate"><span class="pre">gwsnr</span></code>’s default), where the SNR follows a non-central chi-squared distribution centered at the optimal SNR (Essick et al. 2023). - Returns the rate in detectable events per year. - Saves detectable events to <code class="docutils literal notranslate"><span class="pre">./ler_data/unlensed_param_detectable.json</span></code>.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Calculate the detection rate and extract detectable unlensed events</span>
@@ -601,15 +727,15 @@ Sampled source redshift values (first 5): [1.05789155 1.27781901 3.14671465 3.02
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 Getting unlensed_param from json file ./ler_data/unlensed_param.json...
-total unlensed rate (yr^-1): 380.07276807448415
-number of simulated unlensed detectable events: 415
-number of simulated all unlensed events: 100000
+total unlensed rate (yr^-1): 375.79497068971546
+number of simulated unlensed detectable events: 4077
+number of simulated all unlensed events: 1000000
 storing detectable params in ./ler_data/unlensed_param_detectable.json
 
 === Unlensed Detection Rate Summary ===
-Detectable event rate: 3.80e+02 events per year
-Total event rate: 9.16e+04 events per year
-Percentage fraction of the detectable events: 4.15e-01%
+Detectable event rate: 3.76e+02 events per year
+Total event rate: 9.22e+04 events per year
+Percentage fraction of the detectable events: 4.08e-01%
 </pre></div></div>
 </div>
 <blockquote>
@@ -657,7 +783,7 @@ Example values for mass_1_source (first 5 events):
 <p>This step stores output in <code class="docutils literal notranslate"><span class="pre">./ler_data/lensed_param.json</span></code></p>
 <p><strong>Note:</strong> The simulation includes: - Lens galaxy population sampling - Selection based on lensing cross-section - Lens equation solving for multiple image generation - Pdet calculation for each image</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Simulate 100,000 unlensed GW events in batches of 50,000</span>
@@ -681,7 +807,10 @@ Batch no. 1
 sampling lensed params...
 sampling lens parameters with epl_shear_sl_parameters_rvs...
 computing image properties using ler&#39;s epl+shear (analytical, njit) solver...
-Invalid sample found. Resampling 133 lensed events...
+Invalid sample found. Resampling 123 lensed events...
+sampling lens parameters with epl_shear_sl_parameters_rvs...
+computing image properties using ler&#39;s epl+shear (analytical, njit) solver...
+Invalid sample found. Resampling 1 lensed events...
 sampling lens parameters with epl_shear_sl_parameters_rvs...
 computing image properties using ler&#39;s epl+shear (analytical, njit) solver...
 calculating pdet...
@@ -689,21 +818,18 @@ Batch no. 2
 sampling lensed params...
 sampling lens parameters with epl_shear_sl_parameters_rvs...
 computing image properties using ler&#39;s epl+shear (analytical, njit) solver...
-Invalid sample found. Resampling 127 lensed events...
-sampling lens parameters with epl_shear_sl_parameters_rvs...
-computing image properties using ler&#39;s epl+shear (analytical, njit) solver...
-Invalid sample found. Resampling 1 lensed events...
+Invalid sample found. Resampling 123 lensed events...
 sampling lens parameters with epl_shear_sl_parameters_rvs...
 computing image properties using ler&#39;s epl+shear (analytical, njit) solver...
 calculating pdet...
 saving all lensed parameters in ./ler_data/lensed_param.json
 
 Total lensed events simulated: 100000
-Sampled source redshift values (first 5): [5.24028927 3.19507127 1.97003228 1.91573806 3.5534432 ]
+Sampled source redshift values (first 5): [1.76937115 3.74602881 1.91614136 1.56695035 1.82328525]
 </pre></div></div>
 </div>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># include other useful parameters in the output dictionary.</span>
@@ -725,7 +851,7 @@ Sampled source redshift values (first 5): [5.24028927 3.19507127 1.97003228 1.91
 <li><p>The detection rate is stored in <code class="docutils literal notranslate"><span class="pre">./ler_data/lensed_param_detectable.json</span></code>.</p></li>
 </ul>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Calculate the detection rate for lensed events</span>
@@ -745,19 +871,19 @@ Sampled source redshift values (first 5): [5.24028927 3.19507127 1.97003228 1.91
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 Getting lensed_param from json file ./ler_data/lensed_param.json...
-total lensed rate (yr^-1): 0.13450206598263986
-number of simulated lensed detectable events: 121
+total lensed rate (yr^-1): 0.14874120581640632
+number of simulated lensed detectable events: 133
 number of simulated all lensed events: 100000
 storing detectable params in ./ler_data/lensed_param_detectable.json
 
 === Lensed Detection Rate Summary ===
-Detectable event rate: 1.35e-01 events per year
-Total event rate: 1.11e+02 events per year
-Percentage fraction of the detectable events: 1.21e-01%
+Detectable event rate: 1.49e-01 events per year
+Total event rate: 1.12e+02 events per year
+Percentage fraction of the detectable events: 1.33e-01%
 </pre></div></div>
 </div>
-<div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Recover redundant parameters (like theta_E, n_images, mass_1, mass_2, luminosity_distance) for the detectable lensed events</span>
@@ -766,11 +892,22 @@ Percentage fraction of the detectable events: 1.21e-01%
 </pre></div>
 </div>
 </div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+theta_E is already in lensed_param, skipping computation of theta_E
+n_images is already in lensed_param, skipping computation of n_images
+mass_1_source and mass_2_source are already in lensed_param, skipping computation of source frame masses
+luminosity_distance is already in lensed_param, skipping computation of luminosity_distance
+</pre></div></div>
+</div>
 </section>
 <section id="3.3-Inspect-Generated-Lensed-Parameters">
 <h3>3.3 Inspect Generated Lensed Parameters<a class="headerlink" href="#3.3-Inspect-Generated-Lensed-Parameters" title="Link to this heading"></a></h3>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># List all parameters available in the detectable lensed event population</span>
@@ -791,16 +928,16 @@ Percentage fraction of the detectable events: 1.21e-01%
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 Detectable lensed event parameters:
-[&#39;zl&#39;, &#39;zs&#39;, &#39;sigma&#39;, &#39;q&#39;, &#39;phi&#39;, &#39;gamma&#39;, &#39;gamma1&#39;, &#39;gamma2&#39;, &#39;mass_ratio&#39;, &#39;geocent_time&#39;, &#39;ra&#39;, &#39;dec&#39;, &#39;phase&#39;, &#39;psi&#39;, &#39;theta_jn&#39;, &#39;a_1&#39;, &#39;a_2&#39;, &#39;mass_1&#39;, &#39;mass_2&#39;, &#39;x0_image_positions&#39;, &#39;x1_image_positions&#39;, &#39;magnifications&#39;, &#39;time_delays&#39;, &#39;image_type&#39;, &#39;x_source&#39;, &#39;y_source&#39;, &#39;pdet_L1&#39;, &#39;pdet_H1&#39;, &#39;pdet_V1&#39;, &#39;pdet_net&#39;, &#39;theta_E&#39;, &#39;n_images&#39;, &#39;mass_1_source&#39;, &#39;mass_2_source&#39;, &#39;luminosity_distance&#39;, &#39;effective_luminosity_distance&#39;, &#39;effective_geocent_time&#39;, &#39;effective_phase&#39;, &#39;effective_ra&#39;, &#39;effective_dec&#39;]
+[&#39;zl&#39;, &#39;zs&#39;, &#39;sigma&#39;, &#39;q&#39;, &#39;phi&#39;, &#39;gamma&#39;, &#39;gamma1&#39;, &#39;gamma2&#39;, &#39;mass_ratio&#39;, &#39;geocent_time&#39;, &#39;ra&#39;, &#39;dec&#39;, &#39;phase&#39;, &#39;psi&#39;, &#39;theta_jn&#39;, &#39;a_1&#39;, &#39;a_2&#39;, &#39;mass_1&#39;, &#39;mass_2&#39;, &#39;x0_image_positions&#39;, &#39;x1_image_positions&#39;, &#39;magnifications&#39;, &#39;time_delays&#39;, &#39;image_type&#39;, &#39;x_source&#39;, &#39;y_source&#39;, &#39;pdet_net&#39;, &#39;theta_E&#39;, &#39;n_images&#39;, &#39;mass_1_source&#39;, &#39;mass_2_source&#39;, &#39;luminosity_distance&#39;, &#39;effective_luminosity_distance&#39;, &#39;effective_geocent_time&#39;, &#39;effective_phase&#39;, &#39;effective_ra&#39;, &#39;effective_dec&#39;]
 
 Lens-specific parameters include:
-  zl: [0.78185048 0.92853533 2.3191688 ]
-  sigma: [150.5397603  183.03427494 190.47182539]
-  q: [0.8417591  0.28002366 0.62086284]
-  phi: [2.64329537 4.9661625  3.16484811]
-  gamma: [2.00077048 2.02610238 2.15955123]
-  gamma1: [ 0.05430789 -0.03174526 -0.08064444]
-  gamma2: [-0.040133   0.0334945  0.0978488]
+  zl: [0.54448181 0.98302544 0.41440028]
+  sigma: [189.81074025 164.18530408 212.02716733]
+  q: [0.79124121 0.62055419 0.4148919 ]
+  phi: [1.61934717 0.36015733 1.45365601]
+  gamma: [2.00183135 1.7017242  2.16490017]
+  gamma1: [ 0.09861502 -0.06428486 -0.02305543]
+  gamma2: [-0.01411636 -0.13158118 -0.07702147]
 </pre></div></div>
 </div>
 </section>
@@ -812,7 +949,7 @@ Lens-specific parameters include:
 <section id="4.1-Compare-Lensed-vs-Unlensed-Rates">
 <h3>4.1 Compare Lensed vs Unlensed Rates<a class="headerlink" href="#4.1-Compare-Lensed-vs-Unlensed-Rates" title="Link to this heading"></a></h3>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compare lensed and unlensed rates</span>
@@ -831,14 +968,14 @@ Lens-specific parameters include:
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-unlensed_rate: 380.07276807448415
-lensed_rate: 0.13450206598263986
-ratio: 2825.776431742989
+unlensed_rate: 375.79497068971546
+lensed_rate: 0.14874120581640632
+ratio: 2526.502112357253
 
 === Rate Comparison ===
-Unlensed detection rate: 3.8007e+02 events/yr
-Lensed detection rate: 1.3450e-01 events/yr
-Rate ratio (lensed/unlensed): 2825.7764
+Unlensed detection rate: 3.7579e+02 events/yr
+Lensed detection rate: 1.4874e-01 events/yr
+Rate ratio (lensed/unlensed): 2526.5021
 </pre></div></div>
 </div>
 <blockquote>
@@ -852,7 +989,7 @@ Rate ratio (lensed/unlensed): 2825.7764
 <h3>4.2 Access Saved Data Files<a class="headerlink" href="#4.2-Access-Saved-Data-Files" title="Link to this heading"></a></h3>
 <p>All simulation results are saved in JSON files for future reference and analysis. View the saved file locations and load parameters from disk.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># View saved file locations and names</span>
@@ -883,7 +1020,7 @@ Saved JSON files:
 <h3>4.3 Load and Examine Saved Parameters<a class="headerlink" href="#4.3-Load-and-Examine-Saved-Parameters" title="Link to this heading"></a></h3>
 <p>Reload parameters from JSON files for further analysis. This example also hightlights some of the useful functions from <code class="docutils literal notranslate"><span class="pre">ler.utils</span></code> module.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load parameters from saved JSON files</span>
@@ -914,13 +1051,13 @@ Saved JSON files:
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Unlensed parameters loaded: [&#39;zs&#39;, &#39;mass_1_source&#39;, &#39;mass_ratio&#39;, &#39;mass_2_source&#39;, &#39;geocent_time&#39;, &#39;ra&#39;, &#39;dec&#39;, &#39;phase&#39;, &#39;psi&#39;, &#39;theta_jn&#39;, &#39;a_1&#39;, &#39;a_2&#39;, &#39;luminosity_distance&#39;, &#39;mass_1&#39;, &#39;mass_2&#39;, &#39;pdet_L1&#39;, &#39;pdet_H1&#39;, &#39;pdet_V1&#39;, &#39;pdet_net&#39;]
-Lensed parameters loaded: [&#39;zl&#39;, &#39;zs&#39;, &#39;sigma&#39;, &#39;q&#39;, &#39;phi&#39;, &#39;gamma&#39;, &#39;gamma1&#39;, &#39;gamma2&#39;, &#39;mass_ratio&#39;, &#39;geocent_time&#39;, &#39;ra&#39;, &#39;dec&#39;, &#39;phase&#39;, &#39;psi&#39;, &#39;theta_jn&#39;, &#39;a_1&#39;, &#39;a_2&#39;, &#39;mass_1&#39;, &#39;mass_2&#39;, &#39;x0_image_positions&#39;, &#39;x1_image_positions&#39;, &#39;magnifications&#39;, &#39;time_delays&#39;, &#39;image_type&#39;, &#39;x_source&#39;, &#39;y_source&#39;, &#39;pdet_L1&#39;, &#39;pdet_H1&#39;, &#39;pdet_V1&#39;, &#39;pdet_net&#39;]
+Unlensed parameters loaded: [&#39;zs&#39;, &#39;mass_1_source&#39;, &#39;mass_ratio&#39;, &#39;mass_2_source&#39;, &#39;geocent_time&#39;, &#39;ra&#39;, &#39;dec&#39;, &#39;phase&#39;, &#39;psi&#39;, &#39;theta_jn&#39;, &#39;a_1&#39;, &#39;a_2&#39;, &#39;luminosity_distance&#39;, &#39;mass_1&#39;, &#39;mass_2&#39;, &#39;pdet_net&#39;]
+Lensed parameters loaded: [&#39;zl&#39;, &#39;zs&#39;, &#39;sigma&#39;, &#39;q&#39;, &#39;phi&#39;, &#39;gamma&#39;, &#39;gamma1&#39;, &#39;gamma2&#39;, &#39;mass_ratio&#39;, &#39;geocent_time&#39;, &#39;ra&#39;, &#39;dec&#39;, &#39;phase&#39;, &#39;psi&#39;, &#39;theta_jn&#39;, &#39;a_1&#39;, &#39;a_2&#39;, &#39;mass_1&#39;, &#39;mass_2&#39;, &#39;x0_image_positions&#39;, &#39;x1_image_positions&#39;, &#39;magnifications&#39;, &#39;time_delays&#39;, &#39;image_type&#39;, &#39;x_source&#39;, &#39;y_source&#39;, &#39;pdet_net&#39;]
 
 === Rates from saved file ===
-Detectable unlensed rate: 3.8007e+02 events/yr
-Detectable lensed rate: 1.3450e-01 events/yr
-Rate ratio: 2825.7764
+Detectable unlensed rate: 3.7579e+02 events/yr
+Detectable lensed rate: 1.4874e-01 events/yr
+Rate ratio: 2526.5021
 </pre></div></div>
 </div>
 </section>
@@ -928,7 +1065,7 @@ Rate ratio: 2825.7764
 <h3>4.4 Visualize Parameter Distributions<a class="headerlink" href="#4.4-Visualize-Parameter-Distributions" title="Link to this heading"></a></h3>
 <p>Create KDE (Kernel Density Estimation) plots to compare the distributions of source redshift for lensed and unlensed populations.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Visualize parameter distributions</span>
@@ -1375,7 +1512,7 @@ cross_section = dict(
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../autoapi/ler/utils/utils/index.html" class="btn btn-neutral float-left" title="ler.utils.utils" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../tutorials.html" class="btn btn-neutral float-left" title="Tutorials and Examples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="GWRATES_complete_examples.html" class="btn btn-neutral float-right" title="GWRATES complete example" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
