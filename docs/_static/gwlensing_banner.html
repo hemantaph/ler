@@ -55,6 +55,10 @@ SOFTWARE.
        Canvas opacity allows the documentation background to show through. */
     #fallback { color: #64748b; font: 14px system-ui, sans-serif; text-align: center; }
     html[data-theme="dark"] #fallback { color: #cbd5e1; }
+    @media (max-width: 840px) {
+      #scene { height: 100%; }
+      #scene canvas { height: 100%; top: 0; transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -167,9 +171,13 @@ SOFTWARE.
       const figureWidth = parseFloat(
         getComputedStyle(stage).getPropertyValue('--figure-width')
       ) || 900;
-      camera.zoom = Math.min(1, w / figureWidth);
+      const referenceHeight = parseFloat(getComputedStyle(stage).getPropertyValue('--figure-height'));
+      camera.zoom = Math.min(1, (w / h) / (figureWidth / referenceHeight));
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
+      for (const label of textLabels) {
+        label.scale.copy(label.userData.baseScale).multiplyScalar(Math.min(1.65, Math.max(1, 720 / w)));
+      }
     }
 
     async function init() {
@@ -208,6 +216,7 @@ SOFTWARE.
         font = await new FontLoader().loadAsync('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/fonts/helvetiker_regular.typeface.json');
       } catch (_) { font = null; }
       createLabels();
+      onWindowResize();
       applyTheme();
       if (parentRoot) new MutationObserver(applyTheme).observe(parentRoot, { attributes: true, attributeFilter: ['data-theme'] });
       systemTheme.addEventListener('change', applyTheme);
@@ -318,6 +327,7 @@ SOFTWARE.
           mesh.scale.set(size * canvas.width / 48, size * canvas.height / 48, 1);
         }
         mesh.position.copy(position);
+        mesh.userData.baseScale = mesh.scale.clone();
         scene.add(mesh);
         textLabels.push(mesh);
       }

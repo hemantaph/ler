@@ -259,6 +259,26 @@
       link.setAttribute("target", "_blank");
       link.setAttribute("rel", "noopener noreferrer");
     });
+    var resultsImage = document.querySelector("img.ler-results-figure");
+    if (resultsImage) {
+      var imageLink = resultsImage.closest("a");
+      var viewport = document.createElement("div");
+      viewport.className = "ler-results-viewport";
+      viewport.id = "ler-results-viewport";
+      imageLink.before(viewport);
+      viewport.appendChild(imageLink);
+      var zoom = document.createElement("button");
+      zoom.type = "button";
+      zoom.className = "ler-results-zoom";
+      zoom.textContent = "Enlarge figure";
+      zoom.setAttribute("aria-controls", viewport.id);
+      viewport.before(zoom);
+      zoom.addEventListener("click", function () {
+        var enlarged = viewport.classList.toggle("is-enlarged");
+        zoom.textContent = enlarged ? "Fit to width" : "Enlarge figure";
+        viewport.scrollLeft = 0;
+      });
+    }
     var versionEls = document.querySelectorAll(".ler-pypi-version");
     if (versionEls.length) {
       versionEls.forEach(function (el) { el.textContent = "1.0.3"; });
