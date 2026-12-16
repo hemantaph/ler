@@ -13,7 +13,7 @@
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/scalefix.css?v=551ad726" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7f23763c" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=120eca88" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/dark.css?v=70edf1c7" />
 
@@ -55,7 +55,7 @@
   <div class="ler-topnav-inner">
     <div class="ler-brand">
       <img src="../../../../_static/lerlogo.png" alt="ler logo" class="ler-brand-logo" />
-      <a class="ler-brand-name" href="../../../../index.html">ler</a>
+      <a class="ler-brand-name ler-display-name" href="../../../../index.html">ler</a>
     </div>
 
     <button class="ler-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="ler-main-nav ler-nav-tools">
@@ -126,15 +126,15 @@
           
           <a href="../../index.html">Package overview</a>
           
-          <a href="../../rates/index.html">ler.rates</a>
+          <a href="../../rates/index.html"><code class="docutils literal notranslate">ler.rates</code></a>
           
-          <a href="../../gw_source_population/index.html">ler.gw_source_population</a>
+          <a href="../../gw_source_population/index.html"><code class="docutils literal notranslate">ler.gw_source_population</code></a>
           
-          <a href="../index.html">ler.lens_galaxy_population</a>
+          <a href="../index.html"><code class="docutils literal notranslate">ler.lens_galaxy_population</code></a>
           
-          <a href="../../image_properties/index.html">ler.image_properties</a>
+          <a href="../../image_properties/index.html"><code class="docutils literal notranslate">ler.image_properties</code></a>
           
-          <a href="../../utils/index.html">ler.utils</a>
+          <a href="../../utils/index.html"><code class="docutils literal notranslate">ler.utils</code></a>
           
         </div>
       </div>
@@ -302,7 +302,7 @@
           
           
           <a href="../../../../index.html" class="icon icon-home">
-            ler
+            <code class="docutils literal notranslate">ler</code>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -314,7 +314,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Installation.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../Summary.html">Summary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../code_overview.html">Simulation workflow</a></li>
 </ul>
@@ -357,6 +357,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/LeR_model_uncertainty.html">LeR model uncertainty example</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/selection_function.html">Selection Function</a></li>
 </ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../contributing.html">Contributing</a></li>
+</ul>
 
         </div>
       </div>
@@ -364,7 +367,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980b9" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../../../index.html">ler</a>
+          <a href="../../../../index.html"><code class="docutils literal notranslate">ler</code></a>
       </nav>
 
       <div class="wy-nav-content">
@@ -1371,8 +1374,8 @@ the “knee” transition in the VDF</p></td>
 <ul class="simple">
 <li><p>mu: Mean of the normal distribution, default: 1.99</p></li>
 <li><p>sigma: Standard deviation of the normal distribution, default: 0.149</p></li>
-<li><p>x_min: Minimum value, default: -numpy.inf</p></li>
-<li><p>x_max: Maximum value, default: numpy.inf</p></li>
+<li><p>x_min: Minimum value, default: -<code class="docutils literal notranslate">numpy.inf</code></p></li>
+<li><p>x_max: Maximum value, default: <code class="docutils literal notranslate">numpy.inf</code></p></li>
 </ul>
 </dd>
 </dl>
@@ -1548,27 +1551,27 @@ interpolation/roundoff. The cached interpolator is therefore created with
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>zs</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>redshift of the source galaxies</p>
+<dt><strong>zs</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>redshift of the source galaxies</p>
 </dd>
-<dt><strong>zl</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>redshift of the lens galaxies</p>
+<dt><strong>zl</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>redshift of the lens galaxies</p>
 </dd>
-<dt><strong>sigma</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>velocity dispersion of the lens galaxies</p>
+<dt><strong>sigma</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>velocity dispersion of the lens galaxies</p>
 </dd>
-<dt><strong>q</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>axis ratios of the lens galaxies</p>
+<dt><strong>q</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>axis ratios of the lens galaxies</p>
 </dd>
-<dt><strong>phi</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>axis rotation angles of the lens galaxies in radians</p>
+<dt><strong>phi</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>axis rotation angles of the lens galaxies in radians</p>
 </dd>
-<dt><strong>gamma</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>external shear magnitudes of the lens galaxies</p>
+<dt><strong>gamma</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>external shear magnitudes of the lens galaxies</p>
 </dd>
-<dt><strong>gamma1</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>external shear component 1 of the lens galaxies</p>
+<dt><strong>gamma1</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>external shear component 1 of the lens galaxies</p>
 </dd>
-<dt><strong>gamma2</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>external shear component 2 of the lens galaxies</p>
+<dt><strong>gamma2</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>external shear component 2 of the lens galaxies</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>cross_section</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>strong lensing cross-section of the lens galaxies in square radians</p>
+<dt><strong>cross_section</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>strong lensing cross-section of the lens galaxies in square radians</p>
 </dd>
 </dl>
 </dd>
@@ -1582,27 +1585,27 @@ interpolation/roundoff. The cached interpolator is therefore created with
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>theta_E</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>Einstein radii of the lens galaxies in radians</p>
+<dt><strong>theta_E</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>Einstein radii of the lens galaxies in radians</p>
 </dd>
-<dt><strong>gamma</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>external shear magnitudes of the lens galaxies</p>
+<dt><strong>gamma</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>external shear magnitudes of the lens galaxies</p>
 </dd>
-<dt><strong>gamma1</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>external shear component 1 of the lens galaxies</p>
+<dt><strong>gamma1</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>external shear component 1 of the lens galaxies</p>
 </dd>
-<dt><strong>gamma2</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>external shear component 2 of the lens galaxies</p>
+<dt><strong>gamma2</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>external shear component 2 of the lens galaxies</p>
 </dd>
-<dt><strong>q</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>axis ratios of the lens galaxies</p>
+<dt><strong>q</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>axis ratios of the lens galaxies</p>
 </dd>
-<dt><strong>phi</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>axis rotation angles of the lens galaxies in radians</p>
+<dt><strong>phi</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>axis rotation angles of the lens galaxies in radians</p>
 </dd>
-<dt><strong>e1</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>ellipticity component 1 of the lens galaxies</p>
+<dt><strong>e1</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>ellipticity component 1 of the lens galaxies</p>
 </dd>
-<dt><strong>e2</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>ellipticity component 2 of the lens galaxies</p>
+<dt><strong>e2</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>ellipticity component 2 of the lens galaxies</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>cross_section</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>strong lensing cross-section of the lens galaxies in square radians</p>
+<dt><strong>cross_section</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>strong lensing cross-section of the lens galaxies in square radians</p>
 </dd>
 </dl>
 </dd>
@@ -1629,11 +1632,11 @@ None, bounds are computed internally.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt><strong>zl</strong><span class="classifier">numpy.ndarray</span></dt><dd><p>Lens redshifts.</p>
+<dt><strong>zl</strong><span class="classifier"><code class="docutils literal notranslate">numpy.ndarray</code></span></dt><dd><p>Lens redshifts.</p>
 </dd>
-<dt><strong>sigma</strong><span class="classifier">numpy.ndarray</span></dt><dd><p>Velocity dispersions.</p>
+<dt><strong>sigma</strong><span class="classifier"><code class="docutils literal notranslate">numpy.ndarray</code></span></dt><dd><p>Velocity dispersions.</p>
 </dd>
-<dt><strong>q</strong><span class="classifier">numpy.ndarray</span></dt><dd><p>Axis ratios.</p>
+<dt><strong>q</strong><span class="classifier"><code class="docutils literal notranslate">numpy.ndarray</code></span></dt><dd><p>Axis ratios.</p>
 </dd>
 </dl>
 </dd>
@@ -1654,7 +1657,7 @@ None, bounds are computed internally.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="ler.lens_galaxy_population.optical_depth.OpticalDepth.cross_section_epl_shear_njit">
 <span class="sig-name descname"><span class="pre">cross_section_epl_shear_njit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">zs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zl</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_attribute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_th</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maginf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-100.0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/lens_galaxy_population/optical_depth.html#OpticalDepth.cross_section_epl_shear_njit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.lens_galaxy_population.optical_depth.OpticalDepth.cross_section_epl_shear_njit" title="Link to this definition"></a></dt>
-<dd><p>Compute the lensing cross-section for EPL+shear lens model using Numba njit.</p>
+<dd><p>Compute the lensing cross-section for EPL+shear lens model using <code class="docutils literal notranslate">Numba</code> njit.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>

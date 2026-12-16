@@ -13,7 +13,7 @@
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
       <link rel="stylesheet" type="text/css" href="_static/scalefix.css?v=551ad726" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2fb3e785" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=120eca88" />
       <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7" />
 
@@ -55,7 +55,7 @@
   <div class="ler-topnav-inner">
     <div class="ler-brand">
       <img src="_static/lerlogo.png" alt="ler logo" class="ler-brand-logo" />
-      <a class="ler-brand-name" href="index.html">ler</a>
+      <a class="ler-brand-name ler-display-name" href="index.html">ler</a>
     </div>
 
     <button class="ler-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="ler-main-nav ler-nav-tools">
@@ -126,15 +126,15 @@
           
           <a href="autoapi/ler/index.html">Package overview</a>
           
-          <a href="autoapi/ler/rates/index.html">ler.rates</a>
+          <a href="autoapi/ler/rates/index.html"><code class="docutils literal notranslate">ler.rates</code></a>
           
-          <a href="autoapi/ler/gw_source_population/index.html">ler.gw_source_population</a>
+          <a href="autoapi/ler/gw_source_population/index.html"><code class="docutils literal notranslate">ler.gw_source_population</code></a>
           
-          <a href="autoapi/ler/lens_galaxy_population/index.html">ler.lens_galaxy_population</a>
+          <a href="autoapi/ler/lens_galaxy_population/index.html"><code class="docutils literal notranslate">ler.lens_galaxy_population</code></a>
           
-          <a href="autoapi/ler/image_properties/index.html">ler.image_properties</a>
+          <a href="autoapi/ler/image_properties/index.html"><code class="docutils literal notranslate">ler.image_properties</code></a>
           
-          <a href="autoapi/ler/utils/index.html">ler.utils</a>
+          <a href="autoapi/ler/utils/index.html"><code class="docutils literal notranslate">ler.utils</code></a>
           
         </div>
       </div>
@@ -302,7 +302,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            ler
+            <code class="docutils literal notranslate">ler</code>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -314,7 +314,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Installation.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Summary.html">Summary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="code_overview.html">Simulation workflow</a></li>
 </ul>
@@ -366,6 +366,9 @@
 <li class="toctree-l1"><a class="reference internal" href="examples/LeR_model_uncertainty.html">LeR model uncertainty example</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/selection_function.html">Selection Function</a></li>
 </ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+</ul>
 
         </div>
       </div>
@@ -373,7 +376,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980b9" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">ler</a>
+          <a href="index.html"><code class="docutils literal notranslate">ler</code></a>
       </nav>
 
       <div class="wy-nav-content">
@@ -707,7 +710,7 @@ P({\rm SL}\mid z_L, z_s, \vec{\theta}^{*}_{\rm L})
 = \frac{\sigma_{\rm SL}}{4\pi} \, .
 \end{split}
 \]</div>
-<p>Direct evaluation of <span class="math notranslate nohighlight">\(\sigma_{\rm SL}\)</span> by tracing caustics with <a class="reference external" href="https://lenstronomy.readthedocs.io">lenstronomy</a> is computationally expensive. In <code class="docutils literal notranslate"><span class="pre">ler</span></code>, <span class="math notranslate nohighlight">\(\sigma^{\rm EPL}_{\rm SL}\)</span> is therefore precomputed on the grid of lens (caustic) shape parameters <span class="math notranslate nohighlight">\(\vec{\theta}^{**}_{\rm L}\in \{q,\phi_{\rm rot},\gamma,\gamma_1,\gamma_2\}\)</span> at unit Einstein radius <span class="math notranslate nohighlight">\(\theta_{\rm E}=1\)</span>, and interpolated during sampling. For arbitrary <span class="math notranslate nohighlight">\((\sigma,z_L,z_s)\)</span>, the Einstein radius is</p>
+<p>Direct evaluation of <span class="math notranslate nohighlight">\(\sigma_{\rm SL}\)</span> by tracing caustics with <a class="reference external" href="https://lenstronomy.readthedocs.io"><code class="docutils literal notranslate">lenstronomy</code></a> is computationally expensive. In <code class="docutils literal notranslate"><span class="pre">ler</span></code>, <span class="math notranslate nohighlight">\(\sigma^{\rm EPL}_{\rm SL}\)</span> is therefore precomputed on the grid of lens (caustic) shape parameters <span class="math notranslate nohighlight">\(\vec{\theta}^{**}_{\rm L}\in \{q,\phi_{\rm rot},\gamma,\gamma_1,\gamma_2\}\)</span> at unit Einstein radius <span class="math notranslate nohighlight">\(\theta_{\rm E}=1\)</span>, and interpolated during sampling. For arbitrary <span class="math notranslate nohighlight">\((\sigma,z_L,z_s)\)</span>, the Einstein radius is</p>
 <div class="math notranslate nohighlight">
 \[ 
 \begin{split}
@@ -827,7 +830,7 @@ P_{\rm det} (\vec{\theta}, \rho_{\rm th}) =
 \Theta[\rho(\vec{\theta}_{{\rm GW},i}) - \rho_{\rm th}] \, ,
 \end{split}
 \]</div>
-<p>and in <code class="docutils literal notranslate"><span class="pre">ler</span></code>, it is estimated using the <a class="reference external" href="https://gwsnr.hemantaph.com">gwsnr</a> package.</p>
+<p>and in <code class="docutils literal notranslate"><span class="pre">ler</span></code>, it is estimated using the <a class="reference external" href="https://gwsnr.hemantaph.com"><code class="docutils literal notranslate">gwsnr</code></a> package.</p>
 </section>
 <section id="complete-expression-for-lensed-event-rate">
 <h2>Complete Expression for Lensed Event Rate<a class="headerlink" href="#complete-expression-for-lensed-event-rate" title="Link to this heading"></a></h2>
@@ -868,7 +871,7 @@ z_L \sim P(z_L \mid z_s, {\rm SL}) \\
 <p>This section details the results regarding strong gravitational-wave lensing generated using the default configuration of the <code class="docutils literal notranslate"><span class="pre">ler</span></code> package. These results are compared against unlensed events. While <code class="docutils literal notranslate"><span class="pre">ler</span></code> accommodates alternative population prescriptions and user-defined models, the subsequent calculations rely on standard settings and assumptions.</p>
 <section id="simulation-settings">
 <h3>Simulation Settings<a class="headerlink" href="#simulation-settings" title="Link to this heading"></a></h3>
-<p>The cosmological framework assumes a flat <span class="math notranslate nohighlight">\(\Lambda{\rm CDM}\)</span> model with <span class="math notranslate nohighlight">\(H_0 = 70\,{\rm km}\,{\rm s}^{-1}\,{\rm Mpc}^{-1}\)</span>, <span class="math notranslate nohighlight">\(\Omega_m = 0.3\)</span>, and <span class="math notranslate nohighlight">\(\Omega_\Lambda = 0.7\)</span>. Detection probabilities are computed via the <a class="reference external" href="https://gwsnr.hemantaph.com">gwsnr</a> backend. Waveforms are generated using the IMRPhenomXPHM approximant. Detector responses are evaluated at a sampling frequency of <span class="math notranslate nohighlight">\(2048\,{\rm Hz}\)</span> with a lower frequency cutoff of <span class="math notranslate nohighlight">\(f_{\rm low}=20\,{\rm Hz}\)</span> for the LIGO–Virgo–KAGRA network at O4 design sensitivity.  The signal-to-noise ratio detection threshold is established at <span class="math notranslate nohighlight">\(\rho_{\rm th}=10\)</span> for the network, assuming a complete 100% detector duty cycle.</p>
+<p>The cosmological framework assumes a flat <span class="math notranslate nohighlight">\(\Lambda{\rm CDM}\)</span> model with <span class="math notranslate nohighlight">\(H_0 = 70\,{\rm km}\,{\rm s}^{-1}\,{\rm Mpc}^{-1}\)</span>, <span class="math notranslate nohighlight">\(\Omega_m = 0.3\)</span>, and <span class="math notranslate nohighlight">\(\Omega_\Lambda = 0.7\)</span>. Detection probabilities are computed via the <a class="reference external" href="https://gwsnr.hemantaph.com"><code class="docutils literal notranslate">gwsnr</code></a> backend. Waveforms are generated using the IMRPhenomXPHM approximant. Detector responses are evaluated at a sampling frequency of <span class="math notranslate nohighlight">\(2048\,{\rm Hz}\)</span> with a lower frequency cutoff of <span class="math notranslate nohighlight">\(f_{\rm low}=20\,{\rm Hz}\)</span> for the LIGO–Virgo–KAGRA network at O4 design sensitivity.  The signal-to-noise ratio detection threshold is established at <span class="math notranslate nohighlight">\(\rho_{\rm th}=10\)</span> for the network, assuming a complete 100% detector duty cycle.</p>
 </section>
 <section id="lens-and-source-parameter-priors">
 <h3>Lens and source Parameter Priors<a class="headerlink" href="#lens-and-source-parameter-priors" title="Link to this heading"></a></h3>

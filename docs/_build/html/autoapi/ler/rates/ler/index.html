@@ -13,7 +13,7 @@
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/scalefix.css?v=551ad726" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7f23763c" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=120eca88" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/dark.css?v=70edf1c7" />
 
@@ -53,7 +53,7 @@
   <div class="ler-topnav-inner">
     <div class="ler-brand">
       <img src="../../../../_static/lerlogo.png" alt="ler logo" class="ler-brand-logo" />
-      <a class="ler-brand-name" href="../../../../index.html">ler</a>
+      <a class="ler-brand-name ler-display-name" href="../../../../index.html">ler</a>
     </div>
 
     <button class="ler-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="ler-main-nav ler-nav-tools">
@@ -124,15 +124,15 @@
           
           <a href="../../index.html">Package overview</a>
           
-          <a href="../index.html">ler.rates</a>
+          <a href="../index.html"><code class="docutils literal notranslate">ler.rates</code></a>
           
-          <a href="../../gw_source_population/index.html">ler.gw_source_population</a>
+          <a href="../../gw_source_population/index.html"><code class="docutils literal notranslate">ler.gw_source_population</code></a>
           
-          <a href="../../lens_galaxy_population/index.html">ler.lens_galaxy_population</a>
+          <a href="../../lens_galaxy_population/index.html"><code class="docutils literal notranslate">ler.lens_galaxy_population</code></a>
           
-          <a href="../../image_properties/index.html">ler.image_properties</a>
+          <a href="../../image_properties/index.html"><code class="docutils literal notranslate">ler.image_properties</code></a>
           
-          <a href="../../utils/index.html">ler.utils</a>
+          <a href="../../utils/index.html"><code class="docutils literal notranslate">ler.utils</code></a>
           
         </div>
       </div>
@@ -300,7 +300,7 @@
           
           
           <a href="../../../../index.html" class="icon icon-home">
-            ler
+            <code class="docutils literal notranslate">ler</code>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -312,7 +312,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Installation.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../Summary.html">Summary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../code_overview.html">Simulation workflow</a></li>
 </ul>
@@ -351,6 +351,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/LeR_model_uncertainty.html">LeR model uncertainty example</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/selection_function.html">Selection Function</a></li>
 </ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../contributing.html">Contributing</a></li>
+</ul>
 
         </div>
       </div>
@@ -358,7 +361,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980b9" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../../../index.html">ler</a>
+          <a href="../../../../index.html"><code class="docutils literal notranslate">ler</code></a>
       </nav>
 
       <div class="wy-nav-content">
@@ -473,7 +476,7 @@ to conserve RAM memory.</p>
 <p>default: LambdaCDM(H0=70, Om0=0.3, Ode0=0.7, Tcmb0=0.0, Neff=3.04, m_nu=None, Ob0=0.0)</p>
 </dd>
 <dt><strong>pdet_finder</strong><span class="classifier"><code class="docutils literal notranslate"><span class="pre">function</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></span></dt><dd><p>Custom detection probability finder function.</p>
-<p>If None, uses gwsnr’s pdet calculator.</p>
+<p>If None, uses <code class="docutils literal notranslate">gwsnr</code>’s pdet calculator.</p>
 <p>The function should follow the signature:</p>
 <p><code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">pdet_finder(gw_param_dict):</span> <span class="pre">return</span> <span class="pre">pdet_net_dict</span></code></p>
 <p>where pdet_net_dict.keys = [‘pdet_net’].</p>
@@ -512,7 +515,7 @@ lensed_param_detectable=”lensed_param_detectable.json”</p>
 <p><code class="xref py py-class docutils literal notranslate"><span class="pre">LensGalaxyParameterDistribution</span></code>,</p>
 <p><code class="xref py py-class docutils literal notranslate"><span class="pre">CBCSourceParameterDistribution</span></code>,</p>
 <p><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageProperties</span></code>, and</p>
-<p><code class="xref py py-class docutils literal notranslate"><span class="pre">GWSNR</span></code> (if snr_finder=’gwsnr’).</p>
+<p><code class="xref py py-class docutils literal notranslate"><span class="pre">GWSNR</span></code> (if snr_finder=’<code class="docutils literal notranslate">gwsnr</code>’).</p>
 </dd>
 </dl>
 </dd>
@@ -618,7 +621,7 @@ lensed_param_detectable=”lensed_param_detectable.json”</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="ler.rates.ler.LeR.cosmo">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">cosmo</span></span><a class="reference internal" href="../../../../_modules/ler/rates/ler.html#LeR.cosmo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.rates.ler.LeR.cosmo" title="Link to this definition"></a></dt>
-<dd><p>Astropy cosmology object for distance calculations.</p>
+<dd><p><code class="docutils literal notranslate">Astropy</code> cosmology object for distance calculations.</p>
 <dl class="field-list">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
@@ -694,7 +697,7 @@ lensed_param_detectable=”lensed_param_detectable.json”</p>
 <li><p>‘create_new’: bool - Whether to create new interpolator</p></li>
 <li><p>‘resolution’: int or list - Grid resolution for interpolation</p></li>
 </ul>
-<p>Special key ‘gwsnr’ is a bool for GWSNR interpolator creation.
+<p>Special key ‘<code class="docutils literal notranslate">gwsnr</code>’ is a bool for GWSNR interpolator creation.
 Default: <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
 </dd>
 </dl>

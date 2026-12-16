@@ -1,0 +1,596 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contributing &mdash; ler 1.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/scalefix.css?v=551ad726" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=120eca88" />
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=baaebd52"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Selection Function" href="examples/selection_function.html" />
+   
+  <link rel="stylesheet" href="_static/ler-refinements.css" type="text/css" />
+  <noscript><style>
+    .ler-nav-toggle { display: none !important; }
+    .ler-topnav { position: static; }
+    .ler-topnav-inner { height: auto; flex-wrap: wrap; padding-block: .5rem; }
+    .ler-topnav .ler-nav, .ler-topnav .ler-topnav-right { display: flex; flex-wrap: wrap; }
+    .ler-has-dropdown:focus-within > .ler-dropdown,
+    .ler-has-dropdown:hover > .ler-dropdown { display: block; }
+    .wy-nav-content-wrap { padding-top: 1rem; }
+  </style></noscript>
+
+</head>
+
+<body class="wy-body-for-nav">
+<header class="ler-topnav" role="banner">
+  <div class="ler-topnav-inner">
+    <div class="ler-brand">
+      <img src="_static/lerlogo.png" alt="ler logo" class="ler-brand-logo" />
+      <a class="ler-brand-name ler-display-name" href="index.html">ler</a>
+    </div>
+
+    <button class="ler-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="ler-main-nav ler-nav-tools">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="ler-nav" id="ler-main-nav" aria-label="Main navigation">
+      
+      
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-expanded="false" aria-controls="ler-dropdown-0">
+          Get Started <span class="ler-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="ler-dropdown" id="ler-dropdown-0">
+          
+          <a href="Installation.html">Installation</a>
+          
+          <a href="Summary.html">Summary</a>
+          
+          <a href="code_overview.html">Simulation workflow</a>
+          
+        </div>
+      </div>
+      
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-expanded="false" aria-controls="ler-dropdown-1">
+          Formulation <span class="ler-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="ler-dropdown" id="ler-dropdown-1">
+          
+          <a href="analytical_formulation_unlensed.html">Unlensed event rates</a>
+          
+          <a href="analytical_formulation_lensed.html">Strongly lensed event rates</a>
+          
+          <a href="results.html">Results</a>
+          
+        </div>
+      </div>
+      
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-expanded="false" aria-controls="ler-dropdown-2">
+          Examples <span class="ler-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="ler-dropdown" id="ler-dropdown-2">
+          
+          <a href="tutorials.html">All tutorials &amp; examples</a>
+          
+          <a href="examples/LeR_short_examples.html">LeR Short Example</a>
+          
+          <a href="examples/GWRATES_complete_examples.html">GWRATES Complete Example</a>
+          
+          <a href="examples/LeR_custom_functions.html">Custom Functions</a>
+          
+          <a href="examples/LeR_advanced_sampling.html">Advanced Sampling</a>
+          
+          <a href="examples/LeR_model_uncertainty.html">Model Uncertainty</a>
+          
+          <a href="examples/selection_function.html">Selection Function</a>
+          
+        </div>
+      </div>
+      
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-expanded="false" aria-controls="ler-dropdown-3">
+          API <span class="ler-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="ler-dropdown" id="ler-dropdown-3">
+          
+          <a href="autoapi/ler/index.html">Package overview</a>
+          
+          <a href="autoapi/ler/rates/index.html"><code class="docutils literal notranslate">ler.rates</code></a>
+          
+          <a href="autoapi/ler/gw_source_population/index.html"><code class="docutils literal notranslate">ler.gw_source_population</code></a>
+          
+          <a href="autoapi/ler/lens_galaxy_population/index.html"><code class="docutils literal notranslate">ler.lens_galaxy_population</code></a>
+          
+          <a href="autoapi/ler/image_properties/index.html"><code class="docutils literal notranslate">ler.image_properties</code></a>
+          
+          <a href="autoapi/ler/utils/index.html"><code class="docutils literal notranslate">ler.utils</code></a>
+          
+        </div>
+      </div>
+      
+    </nav>
+
+    <div class="ler-topnav-right" id="ler-nav-tools">
+      <form class="ler-nav-search" action="search.html" method="get" role="search">
+        <input type="text" name="q" placeholder="Search docs..." aria-label="Search docs" />
+        <input type="hidden" name="check_keywords" value="yes" />
+        <input type="hidden" name="area" value="default" />
+      </form>
+      <a class="ler-github-link" href="https://github.com/hemantaph/ler" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub">
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.23 1.89.87 2.35.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.15 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Remove the automatic Sphinx image link from the homepage logo only.
+    document.querySelectorAll('.ler-homepage a.image-reference > img[alt="ler logo"]').forEach(function (logo) {
+      var link = logo.parentElement;
+      link.replaceWith(logo);
+    });
+    var header = document.querySelector(".ler-topnav");
+    if (!header) return;
+    var toggle = header.querySelector(".ler-nav-toggle");
+    var triggers = Array.from(header.querySelectorAll(".ler-has-dropdown > .ler-nav-link"));
+    var mobile = window.matchMedia("(max-width: 1050px)");
+    header.querySelector(".ler-nav").id = "ler-main-nav";
+    header.querySelector(".ler-topnav-right").id = "ler-nav-tools";
+    toggle.setAttribute("aria-controls", "ler-main-nav ler-nav-tools");
+
+    function setDropdown(btn, open) {
+      btn.closest(".ler-has-dropdown").classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    }
+    function closeDropdowns(except) {
+      triggers.forEach(function (btn) {
+        if (btn !== except) setDropdown(btn, false);
+      });
+    }
+    function setMobile(open) {
+      header.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      if (!open) closeDropdowns();
+    }
+    toggle.addEventListener("click", function () {
+      setMobile(!header.classList.contains("is-open"));
+    });
+    triggers.forEach(function (btn, i) {
+      var menu = btn.nextElementSibling;
+      menu.id = "ler-dropdown-" + i;
+      btn.setAttribute("aria-controls", menu.id);
+      // A disclosure of ordinary links, not an ARIA application menu.
+      btn.removeAttribute("aria-haspopup");
+      btn.addEventListener("click", function () {
+        var open = btn.getAttribute("aria-expanded") !== "true";
+        closeDropdowns(btn);
+        setDropdown(btn, open);
+      });
+    });
+    document.addEventListener("click", function (event) {
+      if (!header.contains(event.target)) setMobile(false);
+      else if (!event.target.closest(".ler-has-dropdown") && !toggle.contains(event.target)) closeDropdowns();
+    });
+    header.addEventListener("focusout", function (event) {
+      if (event.relatedTarget && !header.contains(event.relatedTarget)) setMobile(false);
+      else if (event.relatedTarget) {
+        triggers.forEach(function (btn) {
+          if (!btn.closest(".ler-has-dropdown").contains(event.relatedTarget)) setDropdown(btn, false);
+        });
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      var open = triggers.find(function (btn) { return btn.getAttribute("aria-expanded") === "true"; });
+      if (open) {
+        event.preventDefault();
+        closeDropdowns();
+        open.focus();
+      } else if (mobile.matches && header.classList.contains("is-open")) {
+        event.preventDefault();
+        setMobile(false);
+        toggle.focus();
+      }
+    });
+    function resetNav() {
+      // Do not strand focus in a menu that becomes hidden at the breakpoint.
+      var active = document.activeElement;
+      var wasInHeader = header.contains(active);
+      var item = active.closest(".ler-has-dropdown");
+      setMobile(false);
+      if (wasInHeader && mobile.matches && !active.closest(".ler-brand")) toggle.focus();
+      else if (wasInHeader && item) item.querySelector(".ler-nav-link").focus();
+      else if (wasInHeader && active === toggle) header.querySelector(".ler-brand-name").focus();
+    }
+    if (mobile.addEventListener) mobile.addEventListener("change", resetNav);
+    else if (mobile.addListener) mobile.addListener(resetNav);
+
+    // Keep the existing theme extension; give its icon-only button a name.
+    function labelThemeButton() {
+      var button = document.getElementById("themeSwitcher");
+      if (!button) return false;
+      button.setAttribute("aria-label", "Dark mode");
+      button.setAttribute("aria-pressed", String(document.documentElement.getAttribute("data-theme") === "dark"));
+      return true;
+    }
+    if (!labelThemeButton()) {
+      var observer = new MutationObserver(function () {
+        if (labelThemeButton()) observer.disconnect();
+      });
+      observer.observe(document.body, {childList: true});
+    }
+    new MutationObserver(labelThemeButton).observe(document.documentElement, {
+      attributes: true, attributeFilter: ["data-theme"]
+    });
+    document.querySelectorAll('.rst-content a[href^="http"]').forEach(function (link) {
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
+    });
+    var resultsImage = document.querySelector("img.ler-results-figure");
+    if (resultsImage) {
+      var imageLink = resultsImage.closest("a");
+      var viewport = document.createElement("div");
+      viewport.className = "ler-results-viewport";
+      viewport.id = "ler-results-viewport";
+      imageLink.before(viewport);
+      viewport.appendChild(imageLink);
+      var zoom = document.createElement("button");
+      zoom.type = "button";
+      zoom.className = "ler-results-zoom";
+      zoom.textContent = "Enlarge figure";
+      zoom.setAttribute("aria-controls", viewport.id);
+      viewport.before(zoom);
+      zoom.addEventListener("click", function () {
+        var enlarged = viewport.classList.toggle("is-enlarged");
+        zoom.textContent = enlarged ? "Fit to width" : "Enlarge figure";
+        viewport.scrollLeft = 0;
+      });
+    }
+    var versionEls = document.querySelectorAll(".ler-pypi-version");
+    if (versionEls.length) {
+      versionEls.forEach(function (el) { el.textContent = "1.0.3"; });
+      fetch("https://pypi.org/pypi/ler/json")
+        .then(function (resp) { return resp.ok ? resp.json() : null; })
+        .then(function (data) {
+          if (data && data.info && data.info.version) {
+            versionEls.forEach(function (el) { el.textContent = data.info.version; });
+          }
+        })
+        .catch(function () {});
+    }
+  });
+</script>
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980b9" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            <code class="docutils literal notranslate">ler</code>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Installation.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Summary.html">Summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="code_overview.html">Simulation workflow</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analytical formulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="analytical_formulation_unlensed.html">Unlensed event rates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analytical_formulation_lensed.html">Strongly lensed event rates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="results.html">Results</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/rates/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.rates</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/gw_source_population/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.gw_source_population</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/lens_galaxy_population/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.lens_galaxy_population</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/image_properties/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.image_properties</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/utils/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.utils</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorials.html">Tutorials and Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/LeR_short_examples.html">LeR Short Example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/GWRATES_complete_examples.html">GWRATES complete example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/LeR_custom_functions.html">LeR with Custom Functions and Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/LeR_advanced_sampling.html">LeR Advanced Sampling — Generating Detectable Events</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/LeR_model_uncertainty.html">LeR model uncertainty example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/selection_function.html">Selection Function</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Contributing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#development-setup">Development setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#making-changes">Making changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running-tests">Running tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#code-quality">Code quality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#building-the-documentation">Building the documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#submitting-a-pull-request">Submitting a pull request</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reporting-issues-and-seeking-support">Reporting issues and seeking support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#community-guidelines">Community guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#citing-ler">Citing <code class="docutils literal notranslate">ler</code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980b9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html"><code class="docutils literal notranslate">ler</code></a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Contributing</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/contributing.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="contributing">
+<span id="id1"></span><h1>Contributing<a class="headerlink" href="#contributing" title="Link to this heading"></a></h1>
+<p>Contributions to <code class="docutils literal notranslate"><span class="pre">ler</span></code> are welcome. These include bug fixes, documentation
+improvements, examples, tests, new scientific models and performance
+improvements. For substantial changes, please open a GitHub issue first to
+discuss the scope and avoid duplicated work.</p>
+<section id="development-setup">
+<h2>Development setup<a class="headerlink" href="#development-setup" title="Link to this heading"></a></h2>
+<p>Fork the <a class="reference external" href="https://github.com/hemantaph/ler"><code class="docutils literal notranslate">ler</code> repository</a> on GitHub,
+clone your fork and create a branch for your changes. Replace
+<code class="docutils literal notranslate"><span class="pre">YOUR_USERNAME</span></code> with your GitHub username.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/YOUR_USERNAME/ler.git
+<span class="nb">cd</span><span class="w"> </span>ler
+git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>my-change
+</pre></div>
+</div>
+<p>Python 3.10 or later is required (Python 3.11 is recommended).</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+uv (recommended)</label><div class="sd-tab-content docutils">
+<p>Install <a class="reference external" href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>
+if it is not already installed. From the repository root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.11<span class="w"> </span>--extra<span class="w"> </span>dev
+</pre></div>
+</div>
+<p>This creates a virtual environment and installs <code class="docutils literal notranslate"><span class="pre">ler</span></code> in editable
+mode along with its development dependencies.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+pip</label><div class="sd-tab-content docutils">
+<p>Create and activate a Python or Conda environment.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+Python (venv)</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3.11<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-3">
+Conda</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>ler-dev<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11
+conda<span class="w"> </span>activate<span class="w"> </span>ler-dev
+</pre></div>
+</div>
+</div>
+</div>
+<p>Install <code class="docutils literal notranslate"><span class="pre">ler</span></code> in editable mode with its development dependencies:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev]&quot;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Editable installation allows changes to the source code to take effect without
+reinstalling the package after each edit.</p>
+</section>
+<section id="making-changes">
+<h2>Making changes<a class="headerlink" href="#making-changes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Keep changes focused on the issue being addressed.</p></li>
+<li><p>Follow the existing code style and naming conventions.</p></li>
+<li><p>Document new or modified public functions, including parameters, return
+values and relevant units.</p></li>
+<li><p>For scientific or numerical changes, explain the assumptions, cite relevant
+references where appropriate, and include validation against analytical
+results, published results or established numerical calculations as applicable.</p></li>
+<li><p>Add or update tests and documentation when behaviour changes.</p></li>
+</ul>
+</section>
+<section id="running-tests">
+<h2>Running tests<a class="headerlink" href="#running-tests" title="Link to this heading"></a></h2>
+<p>Run the test suite from the repository root before submitting a pull request.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-4">
+uv</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>--tb<span class="o">=</span>short
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-5">
+pip</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>--tb<span class="o">=</span>short
+</pre></div>
+</div>
+</div>
+</div>
+<p>For changes affecting computationally intensive numerical routines, also run
+the slow tests by adding the <code class="docutils literal notranslate"><span class="pre">--run-slow</span></code> option. These tests are skipped
+in the default test run.</p>
+</section>
+<section id="code-quality">
+<h2>Code quality<a class="headerlink" href="#code-quality" title="Link to this heading"></a></h2>
+<p>The development dependencies include Ruff for linting and formatting.
+Check your changes before submitting them:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-3" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-6">
+uv</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>.
+uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>format<span class="w"> </span>--check<span class="w"> </span>.
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-7" name="sd-tab-set-3" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-7">
+pip</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>.
+python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>format<span class="w"> </span>--check<span class="w"> </span>.
+</pre></div>
+</div>
+</div>
+</div>
+<p>Avoid unrelated formatting changes in a pull request.</p>
+</section>
+<section id="building-the-documentation">
+<h2>Building the documentation<a class="headerlink" href="#building-the-documentation" title="Link to this heading"></a></h2>
+<p>The documentation is built with Sphinx. Source files and example notebooks
+are located in the <code class="docutils literal notranslate"><span class="pre">docs/</span></code> directory. Install the documentation dependencies
+and build the HTML pages from the repository root.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-8" name="sd-tab-set-4" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-8">
+uv</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync<span class="w"> </span>--extra<span class="w"> </span>dev<span class="w"> </span>--extra<span class="w"> </span>docs
+uv<span class="w"> </span>run<span class="w"> </span>sphinx-build<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs<span class="w"> </span>docs/_build/html
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-9" name="sd-tab-set-4" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-9">
+pip</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev,docs]&quot;</span>
+python<span class="w"> </span>-m<span class="w"> </span>sphinx<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs<span class="w"> </span>docs/_build/html
+</pre></div>
+</div>
+</div>
+</div>
+<p>Open <code class="docutils literal notranslate"><span class="pre">docs/_build/html/index.html</span></code> in a web browser to inspect the result.</p>
+</section>
+<section id="submitting-a-pull-request">
+<h2>Submitting a pull request<a class="headerlink" href="#submitting-a-pull-request" title="Link to this heading"></a></h2>
+<p>Commit and push your changes to your fork:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>-p
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Describe the change&quot;</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>my-change
+</pre></div>
+</div>
+<p>Open a pull request against the main branch of the
+<a class="reference external" href="https://github.com/hemantaph/ler"><code class="docutils literal notranslate">ler</code> repository</a>. Describe the problem,
+the proposed solution, and the tests or scientific validation performed.
+Link the relevant issue, if one exists.</p>
+</section>
+<section id="reporting-issues-and-seeking-support">
+<h2>Reporting issues and seeking support<a class="headerlink" href="#reporting-issues-and-seeking-support" title="Link to this heading"></a></h2>
+<p>Use the <a class="reference external" href="https://github.com/hemantaph/ler/issues">GitHub issue tracker</a> for
+bug reports, feature requests and questions. Before opening an issue, check the
+existing issues and <a class="reference internal" href="tutorials.html"><span class="doc">Tutorials and Examples</span></a>.</p>
+<p>When reporting a problem, include the following where applicable:</p>
+<ul class="simple">
+<li><p>The installed <code class="docutils literal notranslate"><span class="pre">ler</span></code> version, Python version and operating system.</p></li>
+<li><p>A minimal reproducible example and the full error traceback.</p></li>
+<li><p>Relevant input files, simulation settings and random seeds.</p></li>
+<li><p>For unexpected scientific results, the assumed models, expected behaviour
+and relevant references.</p></li>
+</ul>
+</section>
+<section id="community-guidelines">
+<h2>Community guidelines<a class="headerlink" href="#community-guidelines" title="Link to this heading"></a></h2>
+<p>Please be respectful and constructive in project discussions. Contributions
+from people with different backgrounds and experience levels are welcome.
+Harassment, personal attacks and exclusionary behaviour are not acceptable.</p>
+</section>
+<section id="citing-ler">
+<h2>Citing <code class="docutils literal notranslate">ler</code><a class="headerlink" href="#citing-ler" title="Link to this heading"></a></h2>
+<p>If you use <code class="docutils literal notranslate"><span class="pre">ler</span></code> in your research, please cite the software as described
+in the <a class="reference external" href="https://github.com/hemantaph/ler">project repository</a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="examples/selection_function.html" class="btn btn-neutral float-left" title="Selection Function" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Phurailatpam Hemantakumar.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

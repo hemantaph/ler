@@ -1,14 +1,17 @@
+.. role:: ler-brand-name
+   :class: red ler-display-name
+
 .. rst-class:: ler-homepage
 
-Welcome to :red:`ler` documentation!
-=============================================
+Welcome to :ler-brand-name:`ler` documentation!
+===============================================
 
 .. image:: _static/lerlogo.png
    :width: 220px
    :align: center
    :alt: ler logo
 
-.. rubric:: :red:`ler` : :red_first:`LVK` (LIGO-Virgo-KAGRA) :red_first:`Event` (compact-binary mergers) :red_first:`Rate` calculator and simulator
+.. rubric:: :ler-brand-name:`ler` : :red_first:`LVK` (LIGO-Virgo-KAGRA) :red_first:`Event` (compact-binary mergers) :red_first:`Rate` calculator and simulator
    :class: ler-name
 
 .. container:: ler-metadata
@@ -21,11 +24,7 @@ Welcome to :red:`ler` documentation!
         <a class="ler-badge ler-badge-link" href="https://arxiv.org/abs/2407.07526" target="_blank" rel="noopener noreferrer">arXiv:2407.07526</a>
       </div>
 
-**ler** is a Python package that uses Monte Carlo simulations to generate unlensed
-and strongly lensed compact-binary gravitational-wave populations and estimate
-their detectable event rates. It samples compact-binary sources and lens
-galaxies, solves the lens equation for the individual images, and applies
-detector selection to obtain detectable populations and rates.
+``ler`` is a Python package that uses Monte Carlo simulations to generate populations of compact-binary gravitational-wave sources and estimate their detectable unlensed and strongly lensed event rates. It samples compact-binary sources and lens galaxies, applies strong-lensing selection, solves the lens equation to determine individual image properties, and accounts for detector selection effects to obtain detectable populations and event rates.
 
 .. raw:: html
 
@@ -46,7 +45,11 @@ detector selection to obtain detectable populations and rates.
    </p>
 
 
-.. rubric:: Strong lensing of gravitational waves from a binary black hole merger by a foreground galaxy
+.. raw:: html
+
+   <p style="text-align: center;">
+       <strong>Strong lensing of gravitational waves from a binary black hole merger by a foreground galaxy (schematic animation)</strong>
+   </p>
 
 .. raw:: html
 
@@ -61,9 +64,9 @@ detector selection to obtain detectable populations and rates.
    </div>
 
 
-Animation credits: `Hemanta <https://ler.hemantaph.com/#term-Lensing-of-gravitational-waves>`__ and
+Animation credits: `Hemanta Ph. <https://ler.hemantaph.com/#term-Lensing-of-gravitational-waves>`__ and
 `Xavier Garcia Sàbat <https://github.com/XxavierGarcia/gw-lensing-animation>`__.
-See `Xavier’s project <https://github.com/XxavierGarcia/gw-lensing-animation>`__ for a more detailed animation.
+See `Xavier’s project <https://xxaviergarcia.github.io/gw-lensing-animation/>`__ for a more detailed animation.
 
 Explore the documentation
 -------------------------
@@ -79,15 +82,16 @@ Explore the documentation
 
       .. raw:: html
 
-         <div class="ler-card-icon">
-           <svg viewBox="0 0 24 24" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="2"></rect><polyline points="7 9 11 12 7 15"></polyline><line x1="13" y1="15" x2="17" y2="15"></line></svg>
-         </div>
+         <p class="ler-card-heading">
+           <span class="ler-card-icon" aria-hidden="true">
+             <svg viewBox="0 0 24 24" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="2"></rect><polyline points="7 9 11 12 7 15"></polyline><line x1="13" y1="15" x2="17" y2="15"></line></svg>
+           </span>
+           <strong>Getting started</strong>
+         </p>
 
-      **Getting started**
+      Installation, environment setup, and your first simulation and rate calculation.
 
-      Installation, configuration, and your first rate calculation.
-
-      Installation →
+      Installation & quick start →
 
    .. grid-item-card::
       :link: tutorials
@@ -96,11 +100,12 @@ Explore the documentation
 
       .. raw:: html
 
-         <div class="ler-card-icon">
-           <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-         </div>
-
-      **Tutorials and examples**
+         <p class="ler-card-heading">
+           <span class="ler-card-icon" aria-hidden="true">
+             <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+           </span>
+           <strong>Tutorials and examples</strong>
+         </p>
 
       Practical notebooks for population simulation and rate estimation.
 
@@ -113,11 +118,12 @@ Explore the documentation
 
       .. raw:: html
 
-         <div class="ler-card-icon">
-           <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M18 4H6l6 8-6 8h12"></path></svg>
-         </div>
-
-      **Scientific framework**
+         <p class="ler-card-heading">
+           <span class="ler-card-icon" aria-hidden="true">
+             <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M18 4H6l6 8-6 8h12"></path></svg>
+           </span>
+           <strong>Scientific framework</strong>
+         </p>
 
       Mathematical formulations, astrophysical models, and assumptions.
 
@@ -130,11 +136,12 @@ Explore the documentation
 
       .. raw:: html
 
-         <div class="ler-card-icon">
-           <svg viewBox="0 0 24 24" stroke-width="1.75"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="14" y1="4" x2="10" y2="20"></line></svg>
-         </div>
-
-      **API reference**
+         <p class="ler-card-heading">
+           <span class="ler-card-icon" aria-hidden="true">
+             <svg viewBox="0 0 24 24" stroke-width="1.75"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="14" y1="4" x2="10" y2="20"></line></svg>
+           </span>
+           <strong>API reference</strong>
+         </p>
 
       Classes, functions, parameters, and return values.
 
@@ -145,7 +152,7 @@ Explore the documentation
 Quick start
 -----------
 
-Install ler from PyPI.
+Install ``ler`` from PyPI.
 
 .. code-block:: bash
 
@@ -158,7 +165,7 @@ population and calculate their detectable rates in mergers per observer year.
 
    from ler import LeR
 
-   ler = LeR(npool=4, event_type="BBH")
+   ler = LeR()
 
    # Simulate the two populations
    unlensed = ler.unlensed_cbc_statistics(size=100000, resume=False)
@@ -169,8 +176,7 @@ population and calculate their detectable rates in mergers per observer year.
    R_L, lensed_detected = ler.lensed_rate()
 
    # Detectable unlensed-to-lensed rate ratio
-   if R_L > 0:
-       ratio = ler.rate_ratio()
+   ratio = ler.rate_ratio()
 
 .. note::
 
@@ -203,10 +209,12 @@ Research applications
       .. raw:: html
 
          <div class="ler-app-item">
-           <div class="ler-card-icon">
-             <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M3 17l6-6 4 4 8-8"></path><polyline points="17 7 21 7 21 11"></polyline></svg>
-           </div>
-           <h3>GW detection forecasts</h3>
+           <h3 class="ler-card-heading">
+             <span class="ler-card-icon" aria-hidden="true">
+               <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M3 17l6-6 4 4 8-8"></path><polyline points="17 7 21 7 21 11"></polyline></svg>
+             </span>
+             <span>GW detection forecasts</span>
+           </h3>
            <p>Estimate how many compact-binary mergers current and future detector networks can observe.</p>
          </div>
 
@@ -215,10 +223,12 @@ Research applications
       .. raw:: html
 
          <div class="ler-app-item">
-           <div class="ler-card-icon">
-             <svg viewBox="0 0 24 24" stroke-width="1.75"><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M8.6 8.6L15.4 15.4"></path><circle cx="18" cy="6" r="2"></circle></svg>
-           </div>
-           <h3>GW lensing searches</h3>
+           <h3 class="ler-card-heading">
+             <span class="ler-card-icon" aria-hidden="true">
+               <svg viewBox="0 0 24 24" stroke-width="1.75"><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M8.6 8.6L15.4 15.4"></path><circle cx="18" cy="6" r="2"></circle></svg>
+             </span>
+             <span>GW lensing searches</span>
+           </h3>
            <p>Generate astrophysical distributions of magnifications and time delays for candidate lensing priors.</p>
          </div>
 
@@ -227,10 +237,12 @@ Research applications
       .. raw:: html
 
          <div class="ler-app-item">
-           <div class="ler-card-icon">
-             <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M3 3v18h18"></path><circle cx="9" cy="13" r="1.5"></circle><circle cx="14" cy="9" r="1.5"></circle><circle cx="18" cy="15" r="1.5"></circle></svg>
-           </div>
-           <h3>Population inference</h3>
+           <h3 class="ler-card-heading">
+             <span class="ler-card-icon" aria-hidden="true">
+               <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M3 3v18h18"></path><circle cx="9" cy="13" r="1.5"></circle><circle cx="14" cy="9" r="1.5"></circle><circle cx="18" cy="15" r="1.5"></circle></svg>
+             </span>
+             <span>Population inference</span>
+           </h3>
            <p>Use detection probabilities to construct <a href="examples/selection_function.html">selection functions for hierarchical Bayesian analyses</a>.</p>
          </div>
 
@@ -239,15 +251,17 @@ Research applications
       .. raw:: html
 
          <div class="ler-app-item">
-           <div class="ler-card-icon">
-             <svg viewBox="0 0 24 24" stroke-width="1.75"><circle cx="12" cy="5" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><path d="M10.8 7.2L7.2 15.8M13.2 7.2l3.6 8.6"></path></svg>
-           </div>
-           <h3>Multimessenger astronomy</h3>
+           <h3 class="ler-card-heading">
+             <span class="ler-card-icon" aria-hidden="true">
+               <svg viewBox="0 0 24 24" stroke-width="1.75"><circle cx="12" cy="5" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><path d="M10.8 7.2L7.2 15.8M13.2 7.2l3.6 8.6"></path></svg>
+             </span>
+             <span>Multimessenger astronomy</span>
+           </h3>
            <p>Adapt the detection criterion to study strongly lensed gamma-ray bursts and GW counterparts.</p>
          </div>
 
-Citing ler
-----------
+Citing ``ler``
+--------------
 
 Phurailatpam et al. (2026). *ler: LVK (LIGO-Virgo-KAGRA collaboration) event
 (compact-binary mergers) rate calculator and simulator*. Journal of Open Source
@@ -379,7 +393,7 @@ Background image: `JWST/NIRCam Cosmic Cliffs in the Carina Nebula <https://scien
             <img src="_static/Merger_rate_density_and_PDF_of_redshift.png" width="90%" alt="BBH Merger rate density">
              <div style="text-align:left; max-width:90%; margin: 0 auto;">
                <p style="font-size: 0.9em; font-family: Arial, sans-serif; line-height: 1.5em;">
-                  Figure showing the merger rate density of binary black hole (BBH) mergers as a function of redshift. <em>Source: <a href="analytical_formulation_unlensed.html">generated by the ler package.</a>.</em>
+                  Figure showing the merger rate density of binary black hole (BBH) mergers as a function of redshift. <em>Source: <a href="analytical_formulation_unlensed.html">generated by the <code>ler</code> package.</a>.</em>
                </p>
             </div>
             </div>
@@ -392,6 +406,7 @@ Background image: `JWST/NIRCam Cosmic Cliffs in the Carina Nebula <https://scien
    :caption: Contents:
 
    Installation
+
    Summary
    Simulation workflow <code_overview>
 
@@ -427,3 +442,8 @@ Background image: `JWST/NIRCam Cosmic Cliffs in the Carina Nebula <https://scien
    examples/LeR_advanced_sampling
    examples/LeR_model_uncertainty
    examples/selection_function
+
+.. toctree::
+   :hidden:
+
+   contributing

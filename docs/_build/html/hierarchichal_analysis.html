@@ -13,7 +13,7 @@
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
       <link rel="stylesheet" type="text/css" href="_static/scalefix.css?v=551ad726" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2fb3e785" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=120eca88" />
       <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7" />
 
@@ -53,7 +53,7 @@
   <div class="ler-topnav-inner">
     <div class="ler-brand">
       <img src="_static/lerlogo.png" alt="ler logo" class="ler-brand-logo" />
-      <a class="ler-brand-name" href="index.html">ler</a>
+      <a class="ler-brand-name ler-display-name" href="index.html">ler</a>
     </div>
 
     <button class="ler-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="ler-main-nav ler-nav-tools">
@@ -124,15 +124,15 @@
           
           <a href="autoapi/ler/index.html">Package overview</a>
           
-          <a href="autoapi/ler/rates/index.html">ler.rates</a>
+          <a href="autoapi/ler/rates/index.html"><code class="docutils literal notranslate">ler.rates</code></a>
           
-          <a href="autoapi/ler/gw_source_population/index.html">ler.gw_source_population</a>
+          <a href="autoapi/ler/gw_source_population/index.html"><code class="docutils literal notranslate">ler.gw_source_population</code></a>
           
-          <a href="autoapi/ler/lens_galaxy_population/index.html">ler.lens_galaxy_population</a>
+          <a href="autoapi/ler/lens_galaxy_population/index.html"><code class="docutils literal notranslate">ler.lens_galaxy_population</code></a>
           
-          <a href="autoapi/ler/image_properties/index.html">ler.image_properties</a>
+          <a href="autoapi/ler/image_properties/index.html"><code class="docutils literal notranslate">ler.image_properties</code></a>
           
-          <a href="autoapi/ler/utils/index.html">ler.utils</a>
+          <a href="autoapi/ler/utils/index.html"><code class="docutils literal notranslate">ler.utils</code></a>
           
         </div>
       </div>
@@ -300,7 +300,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            ler
+            <code class="docutils literal notranslate">ler</code>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -312,7 +312,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Installation.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Summary.html">Summary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="code_overview.html">Simulation workflow</a></li>
 </ul>
@@ -340,6 +340,9 @@
 <li class="toctree-l1"><a class="reference internal" href="examples/LeR_model_uncertainty.html">LeR model uncertainty example</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/selection_function.html">Selection Function</a></li>
 </ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+</ul>
 
         </div>
       </div>
@@ -347,7 +350,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980b9" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">ler</a>
+          <a href="index.html"><code class="docutils literal notranslate">ler</code></a>
       </nav>
 
       <div class="wy-nav-content">
@@ -355,7 +358,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">1) Event-level inference (Bilby PE): what <span class="math notranslate nohighlight">\(p_0(\theta\mid d)\)</span> means</li>
+      <li class="breadcrumb-item active">1) Event-level inference (<code class="docutils literal notranslate">Bilby</code> PE): what <span class="math notranslate nohighlight">\(p_0(\theta\mid d)\)</span> means</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/hierarchichal_analysis.md.txt" rel="nofollow"> View page source</a>
       </li>
@@ -369,11 +372,11 @@
 <blockquote>
 <div><p>infer the hyper-parameter <span class="math notranslate nohighlight">\(\tau\)</span> that controls the source redshift distribution <span class="math notranslate nohighlight">\(p(z_s\mid\tau)\)</span>, using multiple GW datasets <span class="math notranslate nohighlight">\(\{\vec d_i\}_{i=1}^{N}\)</span>, including the selection effect (i.e. conditioning on detection).</p>
 </div></blockquote>
-<p>The notation follows the note, where the subscript “0” means Bilby PE done with a simplified prior <span class="math notranslate nohighlight">\(p_0(\theta)\)</span>.</p>
+<p>The notation follows the note, where the subscript “0” means <code class="docutils literal notranslate">Bilby</code> PE done with a simplified prior <span class="math notranslate nohighlight">\(p_0(\theta)\)</span>.</p>
 <hr class="docutils" />
 <section id="event-level-inference-bilby-pe-what-p-0-theta-mid-d-means">
-<h1>1) Event-level inference (Bilby PE): what <span class="math notranslate nohighlight">\(p_0(\theta\mid d)\)</span> means<a class="headerlink" href="#event-level-inference-bilby-pe-what-p-0-theta-mid-d-means" title="Link to this heading"></a></h1>
-<p>For one event with data <span class="math notranslate nohighlight">\(\vec d\)</span>, Bilby returns posterior samples from</p>
+<h1>1) Event-level inference (<code class="docutils literal notranslate">Bilby</code> PE): what <span class="math notranslate nohighlight">\(p_0(\theta\mid d)\)</span> means<a class="headerlink" href="#event-level-inference-bilby-pe-what-p-0-theta-mid-d-means" title="Link to this heading"></a></h1>
+<p>For one event with data <span class="math notranslate nohighlight">\(\vec d\)</span>, <code class="docutils literal notranslate">Bilby</code> returns posterior samples from</p>
 <div class="math notranslate nohighlight">
 \[
 p_0(\theta \mid \vec d)
@@ -382,7 +385,7 @@ p_0(\theta \mid \vec d)
 <p>where</p>
 <ul class="simple">
 <li><p><span class="math notranslate nohighlight">\(\theta\)</span> = event parameters (masses, spins, distance or <span class="math notranslate nohighlight">\(z\)</span>, sky location, etc.)</p></li>
-<li><p><span class="math notranslate nohighlight">\(p_0(\theta)\)</span> = the Bilby sampling prior (simplified)</p></li>
+<li><p><span class="math notranslate nohighlight">\(p_0(\theta)\)</span> = the <code class="docutils literal notranslate">Bilby</code> sampling prior (simplified)</p></li>
 <li><p><span class="math notranslate nohighlight">\(p_0(\vec d)\)</span> = the evidence under that prior</p></li>
 </ul>
 <p>The evidence is</p>
@@ -479,8 +482,8 @@ p(\vec d_i \mid \tau, {\rm det}).
 <hr class="docutils" />
 </section>
 <section id="the-key-computational-trick-reuse-bilby-pe-samples">
-<h1>6) The key computational trick: reuse Bilby PE samples<a class="headerlink" href="#the-key-computational-trick-reuse-bilby-pe-samples" title="Link to this heading"></a></h1>
-<p>Bilby gives</p>
+<h1>6) The key computational trick: reuse <code class="docutils literal notranslate">Bilby</code> PE samples<a class="headerlink" href="#the-key-computational-trick-reuse-bilby-pe-samples" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate">Bilby</code> gives</p>
 <div class="math notranslate nohighlight">
 \[
 p_0(\theta \mid \vec d_i)=
@@ -519,7 +522,7 @@ p(\vec d_i \mid \tau, {\rm det})
 \frac{p(\theta\mid\tau)}{p_0(\theta)}
 \right\rangle_{\theta\sim p_0(\theta\mid \vec d_i)}.
 \]</div>
-<p>The Bilby evidences <span class="math notranslate nohighlight">\(p_0(\vec d_i)\)</span> drop out because they do not depend on <span class="math notranslate nohighlight">\(\tau\)</span>.</p>
+<p>The <code class="docutils literal notranslate">Bilby</code> evidences <span class="math notranslate nohighlight">\(p_0(\vec d_i)\)</span> drop out because they do not depend on <span class="math notranslate nohighlight">\(\tau\)</span>.</p>
 <hr class="docutils" />
 </section>
 <section id="special-case-redshift-only-hyper-inference">

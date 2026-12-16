@@ -13,7 +13,7 @@
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/scalefix.css?v=551ad726" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7f23763c" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=120eca88" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/dark.css?v=70edf1c7" />
 
@@ -53,7 +53,7 @@
   <div class="ler-topnav-inner">
     <div class="ler-brand">
       <img src="../../../../_static/lerlogo.png" alt="ler logo" class="ler-brand-logo" />
-      <a class="ler-brand-name" href="../../../../index.html">ler</a>
+      <a class="ler-brand-name ler-display-name" href="../../../../index.html">ler</a>
     </div>
 
     <button class="ler-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="ler-main-nav ler-nav-tools">
@@ -124,15 +124,15 @@
           
           <a href="../../index.html">Package overview</a>
           
-          <a href="../../rates/index.html">ler.rates</a>
+          <a href="../../rates/index.html"><code class="docutils literal notranslate">ler.rates</code></a>
           
-          <a href="../../gw_source_population/index.html">ler.gw_source_population</a>
+          <a href="../../gw_source_population/index.html"><code class="docutils literal notranslate">ler.gw_source_population</code></a>
           
-          <a href="../../lens_galaxy_population/index.html">ler.lens_galaxy_population</a>
+          <a href="../../lens_galaxy_population/index.html"><code class="docutils literal notranslate">ler.lens_galaxy_population</code></a>
           
-          <a href="../../image_properties/index.html">ler.image_properties</a>
+          <a href="../../image_properties/index.html"><code class="docutils literal notranslate">ler.image_properties</code></a>
           
-          <a href="../index.html">ler.utils</a>
+          <a href="../index.html"><code class="docutils literal notranslate">ler.utils</code></a>
           
         </div>
       </div>
@@ -300,7 +300,7 @@
           
           
           <a href="../../../../index.html" class="icon icon-home">
-            ler
+            <code class="docutils literal notranslate">ler</code>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -312,7 +312,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Installation.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../Summary.html">Summary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../code_overview.html">Simulation workflow</a></li>
 </ul>
@@ -354,6 +354,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/LeR_model_uncertainty.html">LeR model uncertainty example</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../examples/selection_function.html">Selection Function</a></li>
 </ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../contributing.html">Contributing</a></li>
+</ul>
 
         </div>
       </div>
@@ -361,7 +364,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980b9" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../../../index.html">ler</a>
+          <a href="../../../../index.html"><code class="docutils literal notranslate">ler</code></a>
       </nav>
 
       <div class="wy-nav-content">
@@ -382,7 +385,7 @@
              
   <section id="module-ler.utils.utils">
 <span id="ler-utils-utils"></span><h1><a class="reference internal" href="#module-ler.utils.utils" title="ler.utils.utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.utils.utils</span></code></a><a class="headerlink" href="#module-ler.utils.utils" title="Link to this heading"></a></h1>
-<p>This module contains helper routines for other modules in the ler package.</p>
+<p>This module contains helper routines for other modules in the <code class="docutils literal notranslate">ler</code> package.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
 <section id="classes">
@@ -390,7 +393,7 @@
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#ler.utils.utils.NumpyEncoder" title="ler.utils.utils.NumpyEncoder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NumpyEncoder</span></code></a></p></td>
-<td><p>Class for storing a numpy.ndarray or any nested-list composition as JSON file. This is required for dealing np.nan and np.inf.</p></td>
+<td><p>Class for storing a <code class="docutils literal notranslate">numpy.ndarray</code> or any nested-list composition as JSON file. This is required for dealing np.nan and np.inf.</p></td>
 </tr>
 </tbody>
 </table>
@@ -615,7 +618,7 @@
 <dt class="sig sig-object py" id="ler.utils.utils.NumpyEncoder">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ler.utils.utils.</span></span><span class="sig-name descname"><span class="pre">NumpyEncoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skipkeys</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ensure_ascii</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_circular</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_nan</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort_keys</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">separators</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/utils/utils.html#NumpyEncoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.utils.utils.NumpyEncoder" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">json.JSONEncoder</span></code></p>
-<p>Class for storing a numpy.ndarray or any nested-list composition as JSON file. This is required for dealing np.nan and np.inf.</p>
+<p>Class for storing a <code class="docutils literal notranslate">numpy.ndarray</code> or any nested-list composition as JSON file. This is required for dealing np.nan and np.inf.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
@@ -808,7 +811,7 @@ Default is None.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>x_sample</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>samples from the pdf.</p>
+<dt><strong>x_sample</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>samples from the pdf.</p>
 </dd>
 </dl>
 </dd>
@@ -840,7 +843,7 @@ Default is None.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>x_sample</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>samples from the pdf in the x-axis.</p>
+<dt><strong>x_sample</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>samples from the pdf in the x-axis.</p>
 </dd>
 </dl>
 </dd>
@@ -854,15 +857,15 @@ Default is None.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>x</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>x values.</p>
+<dt><strong>x</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>x values.</p>
 </dd>
-<dt><strong>y</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>y values.</p>
+<dt><strong>y</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>y values.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>c</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>spline coefficients.</p>
+<dt><strong>c</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>spline coefficients.</p>
 </dd>
 </dl>
 </dd>
@@ -876,15 +879,15 @@ Default is None.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>x</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>x values.</p>
+<dt><strong>x</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>x values.</p>
 </dd>
-<dt><strong>y</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>y values.</p>
+<dt><strong>y</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>y values.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>c</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>spline coefficients.</p>
+<dt><strong>c</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>spline coefficients.</p>
 </dd>
 </dl>
 </dd>
@@ -898,15 +901,15 @@ Default is None.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>x</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>x values.</p>
+<dt><strong>x</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>x values.</p>
 </dd>
-<dt><strong>y</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>y values.</p>
+<dt><strong>y</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>y values.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>c</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>spline coefficients.</p>
+<dt><strong>c</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>spline coefficients.</p>
 </dd>
 </dl>
 </dd>
@@ -920,15 +923,15 @@ Default is None.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>x</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>x values.</p>
+<dt><strong>x</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>x values.</p>
 </dd>
-<dt><strong>y</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>y values.</p>
+<dt><strong>y</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>y values.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>c</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>spline coefficients.</p>
+<dt><strong>c</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>spline coefficients.</p>
 </dd>
 </dl>
 </dd>
@@ -942,9 +945,9 @@ Default is None.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>x</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>x values.</p>
+<dt><strong>x</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>x values.</p>
 </dd>
-<dt><strong>conditioned_y</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>conditioned y values.</p>
+<dt><strong>conditioned_y</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>conditioned y values.</p>
 </dd>
 <dt><strong>pdf_func</strong><span class="classifier"><cite>function</cite></span></dt><dd><p>function to calculate the pdf of x given y.</p>
 </dd>
@@ -966,9 +969,9 @@ Default is None.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>x</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>x values.</p>
+<dt><strong>x</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>x values.</p>
 </dd>
-<dt><strong>conditioned_y</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>conditioned y values.</p>
+<dt><strong>conditioned_y</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>conditioned y values.</p>
 </dd>
 <dt><strong>pdf_func</strong><span class="classifier"><cite>function</cite></span></dt><dd><p>function to calculate the pdf of x given y.</p>
 </dd>
@@ -998,13 +1001,13 @@ Default is None.</p>
 </dd>
 <dt><strong>name</strong><span class="classifier"><cite>str</cite></span></dt><dd><p>name of the interpolator.</p>
 </dd>
-<dt><strong>x</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>x values.</p>
+<dt><strong>x</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>x values.</p>
 </dd>
 <dt><strong>pdf_func</strong><span class="classifier"><cite>function</cite></span></dt><dd><p>function to calculate the pdf of x given y.</p>
 </dd>
-<dt><strong>y</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>y values.</p>
+<dt><strong>y</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>y values.</p>
 </dd>
-<dt><strong>conditioned_y</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>conditioned y values.</p>
+<dt><strong>conditioned_y</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>conditioned y values.</p>
 </dd>
 <dt><strong>dimension</strong><span class="classifier"><cite>int</cite></span></dt><dd><p>dimension of the interpolator. Default is 1.</p>
 </dd>
@@ -1080,17 +1083,17 @@ Default is None.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>xnew</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>new x values.</p>
+<dt><strong>xnew</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>new x values.</p>
 </dd>
-<dt><strong>coefficients</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>coefficients of the cubic spline.</p>
+<dt><strong>coefficients</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>coefficients of the cubic spline.</p>
 </dd>
-<dt><strong>x</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>x values.</p>
+<dt><strong>x</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>x values.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>result</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>interpolated values.</p>
+<dt><strong>result</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>interpolated values.</p>
 </dd>
 </dl>
 </dd>
@@ -1106,9 +1109,9 @@ Default is None.</p>
 <dd class="field-odd"><dl>
 <dt><strong>xnew</strong><span class="classifier"><cite>float</cite></span></dt><dd><p>new x value.</p>
 </dd>
-<dt><strong>coefficients</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>coefficients of the cubic spline.</p>
+<dt><strong>coefficients</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>coefficients of the cubic spline.</p>
 </dd>
-<dt><strong>x</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>x values.</p>
+<dt><strong>x</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>x values.</p>
 </dd>
 </dl>
 </dd>
@@ -1128,19 +1131,19 @@ Default is None.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>xnew</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>new x values.</p>
+<dt><strong>xnew</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>new x values.</p>
 </dd>
 <dt><strong>norm_const</strong><span class="classifier"><cite>float</cite></span></dt><dd><p>normalization constant.</p>
 </dd>
-<dt><strong>coefficients</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>coefficients of the cubic spline.</p>
+<dt><strong>coefficients</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>coefficients of the cubic spline.</p>
 </dd>
-<dt><strong>x</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>x values.</p>
+<dt><strong>x</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>x values.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>result</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>interpolated values.</p>
+<dt><strong>result</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>interpolated values.</p>
 </dd>
 </dl>
 </dd>
@@ -1157,9 +1160,9 @@ This is a scalar function.</p>
 <dd class="field-odd"><dl>
 <dt><strong>x</strong><span class="classifier"><cite>float</cite></span></dt><dd><p>x value to find the corresponding y value.</p>
 </dd>
-<dt><strong>x_array</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>x-axis values of the known 4 points with x_array[1] &lt;= x &lt;= x_array[2].</p>
+<dt><strong>x_array</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>x-axis values of the known 4 points with x_array[1] &lt;= x &lt;= x_array[2].</p>
 </dd>
-<dt><strong>y_array</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>y-axis values of the known 4 points.</p>
+<dt><strong>y_array</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>y-axis values of the known 4 points.</p>
 </dd>
 </dl>
 </dd>
@@ -1179,21 +1182,21 @@ This is a scalar function.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>xnew_array</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>New x values at which to interpolate.</p>
+<dt><strong>xnew_array</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>New x values at which to interpolate.</p>
 </dd>
-<dt><strong>ynew_array</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>New y values (conditioned variable) at which to interpolate.</p>
+<dt><strong>ynew_array</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>New y values (conditioned variable) at which to interpolate.</p>
 </dd>
-<dt><strong>coefficients</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>Array of coefficients for the cubic spline interpolation.</p>
+<dt><strong>coefficients</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>Array of coefficients for the cubic spline interpolation.</p>
 </dd>
-<dt><strong>x</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>Array of x values for the coefficients.</p>
+<dt><strong>x</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>Array of x values for the coefficients.</p>
 </dd>
-<dt><strong>y</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>Array of y values (conditioned variable) for the coefficients.</p>
+<dt><strong>y</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>Array of y values (conditioned variable) for the coefficients.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>result</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>Interpolated values.</p>
+<dt><strong>result</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>Interpolated values.</p>
 </dd>
 </dl>
 </dd>
@@ -1207,23 +1210,23 @@ This is a scalar function.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>xnew_array</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>New x values at which to interpolate.</p>
+<dt><strong>xnew_array</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>New x values at which to interpolate.</p>
 </dd>
-<dt><strong>ynew_array</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>New y values (conditioned variable) at which to interpolate.</p>
+<dt><strong>ynew_array</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>New y values (conditioned variable) at which to interpolate.</p>
 </dd>
-<dt><strong>norm_array</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>Array of normalization constants for each y slice.</p>
+<dt><strong>norm_array</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>Array of normalization constants for each y slice.</p>
 </dd>
-<dt><strong>coefficients</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>Array of coefficients for the cubic spline interpolation.</p>
+<dt><strong>coefficients</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>Array of coefficients for the cubic spline interpolation.</p>
 </dd>
-<dt><strong>x</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>Array of x values for the coefficients.</p>
+<dt><strong>x</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>Array of x values for the coefficients.</p>
 </dd>
-<dt><strong>y</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>Array of y values (conditioned variable) for the coefficients.</p>
+<dt><strong>y</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>Array of y values (conditioned variable) for the coefficients.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>result</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>Interpolated PDF values (clipped to non-negative).</p>
+<dt><strong>result</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>Interpolated PDF values (clipped to non-negative).</p>
 </dd>
 </dl>
 </dd>
@@ -1241,11 +1244,11 @@ This is a scalar function.</p>
 </dd>
 <dt><strong>conditioned_y: `float`</strong></dt><dd><p>Conditioned y value.</p>
 </dd>
-<dt><strong>cdf2d: `numpy.ndarray`</strong></dt><dd><p>2D array of cdf values.</p>
+<dt><strong>cdf2d: `<code class="docutils literal notranslate">numpy.ndarray</code>`</strong></dt><dd><p>2D array of cdf values.</p>
 </dd>
-<dt><strong>x2d: `numpy.ndarray`</strong></dt><dd><p>2D array of x values.</p>
+<dt><strong>x2d: `<code class="docutils literal notranslate">numpy.ndarray</code>`</strong></dt><dd><p>2D array of x values.</p>
 </dd>
-<dt><strong>y1d: `numpy.ndarray`</strong></dt><dd><p>1D array of y values.</p>
+<dt><strong>y1d: `<code class="docutils literal notranslate">numpy.ndarray</code>`</strong></dt><dd><p>1D array of y values.</p>
 </dd>
 <dt><strong>trim: `bool`</strong></dt><dd><p>Whether to trim the CDF and x values. This trims leading zeros and trailing ones from the cdf.</p>
 </dd>
@@ -1253,7 +1256,7 @@ This is a scalar function.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>samples: <cite>numpy.ndarray</cite></dt><dd><p>Samples of the conditioned y.</p>
+<dt>samples: <cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></dt><dd><p>Samples of the conditioned y.</p>
 </dd>
 </dl>
 </dd>
@@ -1271,13 +1274,13 @@ This is a scalar function.</p>
 <dd class="field-odd"><dl>
 <dt><strong>size</strong><span class="classifier"><cite>int</cite></span></dt><dd><p>Number of samples to generate.</p>
 </dd>
-<dt><strong>conditioned_y</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>Conditioned y values (1D array of length size).</p>
+<dt><strong>conditioned_y</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>Conditioned y values (1D array of length size).</p>
 </dd>
-<dt><strong>cdf2d</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>2D array of CDF values (shape: len(y1d), len(x2d[0])).</p>
+<dt><strong>cdf2d</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>2D array of CDF values (shape: len(y1d), len(x2d[0])).</p>
 </dd>
-<dt><strong>x2d</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>2D array of x-axis points (shape: len(y1d), len(x2d[0])).</p>
+<dt><strong>x2d</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>2D array of x-axis points (shape: len(y1d), len(x2d[0])).</p>
 </dd>
-<dt><strong>y1d</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>1D array of y-axis conditioning points.</p>
+<dt><strong>y1d</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>1D array of y-axis conditioning points.</p>
 </dd>
 <dt><strong>trim</strong><span class="classifier"><cite>bool</cite>, optional</span></dt><dd><p>Whether to trim CDF leading zeros and trailing ones. Default is True.</p>
 </dd>
@@ -1285,7 +1288,7 @@ This is a scalar function.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>samples</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>Generated samples (1D array of length size).</p>
+<dt><strong>samples</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>Generated samples (1D array of length size).</p>
 </dd>
 </dl>
 </dd>
@@ -1301,15 +1304,15 @@ This is a scalar function.</p>
 <dd class="field-odd"><dl>
 <dt><strong>size</strong><span class="classifier"><cite>int</cite></span></dt><dd><p>number of samples.</p>
 </dd>
-<dt><strong>cdf</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>cdf values.</p>
+<dt><strong>cdf</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>cdf values.</p>
 </dd>
-<dt><strong>x</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>x values.</p>
+<dt><strong>x</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>x values.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>samples</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>samples from the cdf.</p>
+<dt><strong>samples</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>samples from the cdf.</p>
 </dd>
 </dl>
 </dd>
@@ -1325,9 +1328,9 @@ This is a scalar function.</p>
 <dd class="field-odd"><dl>
 <dt><strong>size</strong><span class="classifier"><cite>int</cite></span></dt><dd><p>number of samples.</p>
 </dd>
-<dt><strong>cdf</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>cdf values.</p>
+<dt><strong>cdf</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>cdf values.</p>
 </dd>
-<dt><strong>x</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>x values corresponding to the cdf.</p>
+<dt><strong>x</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>x values corresponding to the cdf.</p>
 </dd>
 <dt><strong>trim</strong><span class="classifier"><cite>bool</cite></span></dt><dd><p>Whether to trim leading zeros and trailing ones from the cdf.</p>
 </dd>
@@ -1335,7 +1338,7 @@ This is a scalar function.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>samples</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>samples from the cdf.</p>
+<dt><strong>samples</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>samples from the cdf.</p>
 </dd>
 </dl>
 </dd>
@@ -1349,17 +1352,17 @@ This is a scalar function.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>cdf</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>CDF values.</p>
+<dt><strong>cdf</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>CDF values.</p>
 </dd>
-<dt><strong>x</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>x values corresponding to the CDF values.</p>
+<dt><strong>x</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>x values corresponding to the CDF values.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>trimmed_cdf</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>Trimmed CDF values.</p>
+<dt><strong>trimmed_cdf</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>Trimmed CDF values.</p>
 </dd>
-<dt><strong>trimmed_x</strong><span class="classifier"><cite>numpy.ndarray</cite></span></dt><dd><p>x values corresponding to the trimmed CDF values.</p>
+<dt><strong>trimmed_x</strong><span class="classifier"><cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>x values corresponding to the trimmed CDF values.</p>
 </dd>
 </dl>
 </dd>
@@ -1373,7 +1376,7 @@ This is a scalar function.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>x</strong><span class="classifier"><cite>float</cite> or <cite>numpy.ndarray</cite></span></dt><dd><p>The value(s) at which to evaluate the PDF.</p>
+<dt><strong>x</strong><span class="classifier"><cite>float</cite> or <cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>The value(s) at which to evaluate the PDF.</p>
 </dd>
 <dt><strong>mean</strong><span class="classifier"><cite>float</cite>, optional</span></dt><dd><p>The mean of the normal distribution. Default is 0.</p>
 </dd>
@@ -1383,7 +1386,7 @@ This is a scalar function.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>pdf</strong><span class="classifier"><cite>float</cite> or <cite>numpy.ndarray</cite></span></dt><dd><p>The probability density function value(s) at x.</p>
+<dt><strong>pdf</strong><span class="classifier"><cite>float</cite> or <cite><code class="docutils literal notranslate">numpy.ndarray</code></cite></span></dt><dd><p>The probability density function value(s) at x.</p>
 </dd>
 </dl>
 </dd>
@@ -1455,7 +1458,7 @@ This is a scalar function.</p>
 <dt class="sig sig-object py" id="ler.utils.utils.get_pchip_spline_coeffs">
 <span class="sig-prename descclassname"><span class="pre">ler.utils.utils.</span></span><span class="sig-name descname"><span class="pre">get_pchip_spline_coeffs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/ler/utils/utils.html#get_pchip_spline_coeffs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ler.utils.utils.get_pchip_spline_coeffs" title="Link to this definition"></a></dt>
 <dd><p>Computes the PCHIP cubic spline coefficients for 1D arrays x and y.
-Returns a (4, N-1) array matching SciPy’s PchipInterpolator(x, y).c</p>
+Returns a (4, N-1) array matching <code class="docutils literal notranslate">SciPy</code>’s PchipInterpolator(x, y).c</p>
 </dd></dl>
 
 <dl class="py function">
@@ -1529,7 +1532,7 @@ Returns a (4, N-1) array matching SciPy’s PchipInterpolator(x, y).c</p>
 <p>For each key in common (or the keys you pass), the samples are compared
 with <code class="docutils literal notranslate"><span class="pre">scipy.stats.ks_2samp</span></code>. The KS test is non-parametric: it does not
 assume a parametric form for the parent distribution(s).</p>
-<p>The reported statistic <code class="docutils literal notranslate"><span class="pre">D</span></code> (SciPy’s <code class="docutils literal notranslate"><span class="pre">statistic</span></code>) is the maximum absolute
+<p>The reported statistic <code class="docutils literal notranslate"><span class="pre">D</span></code> (<code class="docutils literal notranslate">SciPy</code>’s <code class="docutils literal notranslate"><span class="pre">statistic</span></code>) is the maximum absolute
 gap between the two empirical cumulative distribution functions. It ranges
 from 0 to 1. Smaller <code class="docutils literal notranslate"><span class="pre">D</span></code> means the two empirical CDFs track each other
 more closely; under the null hypothesis that both samples are i.i.d. draws
@@ -1540,14 +1543,14 @@ appropriate for your science question.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>lens_param1, lens_param2</strong><span class="classifier">dict</span></dt><dd><p>Dicts like the output of <cite>ler.sample_lens_parameters</cite>, mapping parameter
+<dt><strong>lens_param1, lens_param2</strong><span class="classifier">dict</span></dt><dd><p>Dicts like the output of <cite><code class="docutils literal notranslate">ler.sample_lens_parameters</code></cite>, mapping parameter
 names -&gt; array-like samples.</p>
 </dd>
 <dt><strong>keys</strong><span class="classifier">iterable[str] | None</span></dt><dd><p>Which keys to test. If None, uses the intersection of keys.</p>
 </dd>
-<dt><strong>alternative</strong><span class="classifier">str</span></dt><dd><p>Passed to <cite>scipy.stats.ks_2samp</cite>.</p>
+<dt><strong>alternative</strong><span class="classifier">str</span></dt><dd><p>Passed to <cite><code class="docutils literal notranslate">scipy.stats.ks_2samp</code></cite>.</p>
 </dd>
-<dt><strong>mode</strong><span class="classifier">str</span></dt><dd><p>Passed to <cite>scipy.stats.ks_2samp</cite>.</p>
+<dt><strong>mode</strong><span class="classifier">str</span></dt><dd><p>Passed to <cite><code class="docutils literal notranslate">scipy.stats.ks_2samp</code></cite>.</p>
 </dd>
 <dt><strong>nan_policy</strong><span class="classifier">{‘omit’,’propagate’}</span></dt><dd><p>If ‘omit’, drops non-finite values before testing.</p>
 </dd>
