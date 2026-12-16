@@ -1,6 +1,6 @@
 .. rst-class:: ler-homepage
 
-Welcome to :red:`ler`'s documentation!
+Welcome to :red:`ler` documentation!
 =============================================
 
 .. image:: _static/lerlogo.png
