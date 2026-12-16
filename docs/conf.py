@@ -18,6 +18,7 @@
 # -- Project information -----------------------------------
 import os
 import sys
+import hashlib
 from pathlib import Path
 
 try:
@@ -151,7 +152,12 @@ html_theme_options = {
 
 # -- Plausible support
 ENABLE_PLAUSIBLE = os.environ.get("READTHEDOCS_VERSION_TYPE", "") in ["branch", "tag"]
-html_context = {"enable_plausible": ENABLE_PLAUSIBLE}
+html_context = {
+    "enable_plausible": ENABLE_PLAUSIBLE,
+    "ler_refinements_version": hashlib.sha256(
+        (Path(__file__).parent / "_static" / "ler-refinements.css").read_bytes()
+    ).hexdigest()[:12],
+}
 
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,

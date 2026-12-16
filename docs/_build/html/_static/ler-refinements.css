@@ -159,11 +159,12 @@ html[data-theme="dark"] .ler-homepage img.ler-results-figure,
 
 .ler-results-zoom { display: none; }
 
-@media (max-width: 880px) {
-  /* Size the photograph to the screen independently of the article length. */
+/* Viewport-sized background on phones and touchscreen tablets. */
+@media (max-width: 880px), (pointer: coarse) {
   .wy-nav-content-wrap {
     isolation: isolate;
     background-image: none;
+    background-attachment: scroll;
   }
   .wy-nav-content-wrap::before {
     content: "";
@@ -174,6 +175,9 @@ html[data-theme="dark"] .ler-homepage img.ler-results-figure,
     background: linear-gradient(var(--ler-page-overlay), var(--ler-page-overlay)),
                 url("jwst-cosmic-cliffs.jpg") center / cover no-repeat;
   }
+}
+
+@media (max-width: 880px) {
   .ler-results-viewport {
     width: 100%;
     overflow-x: auto;
@@ -196,17 +200,6 @@ html[data-theme="dark"] .ler-homepage img.ler-results-figure,
     color: var(--astropy-text);
     font: inherit;
     cursor: zoom-in;
-  }
-}
-@media (max-width: 880px) and (orientation: portrait) {
-  .wy-nav-content-wrap::before {
-    inset: auto;
-    top: 50%;
-    left: 50%;
-    width: 100vh;
-    width: 100dvh;
-    height: 100vw;
-    transform: translate(-50%, -50%) rotate(90deg);
   }
 }
 

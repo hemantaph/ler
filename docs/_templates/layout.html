@@ -2,7 +2,7 @@
 
 {% block extrahead %}
   {{ super() }}
-  <link rel="stylesheet" href="{{ pathto('_static/ler-refinements.css', 1) }}" type="text/css" />
+  <link rel="stylesheet" href="{{ pathto('_static/ler-refinements.css', 1) }}?v={{ ler_refinements_version }}" type="text/css" />
   <noscript><style>
     .ler-nav-toggle { display: none !important; }
     .ler-topnav { position: static; }
