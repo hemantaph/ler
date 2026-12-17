@@ -137,7 +137,7 @@ Save the following code as ``simulation.py``:
              print("\n")
              print(f"Unlensed rate: {R_U:.4f} events/year")
              print(f"Lensed rate: {R_L:.4f} events/year")
-             print(f"Unlensed-to-Lensed rate ratio: {R_U/R_L:.4f} events/year")
+             print(f"Unlensed-to-Lensed rate ratio: {R_U/R_L:.4f}")
 
 
          if __name__ == "__main__":
@@ -195,6 +195,53 @@ Run the script from your project directory:
       .. code-block:: bash
 
          python simulation.py
+
+Simulation outputs
+==================
+
+By default, ``ler`` stores the simulation results in the
+``ler_data/`` directory and numerical interpolators in the
+``interpolator_json/`` directory.
+
+.. tab-set::
+
+   .. tab-item:: LeR
+
+      .. list-table::
+         :header-rows: 1
+         :widths: 50 50
+
+         * - File
+           - Contents
+         * - ``ler_params.json``
+           - Simulation settings and calculated event rates.
+         * - ``unlensed_param.json``
+           - Simulated unlensed population.
+         * - ``unlensed_param_detectable.json``
+           - Detectable unlensed population.
+         * - ``lensed_param.json``
+           - Simulated strongly lensed population.
+         * - ``lensed_param_detectable.json``
+           - Detectable strongly lensed population.
+
+   .. tab-item:: GWRATES
+
+      .. list-table::
+         :header-rows: 1
+         :widths: 50 50
+
+         * - File
+           - Contents
+         * - ``gwrates_params.json``
+           - Simulation settings and calculated event rate.
+         * - ``gw_param.json``
+           - Simulated GW population.
+         * - ``gw_param_detectable.json``
+           - Detectable GW population.
+
+The output and interpolator directories can be specified using
+``ler_directory`` and ``interpolator_directory``, respectively,
+when initialising either class.
 
 .. note::
 

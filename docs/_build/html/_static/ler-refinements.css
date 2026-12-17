@@ -5,6 +5,10 @@
   --ler-nav-height: 46px;
   --ler-glass-blur: 3px;
 }
+.rst-content code.docutils.literal,
+html[data-theme="dark"] .rst-content code.docutils.literal {
+  color: var(--astropy-orange) !important;
+}
 html { scroll-padding-top: 62px; }
 
 /* Compact navigation. */
@@ -72,7 +76,7 @@ html[data-theme="dark"] .rst-content .rst-footer-buttons .btn {
   background: linear-gradient(to bottom right, rgba(255,255,255,.10), rgba(255,255,255,.035)) !important;
 }
 .ler-homepage .sd-btn-primary {
-  background: linear-gradient(to bottom right, var(--astropy-orange), var(--astropy-orange-hover)) !important;
+  background: linear-gradient(to bottom right, var(--astropy-orange), color-mix(in srgb, var(--astropy-orange) 88%, var(--astropy-navy))) !important;
 }
 .ler-homepage .sd-btn-primary:hover {
   background: linear-gradient(to bottom right, var(--astropy-orange-hover), color-mix(in srgb, var(--astropy-orange-hover) 87%, var(--astropy-navy))) !important;
@@ -83,7 +87,7 @@ html[data-theme="dark"] .rst-content .rst-footer-buttons .btn {
 html[data-theme="dark"] .ler-homepage .sd-btn-outline-secondary:hover,
 .rst-content .rst-footer-buttons .btn:hover,
 html[data-theme="dark"] .rst-content .rst-footer-buttons .btn:hover {
-  background: linear-gradient(to bottom right, rgba(249,108,42,.70), rgba(232,89,12,.60)) !important;
+  background: linear-gradient(to bottom right, rgba(235, 141, 76,.70), rgba(235, 141, 76,.60)) !important;
 }
 
 /* Code blocks remain Liquid Glass, with the original syntax colours and
