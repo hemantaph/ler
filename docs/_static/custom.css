@@ -31,7 +31,7 @@ html[data-theme="dark"] {
   width: 100% !important;
   --ler-page-overlay: rgb(255 255 255 / 84%);
   background-image: linear-gradient(var(--ler-page-overlay), var(--ler-page-overlay)),
-                    url("jwst-cosmic-cliffs.jpg");
+                    url("jwst_lensing_image.jpg");
   background-position: center;
   background-size: cover;
   background-attachment: fixed;

@@ -72,15 +72,17 @@ html[data-theme="dark"] .ler-dropdown {
 
 .ler-homepage {
   --ler-surface-gradient: linear-gradient(to bottom right,
-    color-mix(in srgb, var(--ler-cyan) 20%, white),
-    rgb(255 255 255 / 66%) 52%,
-    color-mix(in srgb, var(--astropy-orange-light) 10%, white));
+    color-mix(in srgb, var(--ler-cyan) 30%, rgb(255 255 255 / 66%)) 0%,
+    rgb(255 255 255 / 66%) 24%,
+    rgb(255 255 255 / 66%) 76%,
+    color-mix(in srgb, var(--astropy-orange-light) 18%, rgb(255 255 255 / 66%)) 100%);
 }
 html[data-theme="dark"] .ler-homepage {
   --ler-surface-gradient: linear-gradient(to bottom right,
-    color-mix(in srgb, var(--ler-cyan) 10%, var(--astropy-navy-dark)),
-    var(--astropy-navy-dark) 52%,
-    color-mix(in srgb, var(--astropy-orange) 9%, var(--astropy-navy-dark)));
+    color-mix(in srgb, var(--ler-cyan) 16%, rgb(21 26 36 / 78%)) 0%,
+    rgb(21 26 36 / 78%) 24%,
+    rgb(21 26 36 / 78%) 76%,
+    color-mix(in srgb, var(--astropy-orange) 14%, rgb(21 26 36 / 78%)) 100%);
 }
 .ler-homepage .ler-explore-card,
 .ler-homepage .ler-badge,
@@ -100,13 +102,18 @@ html[data-theme="dark"] .rst-content .rst-footer-buttons .btn {
 .ler-homepage .sd-btn-primary:hover {
   background: linear-gradient(to bottom right, var(--astropy-orange-hover), color-mix(in srgb, var(--astropy-orange-hover) 87%, var(--astropy-navy))) !important;
 }
-.ler-homepage .sd-btn-outline-secondary:hover {
-  background: linear-gradient(to bottom right, rgba(34,41,56,.70), rgba(21,26,36,.60)) !important;
+html .rst-content :is(.sd-btn-outline-secondary, .ler-badge-link, .rst-footer-buttons .btn):hover,
+html[data-theme="dark"] .rst-content :is(.sd-btn-outline-secondary, .ler-badge-link, .rst-footer-buttons .btn):hover {
+  background: var(--ler-surface-gradient, linear-gradient(rgb(235 141 76 / 12%), rgb(235 141 76 / 5%))) !important;
+  color: #EB8D4C !important;
+  border-color: #EB8D4C !important;
 }
-html[data-theme="dark"] .ler-homepage .sd-btn-outline-secondary:hover,
-.rst-content .rst-footer-buttons .btn:hover,
-html[data-theme="dark"] .rst-content .rst-footer-buttons .btn:hover {
-  background: linear-gradient(to bottom right, rgba(235, 141, 76,.70), rgba(235, 141, 76,.60)) !important;
+html .rst-content :is(.sd-btn, .ler-badge-link, .rst-footer-buttons .btn):hover,
+html[data-theme="dark"] .rst-content :is(.sd-btn, .ler-badge-link, .rst-footer-buttons .btn):hover {
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 40%),
+              0 0 0 1px rgb(235 141 76 / 20%),
+              0 4px 18px rgb(235 141 76 / 32%),
+              0 0 28px rgb(235 141 76 / 18%) !important;
 }
 
 /* Code blocks remain Liquid Glass, with the original syntax colours and
@@ -196,7 +203,7 @@ html[data-theme="dark"] .ler-homepage img.ler-results-figure,
     z-index: -1;
     pointer-events: none;
     background: linear-gradient(var(--ler-page-overlay), var(--ler-page-overlay)),
-                url("jwst-cosmic-cliffs.jpg") center / cover no-repeat;
+                url("jwst_lensing_image.jpg") center / cover no-repeat;
   }
 }
 

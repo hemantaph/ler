@@ -346,7 +346,11 @@ Chris Van Den Broeck, Otto Akseli Hannuksela, Neha Singh, and David Keitel.
      </a>
    </p>
 
-Background image: `JWST/NIRCam Cosmic Cliffs in the Carina Nebula <https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/>`_ (NASA, ESA, CSA, STScI).
+Background image [#jwst-background]_.
+
+.. [#jwst-background] `A glimpse of the distant past — Abell S1063 <https://esawebb.org/images/potm2505a/>`_.
+   Credit: ESA/Webb, NASA & CSA, H. Atek, M. Zamani (ESA/Webb).
+   Acknowledgement: R. Endsley.
 
 .. _glossary:
 
