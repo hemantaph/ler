@@ -72,17 +72,17 @@ html[data-theme="dark"] .ler-dropdown {
 
 .ler-homepage {
   --ler-surface-gradient: linear-gradient(to bottom right,
-    color-mix(in srgb, var(--ler-cyan) 30%, rgb(255 255 255 / 66%)) 0%,
-    rgb(255 255 255 / 66%) 24%,
-    rgb(255 255 255 / 66%) 76%,
-    color-mix(in srgb, var(--astropy-orange-light) 18%, rgb(255 255 255 / 66%)) 100%);
+    color-mix(in srgb, var(--ler-cyan) 30%, rgb(255 255 255 / 48%)) 0%,
+    rgb(255 255 255 / 48%) 24%,
+    rgb(255 255 255 / 48%) 76%,
+    color-mix(in srgb, var(--astropy-orange-light) 18%, rgb(255 255 255 / 48%)) 100%);
 }
 html[data-theme="dark"] .ler-homepage {
   --ler-surface-gradient: linear-gradient(to bottom right,
-    color-mix(in srgb, var(--ler-cyan) 16%, rgb(21 26 36 / 78%)) 0%,
-    rgb(21 26 36 / 78%) 24%,
-    rgb(21 26 36 / 78%) 76%,
-    color-mix(in srgb, var(--astropy-orange) 14%, rgb(21 26 36 / 78%)) 100%);
+    color-mix(in srgb, var(--ler-cyan) 16%, rgb(21 26 36 / 60%)) 0%,
+    rgb(21 26 36 / 60%) 24%,
+    rgb(21 26 36 / 60%) 76%,
+    color-mix(in srgb, var(--astropy-orange) 14%, rgb(21 26 36 / 60%)) 100%);
 }
 .ler-homepage .ler-explore-card,
 .ler-homepage .ler-badge,
@@ -97,10 +97,10 @@ html[data-theme="dark"] .rst-content .rst-footer-buttons .btn {
   background: linear-gradient(to bottom right, rgba(255,255,255,.10), rgba(255,255,255,.035)) !important;
 }
 .ler-homepage .sd-btn-primary {
-  background: linear-gradient(to bottom right, var(--astropy-orange), color-mix(in srgb, var(--astropy-orange) 88%, var(--astropy-navy))) !important;
+  background: linear-gradient(to bottom right, rgb(235 141 76 / 82%), color-mix(in srgb, rgb(235 141 76 / 82%) 88%, rgb(34 41 56 / 82%))) !important;
 }
 .ler-homepage .sd-btn-primary:hover {
-  background: linear-gradient(to bottom right, var(--astropy-orange-hover), color-mix(in srgb, var(--astropy-orange-hover) 87%, var(--astropy-navy))) !important;
+  background: linear-gradient(to bottom right, rgb(235 141 76 / 88%), color-mix(in srgb, rgb(235 141 76 / 88%) 87%, rgb(34 41 56 / 88%))) !important;
 }
 html .rst-content :is(.sd-btn-outline-secondary, .ler-badge-link, .rst-footer-buttons .btn):hover,
 html[data-theme="dark"] .rst-content :is(.sd-btn-outline-secondary, .ler-badge-link, .rst-footer-buttons .btn):hover {
@@ -127,6 +127,20 @@ html[data-theme="dark"] .rst-content div[class^="highlight"] pre {
 .rst-content .admonition,
 .rst-content details.sd-dropdown {
   background: linear-gradient(to bottom right, rgba(255,255,255,.24), rgba(255,255,255,.09)) !important;
+}
+.rst-content details.sd-dropdown {
+  overflow: hidden;
+  padding: 0;
+}
+.rst-content details.sd-dropdown > summary.sd-card-header {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: .85rem 1.2rem;
+}
+.rst-content details.sd-dropdown > summary.sd-card-header:focus-visible {
+  outline: 2px solid var(--astropy-orange);
+  outline-offset: -3px;
 }
 html[data-theme="dark"] .rst-content .admonition,
 html[data-theme="dark"] .rst-content details.sd-dropdown {
@@ -171,7 +185,10 @@ html[data-theme="dark"] .ler-homepage img.ler-results-figure,
   .ler-dropdown a:hover, html[data-theme="dark"] .ler-dropdown a:hover { background: rgba(255,255,255,.08); color: var(--astropy-orange-light) !important; }
   .ler-nav-search input[type="text"], .ler-nav-search input[type="text"]:focus { width: 100%; }
   .wy-nav-content-wrap { padding: calc(48px + .75rem) .5rem 2rem; }
-  .wy-nav-content-wrap .wy-nav-content { padding: 1rem .75rem !important; }
+  .wy-nav-content-wrap .wy-nav-content,
+  html[data-theme="dark"] .wy-nav-content-wrap .wy-nav-content {
+    padding: 1rem .75rem !important;
+  }
 }
 
 /* Reduce spacing below the navigation bar on all pages */
@@ -203,7 +220,7 @@ html[data-theme="dark"] .ler-homepage img.ler-results-figure,
     z-index: -1;
     pointer-events: none;
     background: linear-gradient(var(--ler-page-overlay), var(--ler-page-overlay)),
-                url("jwst_lensing_image.jpg") center / cover no-repeat;
+                url("jwst_lensing_image.jpeg") center / cover no-repeat;
   }
 }
 

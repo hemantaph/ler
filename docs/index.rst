@@ -348,9 +348,10 @@ Chris Van Den Broeck, Otto Akseli Hannuksela, Neha Singh, and David Keitel.
 
 Background image [#jwst-background]_.
 
-.. [#jwst-background] `A glimpse of the distant past — Abell S1063 <https://esawebb.org/images/potm2505a/>`_.
-   Credit: ESA/Webb, NASA & CSA, H. Atek, M. Zamani (ESA/Webb).
-   Acknowledgement: R. Endsley.
+.. [#jwst-background] `Webb’s First Deep Field (NIRCam) <https://esawebb.org/images/weic2209a/>`_
+   shows distant galaxies magnified and distorted into arcs by gravitational lensing
+   from the foreground galaxy cluster SMACS 0723.
+   Credit: NASA, ESA, CSA, and STScI.
 
 .. _glossary:
 
