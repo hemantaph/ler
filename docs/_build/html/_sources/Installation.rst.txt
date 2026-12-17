@@ -137,7 +137,7 @@ Save the following code as ``simulation.py``:
              print("\n")
              print(f"Unlensed rate: {R_U:.4f} events/year")
              print(f"Lensed rate: {R_L:.4f} events/year")
-             print(f"Unlensed-to-Lensed rate ratio: {R_U/R_L:.4f} events/year")
+             print(f"Unlensed-to-Lensed rate ratio: {R_U/R_L:.4f}")
 
 
          if __name__ == "__main__":
@@ -196,48 +196,48 @@ Run the script from your project directory:
 
          python simulation.py
 
-.. note::
+Simulation outputs
+==================
 
-   The first execution may take longer due to numerical
-   initialisation and JIT compilation. Simulation results are
-   stored in the ``ler_data`` directory by default.
+By default, ``ler`` stores the simulation results in the
+``ler_data/`` directory and numerical interpolators in the
+``interpolator_json/`` directory.
 
-   The small sample size in this example is intended to demonstrate
-   the workflow rather than produce a statistically converged
-   rate estimate.
+.. tab-set::
 
+   .. tab-item:: LeR
 
-Basic configuration
-===================
+      .. list-table::
+         :header-rows: 1
+         :widths: 50 50
 
-The simulation can be configured through the arguments of the
-``LeR`` class and its methods.
+         * - File
+           - Contents
+         * - ``ler_params.json``
+           - Simulation settings and calculated event rates.
+         * - ``unlensed_param.json``
+           - Simulated unlensed population.
+         * - ``unlensed_param_detectable.json``
+           - Detectable unlensed population.
+         * - ``lensed_param.json``
+           - Simulated strongly lensed population.
+         * - ``lensed_param_detectable.json``
+           - Detectable strongly lensed population.
 
-.. list-table::
-   :header-rows: 1
-   :widths: 25 75
+   .. tab-item:: GWRATES
 
-   * - Parameter
-     - Description
-   * - ``npool``
-     - Number of worker processes.
-   * - ``event_type``
-     - Compact-binary population (BBH, BNS or NSBH).
-   * - ``z_min``, ``z_max``
-     - Source redshift range.
-   * - ``size``
-     - Number of Monte Carlo samples.
-   * - ``batch_size``
-     - Number of samples generated per batch.
-   * - ``lens_type``
-     - Gravitational lens population model.
-   * - ``ler_directory``
-     - Directory for simulation outputs.
+      .. list-table::
+         :header-rows: 1
+         :widths: 50 50
 
-Further configuration includes source population models,
-cosmology, lens population models, detector networks and
-detection criteria. These are covered in the tutorials.
-
+         * - File
+           - Contents
+         * - ``gwrates_params.json``
+           - Simulation settings and calculated event rate.
+         * - ``gw_param.json``
+           - Simulated GW population.
+         * - ``gw_param_detectable.json``
+           - Detectable GW population.
 
 Next steps
 ==========
@@ -267,24 +267,44 @@ Multiprocessing
 
 When running ler as a Python script, place the simulation
 inside a function and use the ``if __name__ == "__main__":``
-guard, as demonstrated above.
-
-This is particularly important on platforms that use
-the spawn multiprocessing start method.
+guard, as demonstrated above. This is particularly important on platforms that use the spawn multiprocessing start method.
 
 Dependency installation
 -----------------------
 
-If you encounter dependency installation issues, particularly
-on ARM64 architectures such as Apple Silicon, consider
-using a Conda environment.
+Both uv and pip automatically install the dependencies
+required by ``ler``.
 
-For Numba-related installation issues, Numba can also be
-installed through conda-forge:
+In environments with pre-installed scientific Python packages
+(e.g. Google Colab), older versions of dependencies such as
+NumPy may be retained. If compatibility issues arise, try
+upgrading NumPy and ler together.
 
-.. code-block:: bash
+.. tab-set::
 
-   conda install -c conda-forge numba
+   .. tab-item:: uv (project)
+
+      .. code-block:: bash
+
+         uv add --upgrade numpy ler
+         uv pip check
+
+   .. tab-item:: uv (virtual environment)
+
+      .. code-block:: bash
+
+         uv pip install --upgrade numpy ler
+         uv pip check
+
+   .. tab-item:: pip
+
+      .. code-block:: bash
+
+         python -m pip install --upgrade numpy ler
+         python -m pip check
+
+Using a fresh virtual environment is recommended to avoid
+conflicts with existing packages.
 
 If the problem persists, report it through the
 `GitHub issue tracker <https://github.com/hemantaph/ler/issues>`_.

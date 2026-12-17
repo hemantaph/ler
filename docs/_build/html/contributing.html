@@ -32,9 +32,10 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Extending ler" href="extending_ler.html" />
     <link rel="prev" title="Selection Function" href="examples/selection_function.html" />
    
-  <link rel="stylesheet" href="_static/ler-refinements.css?v=98f334ca4a95" type="text/css" />
+  <link rel="stylesheet" href="_static/ler-refinements.css?v=1d5ff62d1c6a" type="text/css" />
   <noscript><style>
     .ler-nav-toggle { display: none !important; }
     .ler-topnav { position: static; }
@@ -341,15 +342,21 @@
 </ul>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Contributing</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#development-setup">Development setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#development-setup">Development setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#fork-and-clone">Fork and clone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#python-environment">Python environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#recreating-a-reference-environment">Recreating a reference environment</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#making-changes">Making changes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#running-tests">Running tests</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#code-quality">Code quality</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#building-the-documentation">Building the documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#testing-and-documentation">Testing and documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#submitting-a-pull-request">Submitting a pull request</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#reporting-issues-and-seeking-support">Reporting issues and seeking support</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#community-guidelines">Community guidelines</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#citing-ler">Citing <code class="docutils literal notranslate">ler</code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#keeping-your-fork-up-to-date">Keeping your fork up to date</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reporting-issues-and-citation">Reporting issues and citation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#extending-ler">Extending <code class="docutils literal notranslate">ler</code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="extending_ler.html">Extending <code class="docutils literal notranslate">ler</code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -380,37 +387,42 @@
              
   <section id="contributing">
 <span id="id1"></span><h1>Contributing<a class="headerlink" href="#contributing" title="Link to this heading"></a></h1>
-<p>Contributions to <code class="docutils literal notranslate"><span class="pre">ler</span></code> are welcome. These include bug fixes, documentation
-improvements, examples, tests, new scientific models and performance
-improvements. For substantial changes, please open a GitHub issue first to
-discuss the scope and avoid duplicated work.</p>
+<p>Contributions to <code class="docutils literal notranslate"><span class="pre">ler</span></code> are welcome, including bug fixes, documentation,
+examples, tests, scientific models, numerical algorithms and new modules.
+For substantial changes, open a <a class="reference external" href="https://github.com/hemantaph/ler/issues">GitHub issue</a> first to discuss the proposed work.</p>
 <section id="development-setup">
 <h2>Development setup<a class="headerlink" href="#development-setup" title="Link to this heading"></a></h2>
+<section id="fork-and-clone">
+<h3>Fork and clone<a class="headerlink" href="#fork-and-clone" title="Link to this heading"></a></h3>
 <p>Fork the <a class="reference external" href="https://github.com/hemantaph/ler"><code class="docutils literal notranslate">ler</code> repository</a> on GitHub,
-clone your fork and create a branch for your changes. Replace
-<code class="docutils literal notranslate"><span class="pre">YOUR_USERNAME</span></code> with your GitHub username.</p>
+then clone your fork. Replace <code class="docutils literal notranslate"><span class="pre">YOUR_USERNAME</span></code> with your GitHub username.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/YOUR_USERNAME/ler.git
 <span class="nb">cd</span><span class="w"> </span>ler
-git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>my-change
+git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>upstream<span class="w"> </span>https://github.com/hemantaph/ler.git
+git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull<span class="w"> </span>--ff-only<span class="w"> </span>upstream<span class="w"> </span>main
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>my-change
 </pre></div>
 </div>
+<p>Here, <code class="docutils literal notranslate"><span class="pre">origin</span></code> is your fork and <code class="docutils literal notranslate"><span class="pre">upstream</span></code> is the original repository.
+Use a separate, descriptively named branch for each contribution.</p>
+</section>
+<section id="python-environment">
+<h3>Python environment<a class="headerlink" href="#python-environment" title="Link to this heading"></a></h3>
 <p>Python 3.10 or later is required (Python 3.11 is recommended).</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-0">
 uv (recommended)</label><div class="sd-tab-content docutils">
 <p>Install <a class="reference external" href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>
-if it is not already installed. From the repository root:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.11<span class="w"> </span>--extra<span class="w"> </span>dev
+if necessary, then run from the repository root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.11<span class="w"> </span>--extra<span class="w"> </span>dev<span class="w"> </span>--extra<span class="w"> </span>docs
 </pre></div>
 </div>
-<p>This creates a virtual environment and installs <code class="docutils literal notranslate"><span class="pre">ler</span></code> in editable
-mode along with its development dependencies.</p>
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-1">
 pip</label><div class="sd-tab-content docutils">
-<p>Create and activate a Python or Conda environment.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-2">
@@ -429,137 +441,146 @@ conda<span class="w"> </span>activate<span class="w"> </span>ler-dev
 </div>
 </div>
 </div>
-<p>Install <code class="docutils literal notranslate"><span class="pre">ler</span></code> in editable mode with its development dependencies:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev]&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev,docs]&quot;</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p>Editable installation allows changes to the source code to take effect without
-reinstalling the package after each edit.</p>
+<p>Both approaches install <code class="docutils literal notranslate"><span class="pre">ler</span></code> in editable mode, so source-code changes
+are available without reinstalling the package after each edit.</p>
 </section>
-<section id="making-changes">
-<h2>Making changes<a class="headerlink" href="#making-changes" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>Keep changes focused on the issue being addressed.</p></li>
-<li><p>Follow the existing code style and naming conventions.</p></li>
-<li><p>Document new or modified public functions, including parameters, return
-values and relevant units.</p></li>
-<li><p>For scientific or numerical changes, explain the assumptions, cite relevant
-references where appropriate, and include validation against analytical
-results, published results or established numerical calculations as applicable.</p></li>
-<li><p>Add or update tests and documentation when behaviour changes.</p></li>
-</ul>
-</section>
-<section id="running-tests">
-<h2>Running tests<a class="headerlink" href="#running-tests" title="Link to this heading"></a></h2>
-<p>Run the test suite from the repository root before submitting a pull request.</p>
+<section id="recreating-a-reference-environment">
+<h3>Recreating a reference environment<a class="headerlink" href="#recreating-a-reference-environment" title="Link to this heading"></a></h3>
+<p>The repository also provides <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">environment.yml</span></code>
+for developers who prefer pip or Conda. These are snapshots of an environment
+exported on macOS on 17 December 2026, rather than the minimum requirements
+of <code class="docutils literal notranslate"><span class="pre">ler</span></code>. For routine development, use the installation methods above.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-4">
-uv</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>--tb<span class="o">=</span>short
+requirements.txt (pip)</label><div class="sd-tab-content docutils">
+<p>In a fresh Python 3.11 environment, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev,docs]&quot;</span>
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>check
 </pre></div>
 </div>
+<p>If the exported file contains a local <code class="docutils literal notranslate"><span class="pre">file://</span></code> reference for
+<code class="docutils literal notranslate"><span class="pre">packaging</span></code>, replace that entry with <code class="docutils literal notranslate"><span class="pre">packaging==26.4</span></code> before
+installation.</p>
 </div>
 <input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-5">
-pip</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>--tb<span class="o">=</span>short
+environment.yml (Conda)</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>ler-dev<span class="w"> </span>-f<span class="w"> </span>environment.yml
+conda<span class="w"> </span>activate<span class="w"> </span>ler-dev
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev,docs]&quot;</span>
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>check
 </pre></div>
 </div>
+<p>The exported Conda environment includes macOS-specific build identifiers
+and may not resolve on other operating systems or architectures. Use
+the standard development setup above if this occurs.</p>
 </div>
 </div>
-<p>For changes affecting computationally intensive numerical routines, also run
-the slow tests by adding the <code class="docutils literal notranslate"><span class="pre">--run-slow</span></code> option. These tests are skipped
-in the default test run.</p>
+<p>Both snapshots include a released version of <code class="docutils literal notranslate"><span class="pre">ler</span></code>. The subsequent
+editable installation ensures that development uses the local source code.
+Installing the development and documentation extras may change some of the
+pinned dependencies. <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> remains the authoritative package
+dependency specification, and <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> is used for uv-based environments.</p>
 </section>
-<section id="code-quality">
-<h2>Code quality<a class="headerlink" href="#code-quality" title="Link to this heading"></a></h2>
-<p>The development dependencies include Ruff for linting and formatting.
-Check your changes before submitting them:</p>
+</section>
+<section id="making-changes">
+<h2>Making changes<a class="headerlink" href="#making-changes" title="Link to this heading"></a></h2>
+<p>Keep changes focused, follow existing naming and <code class="docutils literal notranslate">NumPy</code>-style docstring
+conventions, and update tests and documentation when behaviour changes.
+Avoid unrelated formatting changes or changing scientific defaults without
+a documented justification.</p>
+<p>For new scientific models, functions, algorithms or modules, see
+<a class="reference internal" href="extending_ler.html"><span class="doc">Extending <code class="docutils literal notranslate">ler</code></span></a> for the package architecture, model interfaces,
+<code class="docutils literal notranslate">Numba</code> acceleration, interpolation and scientific validation guidelines.</p>
+</section>
+<section id="testing-and-documentation">
+<h2>Testing and documentation<a class="headerlink" href="#testing-and-documentation" title="Link to this heading"></a></h2>
+<p>Run the relevant tests and check your changes before submitting a pull
+request. From the repository root:</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-6" name="sd-tab-set-3" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-6">
 uv</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>.
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>--tb<span class="o">=</span>short
+uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>.
 uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>format<span class="w"> </span>--check<span class="w"> </span>.
+uv<span class="w"> </span>run<span class="w"> </span>sphinx-build<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs<span class="w"> </span>docs/_build/html
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-7" name="sd-tab-set-3" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-7">
 pip</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>.
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>--tb<span class="o">=</span>short
+python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>.
 python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>format<span class="w"> </span>--check<span class="w"> </span>.
-</pre></div>
-</div>
-</div>
-</div>
-<p>Avoid unrelated formatting changes in a pull request.</p>
-</section>
-<section id="building-the-documentation">
-<h2>Building the documentation<a class="headerlink" href="#building-the-documentation" title="Link to this heading"></a></h2>
-<p>The documentation is built with Sphinx. Source files and example notebooks
-are located in the <code class="docutils literal notranslate"><span class="pre">docs/</span></code> directory. Install the documentation dependencies
-and build the HTML pages from the repository root.</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-8" name="sd-tab-set-4" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-8">
-uv</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync<span class="w"> </span>--extra<span class="w"> </span>dev<span class="w"> </span>--extra<span class="w"> </span>docs
-uv<span class="w"> </span>run<span class="w"> </span>sphinx-build<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs<span class="w"> </span>docs/_build/html
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-9" name="sd-tab-set-4" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-9">
-pip</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev,docs]&quot;</span>
 python<span class="w"> </span>-m<span class="w"> </span>sphinx<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs<span class="w"> </span>docs/_build/html
 </pre></div>
 </div>
 </div>
 </div>
-<p>Open <code class="docutils literal notranslate"><span class="pre">docs/_build/html/index.html</span></code> in a web browser to inspect the result.</p>
+<p>Add <code class="docutils literal notranslate"><span class="pre">--run-slow</span></code> to the pytest command when changing computationally
+intensive numerical routines. Inspect <code class="docutils literal notranslate"><span class="pre">docs/_build/html/index.html</span></code>
+after documentation changes.</p>
 </section>
 <section id="submitting-a-pull-request">
 <h2>Submitting a pull request<a class="headerlink" href="#submitting-a-pull-request" title="Link to this heading"></a></h2>
-<p>Commit and push your changes to your fork:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>-p
+<p>Review, commit and push your changes to your fork:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status
+git<span class="w"> </span>diff
+git<span class="w"> </span>add<span class="w"> </span>-p
+git<span class="w"> </span>diff<span class="w"> </span>--cached
 git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Describe the change&quot;</span>
 git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>my-change
 </pre></div>
 </div>
-<p>Open a pull request against the main branch of the
-<a class="reference external" href="https://github.com/hemantaph/ler"><code class="docutils literal notranslate">ler</code> repository</a>. Describe the problem,
-the proposed solution, and the tests or scientific validation performed.
-Link the relevant issue, if one exists.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">path/to/new_file.py</span></code> to stage new files before committing.
+On GitHub, open <strong>Compare &amp; pull request</strong> and select <code class="docutils literal notranslate"><span class="pre">hemantaph/ler:main</span></code>
+as the base and your fork’s development branch as the head. Describe the
+change, tests, scientific validation and relevant issue, then create the
+pull request. Review feedback can be addressed by committing and pushing
+additional changes to the same branch; the pull request updates automatically.</p>
 </section>
-<section id="reporting-issues-and-seeking-support">
-<h2>Reporting issues and seeking support<a class="headerlink" href="#reporting-issues-and-seeking-support" title="Link to this heading"></a></h2>
-<p>Use the <a class="reference external" href="https://github.com/hemantaph/ler/issues">GitHub issue tracker</a> for
-bug reports, feature requests and questions. Before opening an issue, check the
-existing issues and <a class="reference internal" href="tutorials.html"><span class="doc">Tutorials and Examples</span></a>.</p>
-<p>When reporting a problem, include the following where applicable:</p>
-<ul class="simple">
-<li><p>The installed <code class="docutils literal notranslate"><span class="pre">ler</span></code> version, Python version and operating system.</p></li>
-<li><p>A minimal reproducible example and the full error traceback.</p></li>
-<li><p>Relevant input files, simulation settings and random seeds.</p></li>
-<li><p>For unexpected scientific results, the assumed models, expected behaviour
-and relevant references.</p></li>
-</ul>
+<section id="keeping-your-fork-up-to-date">
+<h2>Keeping your fork up to date<a class="headerlink" href="#keeping-your-fork-up-to-date" title="Link to this heading"></a></h2>
+<p>Before starting another contribution, synchronise your local main branch
+and fork:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull<span class="w"> </span>--ff-only<span class="w"> </span>upstream<span class="w"> </span>main
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
+</pre></div>
+</div>
+<p>If necessary, update an existing development branch with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">fetch</span> <span class="pre">upstream</span></code>
+followed by <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">merge</span> <span class="pre">upstream/main</span></code> while on that branch. Resolve any
+conflicts, stage the resolved files, complete the merge and rerun tests
+before pushing. Commit or stash local changes before switching branches.
+See the <a class="reference external" href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks">GitHub guide to working with forks</a>
+for more details.</p>
 </section>
-<section id="community-guidelines">
-<h2>Community guidelines<a class="headerlink" href="#community-guidelines" title="Link to this heading"></a></h2>
-<p>Please be respectful and constructive in project discussions. Contributions
-from people with different backgrounds and experience levels are welcome.
-Harassment, personal attacks and exclusionary behaviour are not acceptable.</p>
+<section id="reporting-issues-and-citation">
+<h2>Reporting issues and citation<a class="headerlink" href="#reporting-issues-and-citation" title="Link to this heading"></a></h2>
+<p>Use the <a class="reference external" href="https://github.com/hemantaph/ler/issues">issue tracker</a> for bugs,
+feature requests and questions. Include the <code class="docutils literal notranslate">ler</code> version, Python version,
+operating system, minimal reproducible example, traceback and relevant
+scientific assumptions or references. Please be respectful and constructive
+in project discussions. If you use <code class="docutils literal notranslate"><span class="pre">ler</span></code> in research, cite the software
+as described in the <a class="reference external" href="https://github.com/hemantaph/ler">project repository</a>.</p>
 </section>
-<section id="citing-ler">
-<h2>Citing <code class="docutils literal notranslate">ler</code><a class="headerlink" href="#citing-ler" title="Link to this heading"></a></h2>
-<p>If you use <code class="docutils literal notranslate"><span class="pre">ler</span></code> in your research, please cite the software as described
-in the <a class="reference external" href="https://github.com/hemantaph/ler">project repository</a>.</p>
+<section id="extending-ler">
+<h2>Extending <code class="docutils literal notranslate">ler</code><a class="headerlink" href="#extending-ler" title="Link to this heading"></a></h2>
+<p>For developers interested in adding new scientific models,
+functions, algorithms or modules, see <a class="reference internal" href="extending_ler.html"><span class="doc">Extending <code class="docutils literal notranslate">ler</code></span></a>.
+This guide covers the package architecture, model integration,
+interpolation, sampling and <code class="docutils literal notranslate">Numba</code>-based numerical acceleration.</p>
+<div class="toctree-wrapper compound">
+</div>
 </section>
 </section>
 
@@ -568,6 +589,7 @@ in the <a class="reference external" href="https://github.com/hemantaph/ler">pro
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="examples/selection_function.html" class="btn btn-neutral float-left" title="Selection Function" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="extending_ler.html" class="btn btn-neutral float-right" title="Extending ler" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

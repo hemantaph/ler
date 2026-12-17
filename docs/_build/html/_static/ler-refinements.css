@@ -9,6 +9,25 @@
 html[data-theme="dark"] .rst-content code.docutils.literal {
   color: var(--astropy-orange) !important;
 }
+/* Draw footer chevrons directly to avoid malformed icon-font glyphs. */
+.rst-footer-buttons .fa-arrow-circle-left::before,
+.rst-footer-buttons .fa-arrow-circle-right::before {
+  content: "" !important;
+  display: inline-block;
+  width: .45em;
+  height: .45em;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  vertical-align: .08em;
+}
+.rst-footer-buttons .fa-arrow-circle-left::before {
+  transform: rotate(-135deg);
+  margin-right: .2em;
+}
+.rst-footer-buttons .fa-arrow-circle-right::before {
+  transform: rotate(45deg);
+  margin-left: .2em;
+}
 html { scroll-padding-top: 62px; }
 
 /* Compact navigation. */
@@ -218,4 +237,15 @@ html[data-theme="dark"] .ler-homepage img.ler-results-figure,
 .ler-explore-card .ler-card-heading .ler-card-icon {
     margin: 0;
     flex-shrink: 0;
+}
+
+/* Reduce spacing between animation and credits */
+.ler-lensing-banner {
+    margin-bottom: 0.4rem !important;
+}
+
+.rst-content .ler-animation-credits {
+    margin-top: 0 !important;
+    font-size: 0.8rem;
+    line-height: 1.5;
 }

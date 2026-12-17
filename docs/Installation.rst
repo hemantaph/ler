@@ -239,53 +239,6 @@ By default, ``ler`` stores the simulation results in the
          * - ``gw_param_detectable.json``
            - Detectable GW population.
 
-The output and interpolator directories can be specified using
-``ler_directory`` and ``interpolator_directory``, respectively,
-when initialising either class.
-
-.. note::
-
-   The first execution may take longer due to numerical
-   initialisation and JIT compilation. Simulation results are
-   stored in the ``ler_data`` directory by default.
-
-   The small sample size in this example is intended to demonstrate
-   the workflow rather than produce a statistically converged
-   rate estimate.
-
-
-Basic configuration
-===================
-
-The simulation can be configured through the arguments of the
-``LeR`` class and its methods.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 25 75
-
-   * - Parameter
-     - Description
-   * - ``npool``
-     - Number of worker processes.
-   * - ``event_type``
-     - Compact-binary population (BBH, BNS or NSBH).
-   * - ``z_min``, ``z_max``
-     - Source redshift range.
-   * - ``size``
-     - Number of Monte Carlo samples.
-   * - ``batch_size``
-     - Number of samples generated per batch.
-   * - ``lens_type``
-     - Gravitational lens population model.
-   * - ``ler_directory``
-     - Directory for simulation outputs.
-
-Further configuration includes source population models,
-cosmology, lens population models, detector networks and
-detection criteria. These are covered in the tutorials.
-
-
 Next steps
 ==========
 
@@ -314,24 +267,44 @@ Multiprocessing
 
 When running ler as a Python script, place the simulation
 inside a function and use the ``if __name__ == "__main__":``
-guard, as demonstrated above.
-
-This is particularly important on platforms that use
-the spawn multiprocessing start method.
+guard, as demonstrated above. This is particularly important on platforms that use the spawn multiprocessing start method.
 
 Dependency installation
 -----------------------
 
-If you encounter dependency installation issues, particularly
-on ARM64 architectures such as Apple Silicon, consider
-using a Conda environment.
+Both uv and pip automatically install the dependencies
+required by ``ler``.
 
-For Numba-related installation issues, Numba can also be
-installed through conda-forge:
+In environments with pre-installed scientific Python packages
+(e.g. Google Colab), older versions of dependencies such as
+NumPy may be retained. If compatibility issues arise, try
+upgrading NumPy and ler together.
 
-.. code-block:: bash
+.. tab-set::
 
-   conda install -c conda-forge numba
+   .. tab-item:: uv (project)
+
+      .. code-block:: bash
+
+         uv add --upgrade numpy ler
+         uv pip check
+
+   .. tab-item:: uv (virtual environment)
+
+      .. code-block:: bash
+
+         uv pip install --upgrade numpy ler
+         uv pip check
+
+   .. tab-item:: pip
+
+      .. code-block:: bash
+
+         python -m pip install --upgrade numpy ler
+         python -m pip check
+
+Using a fresh virtual environment is recommended to avoid
+conflicts with existing packages.
 
 If the problem persists, report it through the
 `GitHub issue tracker <https://github.com/hemantaph/ler/issues>`_.

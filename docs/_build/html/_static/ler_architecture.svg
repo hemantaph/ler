@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 846" role="img" aria-labelledby="title desc">
+<title id="title">LeR code architecture</title>
+<desc id="desc">Public interfaces use population classes, which connect to scientific model functions and numerical utilities.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#75818a" stroke-width="1.4"/></marker></defs>
+<g stroke="#75818a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M480 150V216" marker-end="url(#arrow)"/><path d="M480 445V478H245V514" marker-end="url(#arrow)"/><path d="M480 478H715V514" marker-end="url(#arrow)"/></g>
+<rect x="20" y="12" width="920" height="138" rx="19" fill="#faece5" stroke="#e99a76" stroke-width="2.5"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#222938"><text x="480.0" y="57" font-size="29" font-weight="700">Public interfaces</text>
+<text x="480.0" y="97" font-size="23">LeR · GWRATES</text>
+</g>
+<rect x="20" y="220" width="920" height="225" rx="19" fill="#eef6fa" stroke="#9bb3c2" stroke-width="2.5"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#222938"><text x="480.0" y="265" font-size="29" font-weight="700">Population and interface classes</text>
+<text x="480.0" y="305" font-size="23">CBCSourceRedshiftDistribution</text>
+<text x="480.0" y="342" font-size="23">CBCSourceParameterDistribution</text>
+<text x="480.0" y="379" font-size="23">LensGalaxyParameterDistribution</text>
+<text x="480.0" y="416" font-size="23">OpticalDepth · ImageProperties</text>
+</g>
+<rect x="20" y="518" width="450" height="310" rx="19" fill="#e8f5f2" stroke="#78c9b9" stroke-width="2.5"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#222938"><text x="245.0" y="563" font-size="25" font-weight="700">Scientific model functions</text>
+<text x="245.0" y="603" font-size="23">Merger-rate density</text>
+<text x="245.0" y="640" font-size="23">Mass and spin distributions</text>
+<text x="245.0" y="677" font-size="23">Lens galaxy distributions</text>
+<text x="245.0" y="714" font-size="23">Lensing cross-sections</text>
+<text x="245.0" y="751" font-size="23">Image solvers</text>
+</g>
+<rect x="490" y="518" width="450" height="310" rx="19" fill="#f0f5fa" stroke="#9bb3c2" stroke-width="2.5"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#222938"><text x="715.0" y="563" font-size="25" font-weight="700">Numerical utilities</text>
+<text x="715.0" y="603" font-size="23">FunctionConditioning</text>
+<text x="715.0" y="640" font-size="23">Interpolation coefficients</text>
+<text x="715.0" y="677" font-size="23">PDF normalisation</text>
+<text x="715.0" y="714" font-size="23">CDF and random sampling</text>
+<text x="715.0" y="751" font-size="23">Numba acceleration</text>
+</g>
+</svg>

@@ -1,0 +1,641 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extending ler &mdash; ler 1.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/scalefix.css?v=551ad726" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=3ec66868" />
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=baaebd52"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Contributing" href="contributing.html" />
+   
+  <link rel="stylesheet" href="_static/ler-refinements.css?v=1d5ff62d1c6a" type="text/css" />
+  <noscript><style>
+    .ler-nav-toggle { display: none !important; }
+    .ler-topnav { position: static; }
+    .ler-topnav-inner { height: auto; flex-wrap: wrap; padding-block: .5rem; }
+    .ler-topnav .ler-nav, .ler-topnav .ler-topnav-right { display: flex; flex-wrap: wrap; }
+    .ler-has-dropdown:focus-within > .ler-dropdown,
+    .ler-has-dropdown:hover > .ler-dropdown { display: block; }
+    .wy-nav-content-wrap { padding-top: 1rem; }
+  </style></noscript>
+
+</head>
+
+<body class="wy-body-for-nav">
+<header class="ler-topnav" role="banner">
+  <div class="ler-topnav-inner">
+    <div class="ler-brand">
+      <img src="_static/lerlogo.png" alt="ler logo" class="ler-brand-logo" />
+      <a class="ler-brand-name ler-display-name" href="index.html">ler</a>
+    </div>
+
+    <button class="ler-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="ler-main-nav ler-nav-tools">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="ler-nav" id="ler-main-nav" aria-label="Main navigation">
+      
+      
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-expanded="false" aria-controls="ler-dropdown-0">
+          Get Started <span class="ler-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="ler-dropdown" id="ler-dropdown-0">
+          
+          <a href="Installation.html">Installation</a>
+          
+          <a href="Summary.html">Summary</a>
+          
+          <a href="code_overview.html">Simulation workflow</a>
+          
+        </div>
+      </div>
+      
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-expanded="false" aria-controls="ler-dropdown-1">
+          Formulation <span class="ler-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="ler-dropdown" id="ler-dropdown-1">
+          
+          <a href="analytical_formulation_unlensed.html">Unlensed event rates</a>
+          
+          <a href="analytical_formulation_lensed.html">Strongly lensed event rates</a>
+          
+          <a href="results.html">Results</a>
+          
+        </div>
+      </div>
+      
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-expanded="false" aria-controls="ler-dropdown-2">
+          Examples <span class="ler-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="ler-dropdown" id="ler-dropdown-2">
+          
+          <a href="tutorials.html">All tutorials &amp; examples</a>
+          
+          <a href="examples/LeR_short_examples.html">LeR Short Example</a>
+          
+          <a href="examples/GWRATES_complete_examples.html">GWRATES Complete Example</a>
+          
+          <a href="examples/LeR_custom_functions.html">Custom Functions</a>
+          
+          <a href="examples/LeR_advanced_sampling.html">Advanced Sampling</a>
+          
+          <a href="examples/LeR_model_uncertainty.html">Model Uncertainty</a>
+          
+          <a href="examples/selection_function.html">Selection Function</a>
+          
+        </div>
+      </div>
+      
+      <div class="ler-nav-item ler-has-dropdown">
+        <button type="button" class="ler-nav-link" aria-expanded="false" aria-controls="ler-dropdown-3">
+          API <span class="ler-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="ler-dropdown" id="ler-dropdown-3">
+          
+          <a href="autoapi/ler/index.html">Package overview</a>
+          
+          <a href="autoapi/ler/rates/index.html"><code class="docutils literal notranslate">ler.rates</code></a>
+          
+          <a href="autoapi/ler/gw_source_population/index.html"><code class="docutils literal notranslate">ler.gw_source_population</code></a>
+          
+          <a href="autoapi/ler/lens_galaxy_population/index.html"><code class="docutils literal notranslate">ler.lens_galaxy_population</code></a>
+          
+          <a href="autoapi/ler/image_properties/index.html"><code class="docutils literal notranslate">ler.image_properties</code></a>
+          
+          <a href="autoapi/ler/utils/index.html"><code class="docutils literal notranslate">ler.utils</code></a>
+          
+        </div>
+      </div>
+      
+    </nav>
+
+    <div class="ler-topnav-right" id="ler-nav-tools">
+      <form class="ler-nav-search" action="search.html" method="get" role="search">
+        <input type="text" name="q" placeholder="Search docs..." aria-label="Search docs" />
+        <input type="hidden" name="check_keywords" value="yes" />
+        <input type="hidden" name="area" value="default" />
+      </form>
+      <a class="ler-github-link" href="https://github.com/hemantaph/ler" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub">
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.23 1.89.87 2.35.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.15 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Remove the automatic Sphinx image link from the homepage logo only.
+    document.querySelectorAll('.ler-homepage a.image-reference > img[alt="ler logo"]').forEach(function (logo) {
+      var link = logo.parentElement;
+      link.replaceWith(logo);
+    });
+    var header = document.querySelector(".ler-topnav");
+    if (!header) return;
+    var toggle = header.querySelector(".ler-nav-toggle");
+    var triggers = Array.from(header.querySelectorAll(".ler-has-dropdown > .ler-nav-link"));
+    var mobile = window.matchMedia("(max-width: 1050px)");
+    header.querySelector(".ler-nav").id = "ler-main-nav";
+    header.querySelector(".ler-topnav-right").id = "ler-nav-tools";
+    toggle.setAttribute("aria-controls", "ler-main-nav ler-nav-tools");
+
+    function setDropdown(btn, open) {
+      btn.closest(".ler-has-dropdown").classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    }
+    function closeDropdowns(except) {
+      triggers.forEach(function (btn) {
+        if (btn !== except) setDropdown(btn, false);
+      });
+    }
+    function setMobile(open) {
+      header.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      if (!open) closeDropdowns();
+    }
+    toggle.addEventListener("click", function () {
+      setMobile(!header.classList.contains("is-open"));
+    });
+    triggers.forEach(function (btn, i) {
+      var menu = btn.nextElementSibling;
+      menu.id = "ler-dropdown-" + i;
+      btn.setAttribute("aria-controls", menu.id);
+      // A disclosure of ordinary links, not an ARIA application menu.
+      btn.removeAttribute("aria-haspopup");
+      btn.addEventListener("click", function () {
+        var open = btn.getAttribute("aria-expanded") !== "true";
+        closeDropdowns(btn);
+        setDropdown(btn, open);
+      });
+    });
+    document.addEventListener("click", function (event) {
+      if (!header.contains(event.target)) setMobile(false);
+      else if (!event.target.closest(".ler-has-dropdown") && !toggle.contains(event.target)) closeDropdowns();
+    });
+    header.addEventListener("focusout", function (event) {
+      if (event.relatedTarget && !header.contains(event.relatedTarget)) setMobile(false);
+      else if (event.relatedTarget) {
+        triggers.forEach(function (btn) {
+          if (!btn.closest(".ler-has-dropdown").contains(event.relatedTarget)) setDropdown(btn, false);
+        });
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      var open = triggers.find(function (btn) { return btn.getAttribute("aria-expanded") === "true"; });
+      if (open) {
+        event.preventDefault();
+        closeDropdowns();
+        open.focus();
+      } else if (mobile.matches && header.classList.contains("is-open")) {
+        event.preventDefault();
+        setMobile(false);
+        toggle.focus();
+      }
+    });
+    function resetNav() {
+      // Do not strand focus in a menu that becomes hidden at the breakpoint.
+      var active = document.activeElement;
+      var wasInHeader = header.contains(active);
+      var item = active.closest(".ler-has-dropdown");
+      setMobile(false);
+      if (wasInHeader && mobile.matches && !active.closest(".ler-brand")) toggle.focus();
+      else if (wasInHeader && item) item.querySelector(".ler-nav-link").focus();
+      else if (wasInHeader && active === toggle) header.querySelector(".ler-brand-name").focus();
+    }
+    if (mobile.addEventListener) mobile.addEventListener("change", resetNav);
+    else if (mobile.addListener) mobile.addListener(resetNav);
+
+    // Keep the existing theme extension; give its icon-only button a name.
+    function labelThemeButton() {
+      var button = document.getElementById("themeSwitcher");
+      if (!button) return false;
+      button.setAttribute("aria-label", "Dark mode");
+      button.setAttribute("aria-pressed", String(document.documentElement.getAttribute("data-theme") === "dark"));
+      return true;
+    }
+    if (!labelThemeButton()) {
+      var observer = new MutationObserver(function () {
+        if (labelThemeButton()) observer.disconnect();
+      });
+      observer.observe(document.body, {childList: true});
+    }
+    new MutationObserver(labelThemeButton).observe(document.documentElement, {
+      attributes: true, attributeFilter: ["data-theme"]
+    });
+    document.querySelectorAll('.rst-content a[href^="http"]').forEach(function (link) {
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
+    });
+    var resultsImage = document.querySelector("img.ler-results-figure");
+    if (resultsImage) {
+      var imageLink = resultsImage.closest("a");
+      var viewport = document.createElement("div");
+      viewport.className = "ler-results-viewport";
+      viewport.id = "ler-results-viewport";
+      imageLink.before(viewport);
+      viewport.appendChild(imageLink);
+      var zoom = document.createElement("button");
+      zoom.type = "button";
+      zoom.className = "ler-results-zoom";
+      zoom.textContent = "Enlarge figure";
+      zoom.setAttribute("aria-controls", viewport.id);
+      viewport.before(zoom);
+      zoom.addEventListener("click", function () {
+        var enlarged = viewport.classList.toggle("is-enlarged");
+        zoom.textContent = enlarged ? "Fit to width" : "Enlarge figure";
+        viewport.scrollLeft = 0;
+      });
+    }
+    var versionEls = document.querySelectorAll(".ler-pypi-version");
+    if (versionEls.length) {
+      versionEls.forEach(function (el) { el.textContent = "1.0.3"; });
+      fetch("https://pypi.org/pypi/ler/json")
+        .then(function (resp) { return resp.ok ? resp.json() : null; })
+        .then(function (data) {
+          if (data && data.info && data.info.version) {
+            versionEls.forEach(function (el) { el.textContent = data.info.version; });
+          }
+        })
+        .catch(function () {});
+    }
+  });
+</script>
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980b9" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            <code class="docutils literal notranslate">ler</code>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Installation.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Summary.html">Summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="code_overview.html">Simulation workflow</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analytical formulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="analytical_formulation_unlensed.html">Unlensed event rates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analytical_formulation_lensed.html">Strongly lensed event rates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="results.html">Results</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/rates/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.rates</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/gw_source_population/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.gw_source_population</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/lens_galaxy_population/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.lens_galaxy_population</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/image_properties/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.image_properties</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/utils/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.utils</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorials.html">Tutorials and Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/LeR_short_examples.html">LeR Short Example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/GWRATES_complete_examples.html">GWRATES complete example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/LeR_custom_functions.html">LeR with Custom Functions and Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/LeR_advanced_sampling.html">LeR Advanced Sampling — Generating Detectable Events</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/LeR_model_uncertainty.html">LeR model uncertainty example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/selection_function.html">Selection Function</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="contributing.html">Contributing</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="contributing.html#development-setup">Development setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributing.html#making-changes">Making changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributing.html#testing-and-documentation">Testing and documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributing.html#submitting-a-pull-request">Submitting a pull request</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributing.html#keeping-your-fork-up-to-date">Keeping your fork up to date</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributing.html#reporting-issues-and-citation">Reporting issues and citation</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="contributing.html#extending-ler">Extending <code class="docutils literal notranslate">ler</code></a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Extending <code class="docutils literal notranslate">ler</code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#code-architecture">Code architecture</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#where-to-add-a-model">Where to add a model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#adding-a-built-in-model">Adding a built-in model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#numba-acceleration"><code class="docutils literal notranslate">Numba</code> acceleration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#function-conditioning">Function conditioning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#custom-models-and-new-modules">Custom models and new modules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scientific-validation">Scientific validation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980b9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html"><code class="docutils literal notranslate">ler</code></a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="contributing.html">Contributing</a></li>
+      <li class="breadcrumb-item active">Extending <code class="docutils literal notranslate">ler</code></li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/extending_ler.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="extending-ler">
+<span id="id1"></span><h1>Extending <code class="docutils literal notranslate">ler</code><a class="headerlink" href="#extending-ler" title="Link to this heading"></a></h1>
+<p>This guide describes how to add scientific models, numerical functions,
+algorithms and modules to <code class="docutils literal notranslate"><span class="pre">ler</span></code>. See <a class="reference internal" href="contributing.html"><span class="doc">Contributing</span></a> for the development
+environment, testing and pull-request workflow.</p>
+<section id="code-architecture">
+<h2>Code architecture<a class="headerlink" href="#code-architecture" title="Link to this heading"></a></h2>
+<p>Most model-specific calculations are implemented as functions in Python
+modules, separate from the classes that expose them to users. The classes
+handle model selection, default parameters, interpolation grids, numerical
+precomputation, sampler initialisation and simulation coordination. Some
+numerical routines also reside directly in class methods.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="_images/ler_architecture.svg"><img alt="Public rate calculators connect to population and interface classes, which use scientific model functions and numerical utilities." src="_images/ler_architecture.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Simplified separation of responsibilities, not a strict class inheritance diagram.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">GWRATES</span></code> inherits from <code class="docutils literal notranslate"><span class="pre">CBCSourceParameterDistribution</span></code>, which inherits
+from <code class="docutils literal notranslate"><span class="pre">CBCSourceRedshiftDistribution</span></code>. <code class="docutils literal notranslate"><span class="pre">LeR</span></code> inherits from
+<code class="docutils literal notranslate"><span class="pre">LensGalaxyParameterDistribution</span></code>, which combines the source population,
+<code class="docutils literal notranslate"><span class="pre">ImageProperties</span></code> and <code class="docutils literal notranslate"><span class="pre">OpticalDepth</span></code> classes. Source-model extensions
+can therefore be shared by both rate calculators. See <a class="reference internal" href="code_overview.html"><span class="doc">Code overview</span></a>
+for the simulation workflow.</p>
+</section>
+<section id="where-to-add-a-model">
+<h2>Where to add a model<a class="headerlink" href="#where-to-add-a-model" title="Link to this heading"></a></h2>
+<p>Paths below are relative to the <code class="docutils literal notranslate"><span class="pre">ler/</span></code> package directory.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 72.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Extension</p></th>
+<th class="head"><p>Model implementation and interface</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Merger-rate density</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gw_source_population/prior_functions.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">sfr_with_time_delay.py</span></code>; <code class="docutils literal notranslate"><span class="pre">CBCSourceRedshiftDistribution</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mass, spin and other source priors</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gw_source_population/prior_functions.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">powerlaw_plus_peak.py</span></code>, <code class="docutils literal notranslate"><span class="pre">broken_powerlaw_plus_2peaks.py</span></code>;
+<code class="docutils literal notranslate"><span class="pre">CBCSourceParameterDistribution</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Lens galaxy population and optical depth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lens_galaxy_population/sampler_functions.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lens_functions.py</span></code>; <code class="docutils literal notranslate"><span class="pre">OpticalDepth</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Strong-lensing selection</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lens_galaxy_population/optical_depth.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sampler_functions.py</span></code>, <code class="docutils literal notranslate"><span class="pre">cross_section_interpolator.py</span></code>;
+<code class="docutils literal notranslate"><span class="pre">LensGalaxyParameterDistribution</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Cross-sections and image properties</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">image_properties/cross_section_njit.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">epl_shear_njit.py</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_caustic_points_njit.py</span></code>;
+<code class="docutils literal notranslate"><span class="pre">ImageProperties</span></code> and <code class="docutils literal notranslate"><span class="pre">OpticalDepth</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Detection and rates</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rates/ler.py</span></code>, <code class="docutils literal notranslate"><span class="pre">rates/gwrates.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">image_properties/image_properties.py</span></code>; <code class="docutils literal notranslate"><span class="pre">pdet_finder</span></code>
+and rate calculation interfaces.</p></td>
+</tr>
+<tr class="row-even"><td><p>Shared numerical utilities</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">utils/function_interpolation.py</span></code> (<code class="docutils literal notranslate"><span class="pre">FunctionConditioning</span></code>),
+<code class="docutils literal notranslate"><span class="pre">utils/utils.py</span></code> and <code class="docutils literal notranslate"><span class="pre">utils/cosmological_conversions.py</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="adding-a-built-in-model">
+<h2>Adding a built-in model<a class="headerlink" href="#adding-a-built-in-model" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>Implement the model function</strong> in the relevant Python module, or use
+a dedicated module for a substantial model. Keep the physical prescription
+independent of class state and file I/O where possible. Document its
+parameters, units, domain, assumptions and references.</p></li>
+<li><p><strong>Expose it through the relevant class.</strong> Follow a comparable existing
+method to merge parameter overrides, prepare grids and initialise the
+numerical representation. Preserve the <code class="docutils literal notranslate"><span class="pre">get_attribute</span></code> convention where
+used: return the conditioned object when true, and evaluated values or
+samples otherwise.</p></li>
+<li><p><strong>Register the model and defaults.</strong> Use the relevant availability
+dictionary (<code class="docutils literal notranslate"><span class="pre">available_merger_rate_density_model</span></code>,
+<code class="docutils literal notranslate"><span class="pre">available_gw_prior</span></code>, <code class="docutils literal notranslate"><span class="pre">available_gw_functions</span></code>,
+<code class="docutils literal notranslate"><span class="pre">available_lens_priors</span></code>, <code class="docutils literal notranslate"><span class="pre">available_lens_functions</span></code> or
+<code class="docutils literal notranslate"><span class="pre">available_image_properties_functions</span></code>). Check the corresponding
+setters, categorisation and initialisation routines. Registration alone
+may not be sufficient for a new algorithm or lens type.</p></li>
+<li><p><strong>Test and document the public interface.</strong> Check selection by model name,
+parameter overrides, array shapes, units and the complete simulation path.
+Keep existing defaults unchanged unless the change is explicitly agreed.</p></li>
+</ol>
+<p>For a concrete built-in model template, see
+<code class="docutils literal notranslate"><span class="pre">merger_rate_density_bbh_oguri2018_function</span></code> in
+<a class="reference external" href="https://github.com/hemantaph/ler/blob/main/ler/gw_source_population/prior_functions.py">prior_functions.py</a>
+and the corresponding <code class="docutils literal notranslate"><span class="pre">merger_rate_density_bbh_oguri2018</span></code> method and
+model registry in <a class="reference external" href="https://github.com/hemantaph/ler/blob/main/ler/gw_source_population/cbc_source_redshift_distribution.py">cbc_source_redshift_distribution.py</a>.
+For mass distributions, follow the corresponding function and class method
+for <code class="docutils literal notranslate"><span class="pre">powerlaw_plus_peak</span></code>.</p>
+</section>
+<section id="numba-acceleration">
+<h2><code class="docutils literal notranslate">Numba</code> acceleration<a class="headerlink" href="#numba-acceleration" title="Link to this heading"></a></h2>
+<p>New computationally intensive model functions should preferably be
+compatible with <code class="docutils literal notranslate">Numba</code>’s <code class="docutils literal notranslate"><span class="pre">&#64;njit</span></code> (nopython mode). Keep numerical kernels
+separate from Python-level configuration, caching, file I/O and object
+management. Use <code class="docutils literal notranslate">NumPy</code> operations supported by <code class="docutils literal notranslate">Numba</code> and explicit numeric
+arguments instead of passing class instances or arbitrary Python objects.</p>
+<p>If a model requires <code class="docutils literal notranslate">SciPy</code>, <code class="docutils literal notranslate">Astropy</code> or another unsupported operation,
+perform that computation outside the JIT-compiled kernel where practical
+and interpolate the result for repeated evaluations. Retain a compatible
+Python execution path when necessary. Use <code class="docutils literal notranslate"><span class="pre">parallel=True</span></code> and <code class="docutils literal notranslate"><span class="pre">prange</span></code>
+only for suitable independent operations; avoid nested parallelism and
+CPU oversubscription. Validate numerical accuracy before using <code class="docutils literal notranslate"><span class="pre">fastmath</span></code>.
+Benchmark after JIT warm-up and compare against the reference implementation.</p>
+</section>
+<section id="function-conditioning">
+<h2>Function conditioning<a class="headerlink" href="#function-conditioning" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">FunctionConditioning</span></code> prepares reusable numerical representations of
+model functions or tabulated values. Depending on the options, it generates
+interpolation coefficients, PDF normalisation constants and CDF data for
+inverse-transform sampling. The numerical data are cached in JSON files.</p>
+<p>The following illustrates an unnormalised density proportional to <code class="docutils literal notranslate"><span class="pre">x**2</span></code>
+on [0, 1]. It is a numerical example, not an astrophysical model.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">from</span> <span class="nn">numba</span> <span class="kn">import</span> <span class="n">njit</span>
+<span class="kn">from</span> <span class="nn">ler.utils</span> <span class="kn">import</span> <span class="n">FunctionConditioning</span>
+
+
+<span class="nd">@njit</span>
+<span class="k">def</span> <span class="nf">density</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span>
+
+
+<span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">FunctionConditioning</span><span class="p">(</span>
+    <span class="n">function</span><span class="o">=</span><span class="n">density</span><span class="p">,</span>
+    <span class="n">x_array</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="n">non_negative_function</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">identifier_dict</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;example_x_squared&quot;</span><span class="p">,</span> <span class="n">x_min</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                         <span class="n">x_max</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">cdf_size</span><span class="o">=</span><span class="mi">500</span><span class="p">),</span>
+    <span class="n">sub_directory</span><span class="o">=</span><span class="s2">&quot;examples&quot;</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;example_x_squared&quot;</span><span class="p">,</span>
+    <span class="n">create_function</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">create_pdf</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">create_rvs</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">callback</span><span class="o">=</span><span class="s2">&quot;rvs&quot;</span><span class="p">,</span>
+    <span class="n">cdf_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">values</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">function</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
+<span class="n">pdf</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
+<span class="n">samples</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">function</span></code> evaluates the model with its original normalisation, <code class="docutils literal notranslate"><span class="pre">pdf</span></code>
+returns the normalised density, and <code class="docutils literal notranslate"><span class="pre">rvs</span></code> draws random samples. For a
+conditional distribution, supply <code class="docutils literal notranslate"><span class="pre">conditioned_y_array</span></code> and use the
+corresponding <code class="docutils literal notranslate"><span class="pre">pdf(x,</span> <span class="pre">y)</span></code> and <code class="docutils literal notranslate"><span class="pre">rvs(size,</span> <span class="pre">y)</span></code> operations. CDF data are
+used internally; a public <code class="docutils literal notranslate"><span class="pre">cdf()</span></code> method is not required. An inverse
+function can be requested separately where mathematically appropriate.</p>
+<p>Include all relevant hyperparameters, bounds, numerical resolutions and
+cosmological assumptions in <code class="docutils literal notranslate"><span class="pre">identifier_dict</span></code>. Use a distinct identifier
+for new or modified models, and regenerate incompatible cached data.
+Physical merger-rate and lens number densities must retain their absolute
+normalisations; normalised PDFs alone are insufficient for absolute rates.</p>
+</section>
+<section id="custom-models-and-new-modules">
+<h2>Custom models and new modules<a class="headerlink" href="#custom-models-and-new-modules" title="Link to this heading"></a></h2>
+<p>Prototype models using the existing public configuration interfaces before
+adding built-in support:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">gw_priors</span></code> and <code class="docutils literal notranslate"><span class="pre">gw_priors_params</span></code> for source priors;
+<code class="docutils literal notranslate"><span class="pre">gw_functions</span></code> and <code class="docutils literal notranslate"><span class="pre">gw_functions_params</span></code> for GW-related functions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lens_priors</span></code> and <code class="docutils literal notranslate"><span class="pre">lens_priors_params</span></code> for lens distributions;
+<code class="docutils literal notranslate"><span class="pre">lens_functions</span></code> and <code class="docutils literal notranslate"><span class="pre">lens_functions_params</span></code> for lens-related functions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pdet_finder</span></code> for custom detection calculations.</p></li>
+</ul>
+<p>For example, custom primary-mass samplers can be callables accepting
+<code class="docutils literal notranslate"><span class="pre">size</span></code>. Custom lens priors require compatible sampling and density
+operations (<code class="docutils literal notranslate"><span class="pre">rvs</span></code> and <code class="docutils literal notranslate"><span class="pre">pdf</span></code>); velocity-dispersion models also require
+physical number-density evaluation through <code class="docutils literal notranslate"><span class="pre">function</span></code>. Check the relevant
+setter and sampler signatures: not every interface accepts arbitrary callables.
+See <a class="reference internal" href="examples/LeR_custom_functions.html"><span class="doc">LeR with Custom Functions and Parameters</span></a> for worked examples.</p>
+<p>For a new module, reuse the existing classes and numerical utilities rather
+than duplicating the simulation workflow. Update <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> exports if
+needed and the package list in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> if adding a subpackage.
+For a new lens model, ensure that optical depth, cross-section weighting,
+source-position sampling, lens-equation solutions and image-level detector
+selection describe a consistent model. Avoid applying strong-lensing
+selection twice.</p>
+</section>
+<section id="scientific-validation">
+<h2>Scientific validation<a class="headerlink" href="#scientific-validation" title="Link to this heading"></a></h2>
+<p>Add unit tests in <code class="docutils literal notranslate"><span class="pre">tests/unit/</span></code> and relevant integration tests in
+<code class="docutils literal notranslate"><span class="pre">tests/integration/</span></code>. Check, where applicable:</p>
+<ul class="simple">
+<li><p>Physical units, parameter bounds, normalisation and limiting cases.</p></li>
+<li><p>PDF non-negativity, CDF monotonicity and agreement of samples with the
+target distribution, including conditional distributions.</p></li>
+<li><p>Interpolation accuracy and convergence with grid and CDF resolution.</p></li>
+<li><p>Agreement of optical depths, cross-sections and image properties with
+analytical limits, published results or independent numerical calculations.</p></li>
+<li><p>Consistent source-frame and detector-frame quantities, strong-lensing
+and detector selection, and Monte Carlo rate convergence.</p></li>
+<li><p>Compatibility with existing defaults, output formats, cached data and
+serial, <code class="docutils literal notranslate">Numba</code> or multiprocessing execution paths as applicable.</p></li>
+</ul>
+<p>Include scientific references, a reproducible example, relevant numerical
+tolerances and validation results in the pull request. See <a class="reference internal" href="contributing.html"><span class="doc">Contributing</span></a>
+for test and documentation build commands.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="contributing.html" class="btn btn-neutral float-left" title="Contributing" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Phurailatpam Hemantakumar.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -63,6 +63,7 @@ Welcome to :ler-brand-name:`ler` documentation!
        </iframe>
    </div>
 
+.. rst-class:: ler-animation-credits
 
 Animation credits: `Hemanta Ph. <https://ler.hemantaph.com/#term-Lensing-of-gravitational-waves>`__ and
 `Xavier Garcia Sàbat <https://github.com/XxavierGarcia/gw-lensing-animation>`__.
@@ -158,30 +159,52 @@ Install ``ler`` from PyPI.
 
    pip install ler
 
-In a fresh directory, simulate 100,000 binary black hole mergers from each
-population and calculate their detectable rates in mergers per observer year.
+``ler`` provides two main classes: ``LeR`` for unlensed and strongly
+lensed GW populations, and ``GWRATES`` for generic GW populations
+without lensing. Use ``GWRATES`` when lensing calculations are not
+required, as it is more computationally efficient and uses less memory.
 
-.. code-block:: python
+The following examples simulate 100,000 binary black hole mergers
+per population and calculate their detectable event rates in
+mergers per observer year.
 
-   from ler import LeR
+.. tab-set::
 
-   ler = LeR()
+   .. tab-item:: LeR (unlensed and lensed)
 
-   # Simulate the two populations
-   unlensed = ler.unlensed_cbc_statistics(size=100000, resume=False)
-   lensed = ler.lensed_cbc_statistics(size=100000, resume=False)
+      .. code-block:: python
 
-   # Calculate detectable rates and select detectable mergers
-   R_U, unlensed_detected = ler.unlensed_rate()
-   R_L, lensed_detected = ler.lensed_rate()
+         from ler import LeR
 
-   # Detectable unlensed-to-lensed rate ratio
-   ratio = ler.rate_ratio()
+         ler = LeR()
 
-.. note::
+         # Simulate unlensed and strongly lensed populations
+         unlensed = ler.unlensed_cbc_statistics(size=100000, resume=False)
+         lensed = ler.lensed_cbc_statistics(size=100000, resume=False)
 
-   For a rate forecast, choose the population models, detector network, and
-   detection criteria for your analysis, and check Monte Carlo convergence.
+         # Calculate detectable event rates
+         R_U, unlensed_detected = ler.unlensed_rate()
+         R_L, lensed_detected = ler.lensed_rate()
+
+         # Detectable unlensed-to-lensed rate ratio
+         ratio = ler.rate_ratio()
+
+   .. tab-item:: GWRATES (without lensing)
+
+      .. code-block:: python
+
+         from ler import GWRATES
+
+         gwrates = GWRATES()
+
+         # Simulate the GW population
+         params = gwrates.gw_cbc_statistics(size=100000, resume=False)
+
+         # Calculate the detectable event rate
+         rate, detectable_params = gwrates.gw_rate()
+
+For environment setup, standalone Python scripts and further
+configuration, see :doc:`Installation`.
 
 Example simulation results
 --------------------------
