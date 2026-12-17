@@ -29,9 +29,9 @@
     <nav class="ler-nav" id="ler-main-nav" aria-label="Main navigation">
       {% set groups = [
         ('Get Started', [('Installation', 'Installation'), ('Summary', 'Summary'), ('code_overview', 'Simulation workflow')]),
-        ('Formulation', [('analytical_formulation_unlensed', 'Unlensed event rates'), ('analytical_formulation_lensed', 'Strongly lensed event rates'), ('results', 'Results')]),
+        ('Scientific framework', [('scientific_framework', 'All scientific methods'), ('Summary', 'Overview and models'), ('code_overview', 'Simulation workflow'), ('analytical_formulation_unlensed', 'Unlensed event rates'), ('analytical_formulation_lensed', 'Strongly lensed event rates'), ('results', 'Results')]),
         ('Examples', [('tutorials', 'All tutorials & examples'), ('examples/LeR_short_examples', 'LeR Short Example'), ('examples/GWRATES_complete_examples', 'GWRATES Complete Example'), ('examples/LeR_custom_functions', 'Custom Functions'), ('examples/LeR_advanced_sampling', 'Advanced Sampling'), ('examples/LeR_model_uncertainty', 'Model Uncertainty'), ('examples/selection_function', 'Selection Function')]),
-        ('API', [('autoapi/ler/index', 'Package overview'), ('autoapi/ler/rates/index', 'ler.rates'), ('autoapi/ler/gw_source_population/index', 'ler.gw_source_population'), ('autoapi/ler/lens_galaxy_population/index', 'ler.lens_galaxy_population'), ('autoapi/ler/image_properties/index', 'ler.image_properties'), ('autoapi/ler/utils/index', 'ler.utils')])
+        ('API', [('api_reference', 'All API components'), ('autoapi/ler/index', 'Package overview'), ('autoapi/ler/rates/index', 'ler.rates'), ('autoapi/ler/gw_source_population/index', 'ler.gw_source_population'), ('autoapi/ler/lens_galaxy_population/index', 'ler.lens_galaxy_population'), ('autoapi/ler/image_properties/index', 'ler.image_properties'), ('autoapi/ler/utils/index', 'ler.utils')])
       ] %}
       {% for name, links in groups %}
       <div class="ler-nav-item ler-has-dropdown">

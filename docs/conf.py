@@ -253,6 +253,9 @@ def blue_first(role, rawtext, text, lineno, inliner, options={}, content=[]):
 
 
 def setup(app):
+    from software_names import plain_package_headings, link_notebook_contents
+    app.connect("doctree-read", plain_package_headings)
+    app.connect("doctree-resolved", link_notebook_contents)
     # Register autoapi skip member callback
     app.connect("autoapi-skip-member", skip_member)
     # Register custom roles

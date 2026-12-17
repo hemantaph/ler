@@ -2,6 +2,7 @@
 import re
 from html.parser import HTMLParser
 
+from docutils import nodes
 from sphinx.jinja2glue import BuiltinTemplateLoader
 
 
@@ -11,6 +12,36 @@ SOFTWARE = re.compile(
     r"numpy|scipy|numba|astropy|matplotlib|pandas|jax|tensorflow|keras|dill|"
     r"gwpopulation|gwcosmo))\b(?:\.[A-Za-z_]\w*)*"
 )
+
+
+def plain_package_headings(app, doctree):
+    for heading in doctree.findall(lambda node: isinstance(node, (nodes.title, nodes.rubric))):
+        for literal in list(heading.findall(nodes.literal)):
+            if SOFTWARE.fullmatch(literal.astext()):
+                literal.replace_self(nodes.inline("", literal.astext(), **literal.attributes))
+
+def link_notebook_contents(app, doctree, docname):
+    if not docname.startswith("examples/"):
+        return
+    headings = list(doctree.findall(nodes.title))
+    contents = next((h.parent for h in headings if h.astext() == "Table of Contents"), None)
+    if contents is None:
+        return
+    def key(text):
+        return re.sub(r"[^a-z0-9]", "", text.lower())
+    for listing in contents.children:
+        if not isinstance(listing, (nodes.bullet_list, nodes.enumerated_list)):
+            continue
+        for item in listing.findall(nodes.list_item):
+            paragraph = item.children[0]
+            if list(paragraph.findall(nodes.reference)):
+                continue
+            label = key(paragraph.astext())
+            target = next((h for h in headings if key(h.astext()).startswith(label)), None)
+            if target is not None and target.parent["ids"]:
+                children = list(paragraph.children)
+                paragraph.children = []
+                paragraph += nodes.reference("", "", *children, refid=target.parent["ids"][0])
 
 
 class SoftwareNames(HTMLParser):
@@ -29,8 +60,9 @@ class SoftwareNames(HTMLParser):
         if tag == "body":
             self.in_body = True
         classes = dict(attrs).get("class", "").split()
-        if (tag in {"pre", "code", "kbd", "samp", "script", "style", "svg", "math", "textarea"}
-                or {"math", "sig", "mermaid", "highlight", "ler-display-name"}.intersection(classes)
+        if (tag in {"h1", "h2", "h3", "h4", "h5", "h6",
+                    "pre", "code", "kbd", "samp", "script", "style", "svg", "math", "textarea"}
+                or {"math", "sig", "mermaid", "highlight", "ler-display-name", "rubric"}.intersection(classes)
                 or self.protected and tag == self.protected[-1]):
             self.protected.append(tag)
 

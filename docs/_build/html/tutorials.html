@@ -35,7 +35,7 @@
     <link rel="next" title="LeR Short Example" href="examples/LeR_short_examples.html" />
     <link rel="prev" title="ler.utils.utils" href="autoapi/ler/utils/utils/index.html" />
    
-  <link rel="stylesheet" href="_static/ler-refinements.css?v=8751163b7351" type="text/css" />
+  <link rel="stylesheet" href="_static/ler-refinements.css?v=a85537d5b0a6" type="text/css" />
   <noscript><style>
     .ler-nav-toggle { display: none !important; }
     .ler-topnav { position: static; }
@@ -80,9 +80,15 @@
       
       <div class="ler-nav-item ler-has-dropdown">
         <button type="button" class="ler-nav-link" aria-expanded="false" aria-controls="ler-dropdown-1">
-          Formulation <span class="ler-caret" aria-hidden="true">▾</span>
+          Scientific framework <span class="ler-caret" aria-hidden="true">▾</span>
         </button>
         <div class="ler-dropdown" id="ler-dropdown-1">
+          
+          <a href="scientific_framework.html">All scientific methods</a>
+          
+          <a href="Summary.html">Overview and models</a>
+          
+          <a href="code_overview.html">Simulation workflow</a>
           
           <a href="analytical_formulation_unlensed.html">Unlensed event rates</a>
           
@@ -121,6 +127,8 @@
           API <span class="ler-caret" aria-hidden="true">▾</span>
         </button>
         <div class="ler-dropdown" id="ler-dropdown-3">
+          
+          <a href="api_reference.html">All API components</a>
           
           <a href="autoapi/ler/index.html">Package overview</a>
           
@@ -313,22 +321,14 @@
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Installation.html">Getting Started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Summary.html">Summary</a></li>
-<li class="toctree-l1"><a class="reference internal" href="code_overview.html">Simulation workflow</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Analytical formulation</span></p>
+<p class="caption" role="heading"><span class="caption-text">Scientific framework</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="analytical_formulation_unlensed.html">Unlensed event rates</a></li>
-<li class="toctree-l1"><a class="reference internal" href="analytical_formulation_lensed.html">Strongly lensed event rates</a></li>
-<li class="toctree-l1"><a class="reference internal" href="results.html">Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scientific_framework.html">Scientific framework</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/rates/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.rates</span></code></a></li>
-<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/gw_source_population/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.gw_source_population</span></code></a></li>
-<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/lens_galaxy_population/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.lens_galaxy_population</span></code></a></li>
-<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/image_properties/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.image_properties</span></code></a></li>
-<li class="toctree-l1"><a class="reference internal" href="autoapi/ler/utils/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ler.utils</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="api_reference.html">API reference</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Examples:</span></p>
 <ul class="current">
@@ -342,6 +342,7 @@
 </ul>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/index.html">API Reference</a></li>
 </ul>
 
         </div>
@@ -370,7 +371,7 @@
              
   <section id="tutorials-and-examples">
 <h1>Tutorials and Examples<a class="headerlink" href="#tutorials-and-examples" title="Link to this heading"></a></h1>
-<p>Explore practical Jupyter notebooks covering <code class="docutils literal notranslate"><span class="pre">ler</span></code> workflows—from your first
+<p>Explore practical Jupyter notebooks covering <code class="docutils literal notranslate"><span class="pre">ler</span></code> workflows, from your first
 rate calculation to custom priors, convergence-based sampling, uncertainty
 propagation, and hierarchical selection functions.</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 ler-explore-grid ler-tutorials-grid docutils">
@@ -379,12 +380,14 @@ propagation, and hierarchical selection functions.</p>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover ler-explore-card ler-tutorial-card docutils">
 <div class="sd-card-body docutils">
 <div class="ler-card-top">
-  <div class="ler-card-icon">
+  <div class="ler-card-heading">
+    <span class="ler-card-icon">
     <svg viewBox="0 0 24 24" stroke-width="1.75"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+    </span>
+    <strong>LeR Short Example</strong>
   </div>
   <span class="ler-tutorial-tag">Beginner</span>
-</div><p class="sd-card-text"><strong>LeR Short Example</strong></p>
-<p class="sd-card-text">Simulate unlensed and strongly lensed BBH populations, compute detectable
+</div><p class="sd-card-text">Simulate unlensed and strongly lensed BBH populations, compute detectable
 rates, and inspect SNR and spin-precessing waveform options.</p>
 <p class="sd-card-text">Open notebook →</p>
 </div>
@@ -394,12 +397,14 @@ rates, and inspect SNR and spin-precessing waveform options.</p>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover ler-explore-card ler-tutorial-card docutils">
 <div class="sd-card-body docutils">
 <div class="ler-card-top">
-  <div class="ler-card-icon">
+  <div class="ler-card-heading">
+    <span class="ler-card-icon">
     <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M3 17l6-6 4 4 8-8"></path><polyline points="17 7 21 7 21 11"></polyline></svg>
+    </span>
+    <strong>GWRATES Complete Example</strong>
   </div>
   <span class="ler-tutorial-tag">Unlensed</span>
-</div><p class="sd-card-text"><strong>GWRATES Complete Example</strong></p>
-<p class="sd-card-text">End-to-end unlensed compact-binary rate calculations with <code class="docutils literal notranslate"><span class="pre">GWRATES</span></code>,
+</div><p class="sd-card-text">End-to-end unlensed compact-binary rate calculations with <code class="docutils literal notranslate"><span class="pre">GWRATES</span></code>,
 detector network configurations, and SNR outputs.</p>
 <p class="sd-card-text">Open notebook →</p>
 </div>
@@ -409,12 +414,14 @@ detector network configurations, and SNR outputs.</p>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover ler-explore-card ler-tutorial-card docutils">
 <div class="sd-card-body docutils">
 <div class="ler-card-top">
-  <div class="ler-card-icon">
+  <div class="ler-card-heading">
+    <span class="ler-card-icon">
     <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+    </span>
+    <strong>LeR with Custom Functions</strong>
   </div>
   <span class="ler-tutorial-tag">Customization</span>
-</div><p class="sd-card-text"><strong>LeR with Custom Functions</strong></p>
-<p class="sd-card-text">Plug in custom source mass/redshift priors, lens models, and
+</div><p class="sd-card-text">Plug in custom source mass/redshift priors, lens models, and
 user-defined detection probability functions.</p>
 <p class="sd-card-text">Open notebook →</p>
 </div>
@@ -424,12 +431,14 @@ user-defined detection probability functions.</p>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover ler-explore-card ler-tutorial-card docutils">
 <div class="sd-card-body docutils">
 <div class="ler-card-top">
-  <div class="ler-card-icon">
+  <div class="ler-card-heading">
+    <span class="ler-card-icon">
     <svg viewBox="0 0 24 24" stroke-width="1.75"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+    </span>
+    <strong>LeR Advanced Sampling</strong>
   </div>
   <span class="ler-tutorial-tag">Convergence</span>
-</div><p class="sd-card-text"><strong>LeR Advanced Sampling</strong></p>
-<p class="sd-card-text">Generate a target number of detectable events using batch processing and
+</div><p class="sd-card-text">Generate a target number of detectable events using batch processing and
 automated rate-convergence stopping criteria.</p>
 <p class="sd-card-text">Open notebook →</p>
 </div>
@@ -439,12 +448,14 @@ automated rate-convergence stopping criteria.</p>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover ler-explore-card ler-tutorial-card docutils">
 <div class="sd-card-body docutils">
 <div class="ler-card-top">
-  <div class="ler-card-icon">
+  <div class="ler-card-heading">
+    <span class="ler-card-icon">
     <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M3 3v18h18"></path><path d="M7 14l4-4 4 3 5-6"></path></svg>
+    </span>
+    <strong>LeR Model Uncertainty</strong>
   </div>
   <span class="ler-tutorial-tag">Uncertainty</span>
-</div><p class="sd-card-text"><strong>LeR Model Uncertainty</strong></p>
-<p class="sd-card-text">Propagate astrophysical population-hyperparameter posteriors into
+</div><p class="sd-card-text">Propagate astrophysical population-hyperparameter posteriors into
 unlensed and strongly lensed event-rate credible intervals.</p>
 <p class="sd-card-text">Open notebook →</p>
 </div>
@@ -454,12 +465,14 @@ unlensed and strongly lensed event-rate credible intervals.</p>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover ler-explore-card ler-tutorial-card docutils">
 <div class="sd-card-body docutils">
 <div class="ler-card-top">
-  <div class="ler-card-icon">
+  <div class="ler-card-heading">
+    <span class="ler-card-icon">
     <svg viewBox="0 0 24 24" stroke-width="1.75"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+    </span>
+    <strong>Selection Function</strong>
   </div>
   <span class="ler-tutorial-tag">Inference</span>
-</div><p class="sd-card-text"><strong>Selection Function</strong></p>
-<p class="sd-card-text">Evaluate detector selection efficiencies for hierarchical Bayesian
+</div><p class="sd-card-text">Evaluate detector selection efficiencies for hierarchical Bayesian
 population inference across hyperparameter draws.</p>
 <p class="sd-card-text">Open notebook →</p>
 </div>

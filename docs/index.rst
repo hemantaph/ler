@@ -113,7 +113,7 @@ Explore the documentation
       Explore examples →
 
    .. grid-item-card::
-      :link: Summary
+      :link: scientific_framework
       :link-type: doc
       :class-card: ler-explore-card
 
@@ -131,7 +131,7 @@ Explore the documentation
       Scientific methods →
 
    .. grid-item-card::
-      :link: autoapi/ler/rates/index
+      :link: api_reference
       :link-type: doc
       :class-card: ler-explore-card
 
@@ -283,7 +283,7 @@ Research applications
            <p>Adapt the detection criterion to study strongly lensed gamma-ray bursts and GW counterparts.</p>
          </div>
 
-Citing ``ler``
+Citing ler
 --------------
 
 Phurailatpam et al. (2026). *ler: LVK (LIGO-Virgo-KAGRA collaboration) event
@@ -435,29 +435,20 @@ Background image [#jwst-background]_.
 
    Installation
 
-   Summary
-   Simulation workflow <code_overview>
+.. toctree::
+   :hidden:
+   :maxdepth: 2
+   :caption: Scientific framework
+
+   scientific_framework
 
 .. toctree::
    :hidden:
    :maxdepth: 2
-   :caption: Analytical formulation
+   :caption: API
 
-   Unlensed event rates <analytical_formulation_unlensed>
-   Strongly lensed event rates <analytical_formulation_lensed>
-   Results <results>
-   
-.. toctree::
-   :hidden:
-   :maxdepth: 2
-   :caption: API:
+   api_reference
 
-   autoapi/ler/rates/index
-   autoapi/ler/gw_source_population/index
-   autoapi/ler/lens_galaxy_population/index
-   autoapi/ler/image_properties/index
-   autoapi/ler/utils/index
-   
 .. toctree::
    :hidden:
    :maxdepth: 2

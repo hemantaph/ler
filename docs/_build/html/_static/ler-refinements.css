@@ -124,6 +124,18 @@ html[data-theme="dark"] .rst-content :is(.sd-btn, .ler-badge-link, .rst-footer-b
 html[data-theme="dark"] .rst-content div[class^="highlight"] pre {
   background: linear-gradient(to bottom right, rgba(22,28,40,.72), rgba(14,18,28,.62)) !important;
 }
+/* Notebook text output uses neutral grey glass to distinguish it from input. */
+.rst-content .nboutput .output_area:not(.stderr) .highlight pre {
+  background: linear-gradient(to bottom right, rgb(210 210 210 / 45%), rgb(245 245 245 / 55%)) !important;
+  color: #1f2937 !important;
+}
+html[data-theme="dark"] .rst-content .nboutput .output_area:not(.stderr) .highlight pre {
+  background: linear-gradient(to bottom right, rgb(88 88 88 / 60%), rgb(52 52 52 / 70%)) !important;
+  color: #e5e5e5 !important;
+}
+.rst-content .nboutput .output_area:not(.stderr) .highlight pre .go {
+  color: inherit;
+}
 .rst-content .admonition,
 .rst-content details.sd-dropdown {
   background: linear-gradient(to bottom right, rgba(255,255,255,.24), rgba(255,255,255,.09)) !important;
@@ -255,6 +267,17 @@ html[data-theme="dark"] .ler-homepage img.ler-results-figure,
     display: flex;
     align-items: center;
     gap: 0.5rem;
+}
+.ler-tutorial-card .ler-card-top {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+}
+.ler-tutorial-card .ler-card-heading {
+  flex: 1 1 12rem;
+}
+.ler-tutorial-card .ler-tutorial-tag {
+  flex-shrink: 0;
 }
 
 .ler-card-heading .ler-card-icon,
